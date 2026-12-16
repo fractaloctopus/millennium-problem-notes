@@ -1,0 +1,5 @@
+01 normalized slope jump, n=2 to 1000, maximum absolute roundoff 1.7186696510407273e-11
+03 first break-even under the stipulated price 490
+05 2 faces, lower and upper 2.99609375 3.00390625
+05 6 faces, lower and upper 2.98828125 3.01171875
+05 11 faces, lower and upper 2.978515625 3.021484375

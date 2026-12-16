@@ -1,0 +1,151 @@
+[
+  {
+    "paper": "01",
+    "file": "Lean/PrimePeak.lean",
+    "highlights": {
+      "jump": 226,
+      "voltage_limit": 451,
+      "peak_prime": 497
+    },
+    "sha256": "5b2e13f6146ea1de7626a02055259ab2e9b22a5137070cd3174b4fe8167b8b21",
+    "original_sha256": "835065b481436b6e4997e168079f26559587288aeea84541cd374e5eac5a9e8b",
+    "modified_comment": true,
+    "imports": [
+      "Mathlib.NumberTheory.LSeries.WeakPNT",
+      "Mathlib.Data.Nat.Prime.Infinite",
+      "Mathlib.Data.Nat.Prime.Basic",
+      "Mathlib.Data.Finset.Max",
+      "Mathlib.NumberTheory.Chebyshev",
+      "Mathlib.Tactic.NormNum",
+      "Mathlib.Algebra.BigOperators.Intervals",
+      "Mathlib.Tactic.Positivity",
+      "Mathlib.Tactic.FieldSimp",
+      "Mathlib.Tactic.Ring",
+      "Mathlib.Tactic.Linarith"
+    ],
+    "scope": "Partial. The corrected prime score tends to zero. A peak must be prime. The later-rise premise remains open.",
+    "history": "Archived local check for the original. The first attempt failed and the repaired run exited successfully. The release removes one word in a comment."
+  },
+  {
+    "paper": "01",
+    "file": "Lean/PrimeSeparator013.lean",
+    "highlights": {
+      "separator_forces_rise": 85,
+      "eventual_separator": 99,
+      "late_failure": 108
+    },
+    "sha256": "6a1c2ad1fb8750f9afdc466e0fade155b39989563ba3b760303075ada98fcf05",
+    "original_sha256": "6a1c2ad1fb8750f9afdc466e0fade155b39989563ba3b760303075ada98fcf05",
+    "modified_comment": false,
+    "imports": [
+      "Mathlib.Basic.Real.Basic",
+      "Mathlib.Data.Finset.Max",
+      "Mathlib.Data.Finset.Filter",
+      "Mathlib.Order.Interval.Finset.Nat",
+      "Mathlib.Tactic.Linarith"
+    ],
+    "scope": "Direct sequence lemmas. At late peaks the inequality is an input. No formal proof here establishes the analytic implication for zeta.",
+    "history": "Archived original matched all seven requested statements. Its local kernel log reports 25 declarations including support."
+  },
+  {
+    "paper": "01",
+    "file": "Lean/FactorHarmonics015.lean",
+    "highlights": {
+      "onset": 8,
+      "pair_count": 33,
+      "requested_counts": 41
+    },
+    "sha256": "deb88b54c58960e343350fc2f1dfda2310e516df4a44fd192d704e01ad4b7433",
+    "original_sha256": "deb88b54c58960e343350fc2f1dfda2310e516df4a44fd192d704e01ad4b7433",
+    "modified_comment": false,
+    "imports": [
+      "Mathlib.Tactic.Ring"
+    ],
+    "scope": "Control on page 5. Counts integer pairs at odd frequency indices. It does not establish the measured amplitudes or a prime law.",
+    "history": "Earlier author-side check matched seven statements, with an unused-hypothesis warning. The comparison had source access."
+  },
+  {
+    "paper": "02",
+    "file": "Lean/FactorNS056.lean",
+    "highlights": {
+      "rate_mean": 258,
+      "rate_difference": 253,
+      "paired_rates": 289
+    },
+    "sha256": "2fe076d69ee03007d50d3a42d3c12f0d193449698d1deff5040363f9a5d5c962",
+    "original_sha256": "2fe076d69ee03007d50d3a42d3c12f0d193449698d1deff5040363f9a5d5c962",
+    "modified_comment": false,
+    "imports": [
+      "Mathlib"
+    ],
+    "scope": "Comparison only. Its loss uses 4 c² inside the half-sum and its transfer is -abc/4. The paper uses 2 c² inside the half-sum and +abc/4. Use Review/checks.py for the two fields in the manuscript.",
+    "history": "Retained as a different scalar model. No claim of an exact Lean match to this paper."
+  },
+  {
+    "paper": "03",
+    "file": "Lean/FactorPNP325.lean",
+    "highlights": {
+      "no_pointwise_order": 1269,
+      "premium_tie": 1298,
+      "boundary_retains": 1310
+    },
+    "sha256": "5c78bcae6d3dec10ca24772bab7f00ed5ed831bbca33ef498e099c6595e16fd9",
+    "original_sha256": "5c78bcae6d3dec10ca24772bab7f00ed5ed831bbca33ef498e099c6595e16fd9",
+    "modified_comment": false,
+    "imports": [
+      "Lean"
+    ],
+    "scope": "Case 030 and a cost tie at 14/47. The study across 100 formulas is a separate computation and cannot decide P versus NP.",
+    "history": "Corrected web-editor version. The first file had four reported errors. Editor diagnostics are not independent kernel replay."
+  },
+  {
+    "paper": "04",
+    "file": "Lean/Hodge150b.lean",
+    "highlights": {
+      "orbit_area": 754,
+      "orbit_frame": 758,
+      "orbit_scalar": 764
+    },
+    "sha256": "bc272c82e1252e645290ed3284a02f1d0ab2d4c1e5f376bcf0f6dc5adc4a642b",
+    "original_sha256": "bc272c82e1252e645290ed3284a02f1d0ab2d4c1e5f376bcf0f6dc5adc4a642b",
+    "modified_comment": false,
+    "imports": [
+      "Mathlib"
+    ],
+    "scope": "Related rational plane algebra. Neither the geometry of the fourfold nor the construction of its cycles is formalized by this module.",
+    "history": "Source for comparison only. No certification of the manuscript."
+  },
+  {
+    "paper": "05",
+    "file": "Lean/YangMills001.lean",
+    "highlights": {
+      "same_diagonal_opposite_gap": 456,
+      "pass_visibility": 1271
+    },
+    "sha256": "e7bd47f47442e677e6f2be20293935e5f3bb600a4be29993761641679f991f9e",
+    "original_sha256": "e7bd47f47442e677e6f2be20293935e5f3bb600a4be29993761641679f991f9e",
+    "modified_comment": false,
+    "imports": [
+      "Mathlib"
+    ],
+    "scope": "Related algebra of observations and gaps. The two-state example, finite SU(2) estimates and continuum question require separate scrutiny.",
+    "history": "Source for comparison only. No certification of the manuscript."
+  },
+  {
+    "paper": "06",
+    "file": "Lean/FactorBSD001.lean",
+    "highlights": {
+      "base_finite": 330,
+      "cubic_panel": 497,
+      "no_count_decoder": 515
+    },
+    "sha256": "666fd3a370786071552c68900b22d7ea8fc489707e6d754f7a4c6156aff7a246",
+    "original_sha256": "d9930faefb129cb9624160608d7f58c91d6513f73553a78fe9897eb4dc0da29d",
+    "modified_comment": true,
+    "imports": [
+      "Mathlib"
+    ],
+    "scope": "Partial. Finite sets of primes above three, congruence and abundant rational x-coordinates. The analytic order and BSD equality remain outside the result.",
+    "history": "Draft. No fresh elaboration or replay. One word has been removed from the introductory comment."
+  }
+]

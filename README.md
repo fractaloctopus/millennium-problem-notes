@@ -1,2 +1,35 @@
-# millennium-problem-notes
-Seven mathematical notes by James Ward with Lean 4 sources, numerical checks and a guide to the limits of each result.
+# Mathematical Notes on the Millennium Problems
+
+**James Ward** · Working papers · Edition 02 · 16 December 2026
+
+[Read the seven papers](Ward-Mathematical-Notes.pdf) · [Verification guide](Ward-Verification-Guide.pdf) · [Zenodo record](https://zenodo.org/records/25296853) · [DOI](https://doi.org/10.5281/zenodo.25296853)
+
+What information disappears when two systems give the same reading? For example, two fluid flows can have equal initial energy and enstrophy while their enstrophy changes in opposite directions. These notes ask which extra measurements can distinguish such cases.
+
+Six studies examine restricted problems. The seventh explains an example related to the established Poincaré theorem. **No complete solution to an open Millennium Prize Problem is claimed.**
+
+## Read by problem
+
+| Paper | Question and limit |
+| --- | --- |
+| [Riemann Hypothesis](Companion/Papers/01-riemann.pdf) | Can an eventual bound at prime peaks rule out oscillation? The bound remains open. |
+| [Navier–Stokes](Companion/Papers/02-navier-stokes.pdf) | Which measurement separates two initial rates? The flow belongs to a special family. |
+| [P versus NP](Companion/Papers/03-p-versus-np.pdf) | When does looking at an extra candidate reduce total reads? The experiment concerns 100 formulas. |
+| [Hodge Conjecture](Companion/Papers/04-hodge.pdf) | Two algebraic directions are constructed in a particular fourfold. |
+| [Yang–Mills and mass gap](Companion/Papers/05-yang-mills.pdf) | Finite models illustrate limits of spectral observations. The continuum question is open. |
+| [Birch and Swinnerton-Dyer](Companion/Papers/06-birch-swinnerton-dyer.pdf) | Which rational-point information can a finite selection of primes miss? |
+| [Poincaré Conjecture](Companion/Papers/07-poincare.pdf) | Rotation histories explain a double cover. This exposition credits Grigori Perelman’s solution. |
+
+## Test the claims
+
+- [Eight Lean 4 modules](Companion/Lean) and [a guide to the statements and assumptions](Companion/Lean/README.md). Formal coverage is partial. The Navier–Stokes module uses different coefficients from the paper.
+- [Reproduction instructions](Companion/README.md) and [methods](Companion/Review/Methods.md). Both Python scripts use the standard library. The finite checks do not establish general conjectures.
+- [Download the exact Zenodo companion archive](Ward-Lean-and-Calculations.zip) or browse the [unpacked copy](Companion). [SHA-256 checksums](SHA256SUMS) cover all three deposited files.
+
+## Citation and credit
+
+Ward, James. *Mathematical Notes on the Millennium Problems: Six Research Studies and a Poincaré Companion*. Version 02, Zenodo, 2026. [10.5281/zenodo.25296853](https://doi.org/10.5281/zenodo.25296853).
+
+The project uses WardXI with the Factor ForWard architecture. OpenAI’s ChatGPT and Codex assisted with exploration, derivations, code, computational checks, drafting, figures and typesetting. See the methods note for scope.
+
+The papers, figures, documentation and data use [CC BY 4.0](Companion/Licenses/CONTENT.md). Original code and build configuration use the [MIT License](Companion/Licenses/MIT.txt).
