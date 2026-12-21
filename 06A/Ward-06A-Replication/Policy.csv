@@ -1,0 +1,8 @@
+convention,N5,N7,N11,query,answer,status,A,B
+good,4,9,7,17,18,zero,-4,2
+good,4,9,7,17,21,positive,6,-5
+good,8,8,12,17,10,positive,-6,0
+good,8,8,12,17,16,zero,-1,0
+good,8,8,12,17,16,zero,4,0
+raw,6,9,12,13,16,zero,0,-5
+raw,6,9,12,13,19,positive,0,2

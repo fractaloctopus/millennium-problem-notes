@@ -1,0 +1,12 @@
+convention,H,models,triples,repeated,mixed,need_query
+good,1,8,8,0,0,0
+good,2,18,18,0,0,0
+good,3,34,32,2,0,0
+good,4,58,52,6,0,0
+good,5,76,70,6,0,0
+good,6,112,100,10,2,5
+raw,1,8,8,0,0,0
+raw,2,24,24,0,0,0
+raw,3,46,44,2,0,0
+raw,4,78,72,6,0,0
+raw,5,118,109,9,1,2

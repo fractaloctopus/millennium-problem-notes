@@ -8,6 +8,8 @@ What information disappears when two systems give the same reading? For example,
 
 Six studies examine restricted problems. The seventh explains an example related to the established Poincaré theorem. **No complete solution to an open Millennium Prize Problem is claimed.**
 
+**[Note 06A · Can Three Primes Reveal Infinity?](06A/)** The 21 December supplement asks when an AI system should request another measurement. [Read the guide and technical paper](06A/Ward-06A-Readers-Edition-Revised.pdf) or [try the Python example](06A/#try-the-puzzle).
+
 ## Read by problem
 
 | Paper | Question and limit |
@@ -32,4 +34,4 @@ Ward, James. *Mathematical Notes on the Millennium Problems: Six Research Studie
 
 The project uses WardXI with the Factor ForWard architecture. OpenAI’s ChatGPT and Codex assisted with exploration, derivations, code, computational checks, drafting, figures and typesetting. See the methods note for scope.
 
-The papers, figures, documentation and data use [CC BY 4.0](Companion/Licenses/CONTENT.md). Original code and build configuration use the [MIT License](Companion/Licenses/MIT.txt).
+The Edition 02 papers, figures, documentation and data use [CC BY 4.0](Companion/Licenses/CONTENT.md). Original code and build configuration use the [MIT License](Companion/Licenses/MIT.txt).

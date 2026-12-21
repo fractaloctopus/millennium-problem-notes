@@ -1,0 +1,28 @@
+python3 -I -B verify.py
+Analytic models 60 levels 1477 minima scaled by 100000000000000 387232030795 44423363491001
+Cap 8086657/8388608 tail less than 26203 trillionths.
+Finite-map models 2. Positive rank via nonintegral abscissa 92
+good models, triples, repeated, mixed, need query 112 100 10 2 5
+  (4, 9, 7) prime 17 [(18, 'zero'), (21, 'positive')]
+  (8, 8, 12) prime 17 [(10, 'positive'), (16, 'zero')]
+raw models, triples, repeated, mixed, need query 118 109 9 1 2
+  (6, 9, 12) prime 13 [(16, 'zero'), (19, 'positive')]
+All 28 distinct repeated-row models classified. Full lookup covers 154 distinct models.
+zero 62 positive 92 distinct policy rows 212
+
+python3 -I -B decide.py
+230 valid inputs and 3 unsupported requests checked
+
+python3 -I -B decide.py good 8 8 12
+query 17
+
+python3 -I -B decide.py good 8 8 12 16
+zero
+
+python3 -I -B decide.py good 8 8 12 10
+positive
+
+python3 -I -B check-results.py
+154 table comparisons passed. Bundled extract used.
+46080 Fourier coefficients reproduced
+1477 decimal checks within the integer enclosures

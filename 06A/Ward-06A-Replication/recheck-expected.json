@@ -1,0 +1,32 @@
+{
+  "analytic_models": 60,
+  "coefficients": 46080,
+  "decisions": 212,
+  "distinct_models": 154,
+  "divisor_pairs": 1477,
+  "finite_maps": 2,
+  "good": {
+    "H": 6,
+    "ambiguous_triples": 2,
+    "fourth_prime": 17,
+    "models": 112,
+    "models_needing_count": 5,
+    "triples": 100,
+    "zero": 40
+  },
+  "min_G_lower": "555295600181478662152227/1250000000000000000000000",
+  "min_abs_F_lower": "19378541760225840216341/5000000000000000000000000",
+  "positive_witnesses": 92,
+  "raw": {
+    "H": 5,
+    "ambiguous_triples": 1,
+    "fourth_prime": 13,
+    "models": 118,
+    "models_needing_count": 2,
+    "triples": 109,
+    "zero": 51
+  },
+  "tail_upper": "27/1000000000",
+  "traces": 230,
+  "zero_labels": 62
+}
