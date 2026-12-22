@@ -2,11 +2,12 @@
 
 *What can matching measurements tell us?*
 
-**James Ward** · [ORCID](https://orcid.org/0009-0005-2476-7489) · [GitHub](https://github.com/fractaloctopus) · [LinkedIn](https://www.linkedin.com/in/james-ward-3869252b0/)
+**James Ward** · [orcid.org/0009-0005-2476-7489](https://orcid.org/0009-0005-2476-7489) · [github.com/fractaloctopus](https://github.com/fractaloctopus)  
+[linkedin.com/in/james-ward-3869252b0](https://www.linkedin.com/in/james-ward-3869252b0/) · [X @1fractaloctopus](https://x.com/1fractaloctopus)
 
 Factor ForWard architecture · WardXI
 
-22 December 2026 · Reader’s edition 01
+22 December 2026 · Reader’s edition 1.1 · [DOI 10.5281/zenodo.25516724](https://doi.org/10.5281/zenodo.25516724)
 
 Two observations agree. What else must we measure before we can draw the same conclusion? These seven papers give different answers. Start with the kind of evidence you want to inspect.
 

@@ -1,8 +1,13 @@
 # A reading map for the Millennium notes
 
-**James Ward** · [ORCID](https://orcid.org/0009-0005-2476-7489) · [GitHub](https://github.com/fractaloctopus) · [LinkedIn](https://www.linkedin.com/in/james-ward-3869252b0/)
+**James Ward** · [orcid.org/0009-0005-2476-7489](https://orcid.org/0009-0005-2476-7489) · [github.com/fractaloctopus](https://github.com/fractaloctopus)  
+[linkedin.com/in/james-ward-3869252b0](https://www.linkedin.com/in/james-ward-3869252b0/) · [X @1fractaloctopus](https://x.com/1fractaloctopus)
 
 *Factor ForWard architecture and WardXI · 22 December 2026*
+
+[Reading the seven Millennium notes](Guide/Guide.pdf) · [Read online](Guide/Guide.md) · [Zenodo · Guide 1.1 · 10.5281/zenodo.25516724](https://doi.org/10.5281/zenodo.25516724)
+
+The guide is a separate companion to the nine works below. Each study has a one-page summary with evidence and limits.
 
 Start with the [seven papers in Edition 02](https://doi.org/10.5281/zenodo.25296853) and the [verification guide](Ward-Verification-Guide.pdf). The question running through the collection is what a measurement can distinguish. Six studies examine restricted questions. The last explains an example related to Perelman’s solution. The papers claim no new solution to an open Millennium Problem.
 

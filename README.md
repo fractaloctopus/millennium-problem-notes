@@ -1,6 +1,9 @@
 # Mathematical Notes on the Millennium Problems
 
-**James Ward** · [ORCID](https://orcid.org/0009-0005-2476-7489) · [GitHub](https://github.com/fractaloctopus) · [LinkedIn](https://www.linkedin.com/in/james-ward-3869252b0/) · Working papers · Edition 02 · 16 December 2026
+**James Ward** · [orcid.org/0009-0005-2476-7489](https://orcid.org/0009-0005-2476-7489) · [github.com/fractaloctopus](https://github.com/fractaloctopus)  
+[linkedin.com/in/james-ward-3869252b0](https://www.linkedin.com/in/james-ward-3869252b0/) · [X @1fractaloctopus](https://x.com/1fractaloctopus)
+
+Working papers · Edition 02 · 16 December 2026
 
 [Read the seven papers](Ward-Mathematical-Notes.pdf) · [Verification guide](Ward-Verification-Guide.pdf) · [Zenodo record](https://zenodo.org/records/25296853) · [DOI](https://doi.org/10.5281/zenodo.25296853)
 
@@ -13,6 +16,8 @@ Six studies examine restricted problems. The seventh explains an example related
 [Reading list · Nine Zenodo works](READING-LIST.md) · [How the Riemann tests compare with theta lifts and tensors](https://github.com/fractaloctopus/riemann-hypothesis-notes/blob/main/METHODS.md)
 
 ## Guide to the evidence
+
+[Zenodo · Guide 1.1 · 10.5281/zenodo.25516724](https://doi.org/10.5281/zenodo.25516724)
 
 [Eight-page guide](Guide/Guide.pdf) · [Read online](Guide/Guide.md) · [Seven connections](Guide/Connections.csv) · [Lean statement locations](Guide/Lean%20statements.csv) · [Guide checksums](Guide/SHA256SUMS)
 
