@@ -12,6 +12,12 @@ Six studies examine restricted problems. The seventh explains an example related
 
 [Reading list · Nine Zenodo works](READING-LIST.md) · [How the Riemann tests compare with theta lifts and tensors](https://github.com/fractaloctopus/riemann-hypothesis-notes/blob/main/METHODS.md)
 
+## Guide to the evidence
+
+[Eight-page guide](Guide/Guide.pdf) · [Read online](Guide/Guide.md) · [Seven connections](Guide/Connections.csv) · [Lean statement locations](Guide/Lean%20statements.csv) · [Guide checksums](Guide/SHA256SUMS)
+
+Each page pairs an example with its scope, the relevant calculation and a related study. The tables use paths from the repository root. The Lean table identifies declarations and their limits. The guide is a separate companion dated 22 December 2026. The Edition 02 archive and its checksums are unchanged.
+
 ## Read by problem
 
 | Paper | Question and limit |
