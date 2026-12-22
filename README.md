@@ -1,6 +1,6 @@
 # Mathematical Notes on the Millennium Problems
 
-**James Ward** · [ORCID](https://orcid.org/0009-0005-2476-7489) · [LinkedIn](https://www.linkedin.com/in/james-ward-3869252b0/) · Working papers · Edition 02 · 16 December 2026
+**James Ward** · [ORCID](https://orcid.org/0009-0005-2476-7489) · [GitHub](https://github.com/fractaloctopus) · [LinkedIn](https://www.linkedin.com/in/james-ward-3869252b0/) · Working papers · Edition 02 · 16 December 2026
 
 [Read the seven papers](Ward-Mathematical-Notes.pdf) · [Verification guide](Ward-Verification-Guide.pdf) · [Zenodo record](https://zenodo.org/records/25296853) · [DOI](https://doi.org/10.5281/zenodo.25296853)
 
@@ -10,7 +10,7 @@ Six studies examine restricted problems. The seventh explains an example related
 
 **[Note 06A · Can Three Primes Reveal Infinity?](06A/)** The 21 December supplement asks when an AI system should request another measurement. [Read the guide and technical paper](06A/Ward-06A-Readers-Edition-Revised.pdf) or [try the Python example](06A/#try-the-puzzle). [Zenodo · Note 06A · 10.5281/zenodo.25483211](https://doi.org/10.5281/zenodo.25483211)
 
-[Reading list · Six related publications on Zenodo](READING-LIST.md)
+[Reading list · Nine Zenodo works](READING-LIST.md) · [How the Riemann tests compare with theta lifts and tensors](https://github.com/fractaloctopus/riemann-hypothesis-notes/blob/main/METHODS.md)
 
 ## Read by problem
 

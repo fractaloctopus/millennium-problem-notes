@@ -1,18 +1,28 @@
-# Related work by James Ward
+# A reading map for the Millennium notes
 
-**James Ward** · [ORCID](https://orcid.org/0009-0005-2476-7489) · [LinkedIn](https://www.linkedin.com/in/james-ward-3869252b0/)
+**James Ward** · [ORCID](https://orcid.org/0009-0005-2476-7489) · [GitHub](https://github.com/fractaloctopus) · [LinkedIn](https://www.linkedin.com/in/james-ward-3869252b0/)
 
-## Mathematical Notes and the bounded supplement
+*Factor ForWard architecture and WardXI · 22 December 2026*
 
-- [Edition 02](https://doi.org/10.5281/zenodo.25296853) brings together six restricted studies and an explanation of a result proved by Grigori Perelman. The studies do not claim to solve an open Millennium Problem.
-- [Supplement 06A](https://doi.org/10.5281/zenodo.25483211) asks when three measurements suffice within a bounded set of equations. Its assumptions differ from the unrestricted example in Note 06.
+Start with the [seven papers in Edition 02](https://doi.org/10.5281/zenodo.25296853) and the [verification guide](Ward-Verification-Guide.pdf). The question running through the collection is what a measurement can distinguish. Six studies examine restricted questions. The last explains an example related to Perelman’s solution. The papers claim no new solution to an open Millennium Problem.
 
-## Earlier studies cited by the companion
+## Seven starting points
 
-- [Two acceleration budgets under Fourier truncation](https://doi.org/10.5281/zenodo.25111557) asks whether a single set of transfers can satisfy both budgets.
-- [What a cubic crossing can tell us](https://doi.org/10.5281/zenodo.25216962) compares two models that agree on visible features of a crossing.
-- [Energy traces and spectral gaps](https://doi.org/10.5281/zenodo.25217100) examines what can be inferred from energy readings in finite lattice models.
+| Study | What to compare | Where to continue |
+| --- | --- | --- |
+| [01 · Riemann](Companion/Papers/01-riemann.pdf) | A peak in a prime-counting error and two later readings. The eventual bound remains a hypothesis in this study. | [Three-point paper, v3](https://doi.org/10.5281/zenodo.25216906) · [Xi series](https://doi.org/10.5281/zenodo.25186698) · [Theta lifts and tensors](https://github.com/fractaloctopus/riemann-hypothesis-notes/blob/main/METHODS.md) |
+| [02 · Navier–Stokes](Companion/Papers/02-navier-stokes.pdf) | Two flows agree on initial measurements while their enstrophy changes in opposite directions. | [Two acceleration budgets under Fourier truncation](https://doi.org/10.5281/zenodo.25111557) · [Lean coverage and coefficient caveat](Companion/Lean/README.md) |
+| [03 · P versus NP](Companion/Papers/03-p-versus-np.pdf) | The cost of considering a fifth candidate in a decision tree for 100 formulas. | [Decision timing across 200 archived proof roots](https://doi.org/10.5281/zenodo.25223063) studies a separate stopping rule on a different dataset. |
+| [04 · Hodge](Companion/Papers/04-hodge.pdf) | Two algebraic directions from a diagonal surface on a particular fourfold. | [Two Weil classes from a diagonal surface](https://doi.org/10.5281/zenodo.25226740) works through this known case. |
+| [05 · Yang–Mills](Companion/Papers/05-yang-mills.pdf) | A constant reading can hide an excitation gap in a finite system. | [Energy traces and spectral gaps](https://doi.org/10.5281/zenodo.25217100) stays within finite lattice models. |
+| [06 · Birch and Swinnerton-Dyer](Companion/Papers/06-birch-swinnerton-dyer.pdf) | What a finite panel of primes can miss when the family of curves is unrestricted. | [Supplement 06A](https://doi.org/10.5281/zenodo.25483211) restricts the candidate set. [Reproduce its example](06A/). |
+| [07 · Poincaré](Companion/Papers/07-poincare.pdf) | Equal final orientations can come from different rotation histories. | [The exposition](Companion/Source/07-poincare.md) distinguishes the rotation example from the theorem. |
 
-## Other mathematical work
+## Two other studies
 
-[Three Mathematical Checks](https://doi.org/10.5281/zenodo.25299504) covers Abel’s binomial theorem in Lean, Euler bricks and no-three-in-line counts. This is a separate collection.
+- [What a cubic crossing can tell us](https://doi.org/10.5281/zenodo.25216962) compares models with matching visible features at a crossing.
+- [Three Mathematical Checks](https://doi.org/10.5281/zenodo.25299504) covers Abel’s binomial identity in Lean, Euler bricks and no-three-in-line counts.
+
+These nine works are counted by series. The five-page xi paper linked above is the version cited in Note 01. The [fourth record](https://doi.org/10.5281/zenodo.25222960) contains a different fixed-step attachment. The links describe reading relationships. For evidence specific to each result, check its own assumptions and [methods](Companion/Review/Methods.md).
+
+OpenAI Codex assisted with the reading map and source checks.
