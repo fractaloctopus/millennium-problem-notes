@@ -1,6 +1,6 @@
 # Mathematical Notes on the Millennium Problems
 
-**James Ward** · Working papers · Edition 02 · 16 December 2026
+**James Ward** · [ORCID](https://orcid.org/0009-0005-2476-7489) · [LinkedIn](https://www.linkedin.com/in/james-ward-3869252b0/) · Working papers · Edition 02 · 16 December 2026
 
 [Read the seven papers](Ward-Mathematical-Notes.pdf) · [Verification guide](Ward-Verification-Guide.pdf) · [Zenodo record](https://zenodo.org/records/25296853) · [DOI](https://doi.org/10.5281/zenodo.25296853)
 

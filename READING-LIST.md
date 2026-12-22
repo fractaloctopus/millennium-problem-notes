@@ -1,5 +1,7 @@
 # Related work by James Ward
 
+**James Ward** · [ORCID](https://orcid.org/0009-0005-2476-7489) · [LinkedIn](https://www.linkedin.com/in/james-ward-3869252b0/)
+
 ## Mathematical Notes and the bounded supplement
 
 - [Edition 02](https://doi.org/10.5281/zenodo.25296853) brings together six restricted studies and an explanation of a result proved by Grigori Perelman. The studies do not claim to solve an open Millennium Problem.
