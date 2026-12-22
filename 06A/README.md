@@ -3,7 +3,7 @@
 **What elliptic curves can teach AI about when to stop**  
 James Ward · Note 06A · Version 1.0 · 21 December 2026 · Preprint open for review
 
-[Read the 12-page PDF](Ward-06A-Readers-Edition-Revised.pdf) · [Download the replication ZIP](Ward-06A-Replication-v1.0.zip?raw=true) · [Browse the code and data](Ward-06A-Replication/) · [Check file hashes](SHA256SUMS)
+[Read the 12-page PDF](Ward-06A-Readers-Edition-Revised.pdf) · [Download the replication ZIP](Ward-06A-Replication-v1.0.zip?raw=true) · [Browse the code and data](Ward-06A-Replication/) · [Check file hashes](SHA256SUMS) · [Zenodo · Note 06A · 10.5281/zenodo.25483211](https://doi.org/10.5281/zenodo.25483211)
 
 At the tramway where James Ward worked, a controller kept tripping under load. Changing the settings might have stopped the trips. Would it have fixed the fault? After about a month of coordinating with specialists, the team traced the problem to faulty connections in a remote power feeder box.
 

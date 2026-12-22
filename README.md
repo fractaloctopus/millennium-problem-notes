@@ -8,7 +8,9 @@ What information disappears when two systems give the same reading? For example,
 
 Six studies examine restricted problems. The seventh explains an example related to the established Poincaré theorem. **No complete solution to an open Millennium Prize Problem is claimed.**
 
-**[Note 06A · Can Three Primes Reveal Infinity?](06A/)** The 21 December supplement asks when an AI system should request another measurement. [Read the guide and technical paper](06A/Ward-06A-Readers-Edition-Revised.pdf) or [try the Python example](06A/#try-the-puzzle).
+**[Note 06A · Can Three Primes Reveal Infinity?](06A/)** The 21 December supplement asks when an AI system should request another measurement. [Read the guide and technical paper](06A/Ward-06A-Readers-Edition-Revised.pdf) or [try the Python example](06A/#try-the-puzzle). [Zenodo · Note 06A · 10.5281/zenodo.25483211](https://doi.org/10.5281/zenodo.25483211)
+
+[Reading list · Six related publications on Zenodo](READING-LIST.md)
 
 ## Read by problem
 
