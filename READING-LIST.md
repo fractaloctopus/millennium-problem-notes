@@ -7,9 +7,16 @@
 
 [Reading the seven Millennium notes](Guide/Guide.pdf) · [Read online](Guide/Guide.md) · [Zenodo · Guide 1.1 · 10.5281/zenodo.25516724](https://doi.org/10.5281/zenodo.25516724)
 
-The guide is a separate companion to the nine works below. Each study has a one-page summary with evidence and limits.
+The guide accompanies the original nine works. Each study has a one-page summary with evidence and limits.
 
 Start with the [seven papers in Edition 02](https://doi.org/10.5281/zenodo.25296853) and the [verification guide](Ward-Verification-Guide.pdf). The question running through the collection is what a measurement can distinguish. Six studies examine restricted questions. The last explains an example related to Perelman’s solution. The papers claim no new solution to an open Millennium Problem.
+
+## Follow-ups to Notes 01 and 07 · 23 December 2026
+
+1. [Numerical addendum 01A](01A/) · [Zenodo](https://doi.org/10.5281/zenodo.25552379) records the L test at 38,001 peaks through 600 million.
+2. [Comparison 016](Comparison-016/) · [Zenodo](https://doi.org/10.5281/zenodo.25552641) compares prime peaks, xi, theta lifts and tensors.
+3. [Comparison 017](Comparison-017/) revisits the formal zero statements and derives the relation between L and the new score F. The [updated ledger](Comparison-017/Ledger.csv) corrects the reference for the tensor functional. The scan through four billion concerns F.
+4. [Four-sphere recognition](Comparison-017/Four-sphere.md) explains what the undecidability result says about algorithms. Note 07 concerns rotations and Perelman’s three-dimensional theorem.
 
 ## Seven starting points
 
@@ -28,6 +35,6 @@ Start with the [seven papers in Edition 02](https://doi.org/10.5281/zenodo.25296
 - [What a cubic crossing can tell us](https://doi.org/10.5281/zenodo.25216962) compares models with matching visible features at a crossing.
 - [Three Mathematical Checks](https://doi.org/10.5281/zenodo.25299504) covers Abel’s binomial identity in Lean, Euler bricks and no-three-in-line counts.
 
-These nine works are counted by series. The five-page xi paper linked above is the version cited in Note 01. The [fourth record](https://doi.org/10.5281/zenodo.25222960) contains a different fixed-step attachment. The links describe reading relationships. For evidence specific to each result, check its own assumptions and [methods](Companion/Review/Methods.md).
+The original nine works are counted by series, before the follow-ups above. The five-page xi paper linked above is the version cited in Note 01. The [fourth record](https://doi.org/10.5281/zenodo.25222960) contains a different fixed-step attachment. The links describe reading relationships. For evidence specific to each result, check its own assumptions and [methods](Companion/Review/Methods.md).
 
 OpenAI Codex assisted with the reading map and source checks.

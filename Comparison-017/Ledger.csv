@@ -1,0 +1,18 @@
+ID,Action,Finding,Limit or revision,Source keys in 017
+C1,Qualify,The simple-on-line fraction has lower limit at least 2/3. The optimized constant is about 0.6725.,Credit the model paper and the Alpöge–Furman communication separately. Simplicity and location are distinct.,C1 C2 C3
+C2,Retain,A finite restriction of Weil’s form enters the rank–trace argument.,The scalar midpoint calculation supplies no such rank bound.,C1 C2
+C3,Retain as history,The reconstruction discusses unsuccessful routes.,Use the account for search history only. The threshold in 01A came after looking at the data.,C4 016 01A
+A1,Retain,Alpöge describes the choice of setting for iteration.,The prime-only selector must survive the move from θ to ψ.,A1 N1
+A2,Expand,Inert-prime divisibility and size refer to the same object. There are formal RH targets as well.,The earlier comparison understates the available formal evidence. Neither target states the peak estimate.,A2 A3 A4
+A3,Retain,The lift count balances linear and quadratic costs. See step 10.,The factor √p in my score changes its scale. Equal exponents do not identify the two parameters.,A2 N1
+O1,Expand,The rational sketch treats an excess on intervals with weight log q / q. See lines 310–344.,The signed window includes prime powers and the deterministic correction. Family 384 also has a classical RH target.,O2 O3 O4
+O2,Retain,Divisibility and the contribution of a digit must survive the same construction. See lines 444–468.,The midpoint example models information loss only.,O2 016
+O3,Correct locator,Use lines 889–897 for the geometric functional and logarithmic matrix rank. Lines 810–835 illustrate restrictions and regrouping.,Correct the references on pages 9 and 13 and in the old CSV. The rank statement itself stands.,O2
+W1,Retain,The quartic has unit-step second difference 12x² + 1 and half-step second difference −1/8 at zero.,One fixed step cannot establish convexity for a general function.,Xi 016
+W2,Extend conditionally,L − E = √p M_θ. At peaks L − F tends to −c as derived on pages 3–4.,A floor strictly above c − 1/16 for F would suffice. No converse from RH is supplied.,N1 016
+W3,Recheck,"38,001 L intervals passed. The minimum remains at 595,870,147.",The two-sided test in Note 01 is separate. The F search cannot enlarge the L search.,01A N1
+A4,Add,Statement 20 and family 384 give compatible strip conclusions after removal of the pole.,The identity theorem compares zeros on the strip. Keep the two choices of continuation explicit.,A5 A6 O3 O5
+O4,Add,Family 386 studies degree and weight dependent L-functions.,The elliptic curve estimate concerns different coefficients.,O6 O7
+W4,Add numerical evidence,"104,192 F scores from 13 through four billion. Only p = 17 failed the paired test.",Study 039. Read results.txt and check.py. No interval certificate for this scan.,01A
+W5,Add conditional result,The paired inequality leaves at least one third of B − t in F − t.,Study 039. See jointTarget and eventualBranches in Pairs.lean. The two eventual estimates remain premises.,N1
+T1,Separate companion,Recognition in dimension four differs from the rotation example and the smooth existence question.,No arithmetic or undecidability claim about prime peaks follows.,N7 T1 T2 T3 T4 T5 T6 T7

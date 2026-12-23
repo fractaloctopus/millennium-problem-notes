@@ -11,9 +11,17 @@ What information disappears when two systems give the same reading? For example,
 
 Six studies examine restricted problems. The seventh explains an example related to the established Poincaré theorem. **No complete solution to an open Millennium Prize Problem is claimed.**
 
+## Comparing the Riemann results · 23 December 2026
+
+**[What does RH tell me at a prime peak?](Comparison-017/)** At 17 the published prime-power score passes and a newer prime-only test fails. Comparison 017 explains how the scores are related, checks the formal statements from Alpöge and Claude’s collaborations and OpenAI, and corrects one reference in 016. The new prime-only search covers 104,192 peaks through four billion. Its bound for all sufficiently late peaks remains open.
+
+[Original comparison](Comparison-016/) · [Numerical addendum 01A](01A/) · [Xi and prime tests](https://github.com/fractaloctopus/riemann-hypothesis-notes/blob/main/METHODS.md) · [Four-sphere recognition and Note 07](Comparison-017/Four-sphere.md)
+
+## Other companions
+
 **[Note 06A · Can Three Primes Reveal Infinity?](06A/)** The 21 December supplement asks when an AI system should request another measurement. [Read the guide and technical paper](06A/Ward-06A-Readers-Edition-Revised.pdf) or [try the Python example](06A/#try-the-puzzle). [Zenodo · Note 06A · 10.5281/zenodo.25483211](https://doi.org/10.5281/zenodo.25483211)
 
-[Reading list · Nine Zenodo works](READING-LIST.md) · [How the Riemann tests compare with theta lifts and tensors](https://github.com/fractaloctopus/riemann-hypothesis-notes/blob/main/METHODS.md)
+[Reading list and follow-ups](READING-LIST.md) · [How the Riemann tests compare with theta lifts and tensors](https://github.com/fractaloctopus/riemann-hypothesis-notes/blob/main/METHODS.md)
 
 ## Guide to the evidence
 
