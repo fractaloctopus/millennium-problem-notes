@@ -15,7 +15,7 @@ Start with the [seven papers in Edition 02](https://doi.org/10.5281/zenodo.25296
 
 1. [Numerical addendum 01A](01A/) · [Zenodo](https://doi.org/10.5281/zenodo.25552379) records the L test at 38,001 peaks through 600 million.
 2. [Comparison 016](Comparison-016/) · [Zenodo](https://doi.org/10.5281/zenodo.25552641) compares prime peaks, xi, theta lifts and tensors.
-3. [Comparison 017](Comparison-017/) revisits the formal zero statements and derives the relation between L and the new score F. The [updated ledger](Comparison-017/Ledger.csv) corrects the reference for the tensor functional. The scan through four billion concerns F.
+3. [Comparison 017](Comparison-017/) · [Zenodo](https://doi.org/10.5281/zenodo.25582426) revisits the formal zero statements and derives the relation between L and the new score F. The [updated ledger](Comparison-017/Ledger.csv) corrects the reference for the tensor functional. The scan through four billion concerns F.
 4. [Four-sphere recognition](Comparison-017/Four-sphere.md) explains what the undecidability result says about algorithms. Note 07 concerns rotations and Perelman’s three-dimensional theorem.
 
 ## Seven starting points
