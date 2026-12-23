@@ -13,9 +13,9 @@ Six studies examine restricted problems. The seventh explains an example related
 
 ## Comparing the Riemann results · 23 December 2026
 
-**[What does RH tell me at a prime peak?](Comparison-017/)** At 17 the published prime-power score passes and a newer prime-only test fails. Comparison 017 explains how the scores are related, checks the formal statements from Alpöge and Claude’s collaborations and OpenAI, and corrects one reference in 016. The new prime-only search covers 104,192 peaks through four billion. Its bound for all sufficiently late peaks remains open.
+**[What does RH tell me at a prime peak?](Comparison-017/)** At p = 17 the published prime-power score passes and a newer prime-only test fails. Comparison 017 explains how the scores are related, checks the formal statements from Alpöge and Claude’s collaborations and OpenAI, and corrects one reference in 016. The new prime-only search covers 104,192 peaks through four billion. Its bound for all sufficiently late peaks remains open.
 
-[Original comparison](Comparison-016/) · [Numerical addendum 01A](01A/) · [Xi and prime tests](https://github.com/fractaloctopus/riemann-hypothesis-notes/blob/main/METHODS.md) · [Four-sphere recognition and Note 07](Comparison-017/Four-sphere.md)
+[Comparison 017 on Zenodo](https://doi.org/10.5281/zenodo.25582426) · [Original comparison](Comparison-016/) · [Numerical addendum 01A](01A/) · [Xi and prime tests](https://github.com/fractaloctopus/riemann-hypothesis-notes/blob/main/METHODS.md) · [Four-sphere recognition and Note 07](Comparison-017/Four-sphere.md)
 
 ## Other companions
 
