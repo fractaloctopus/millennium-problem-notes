@@ -11,7 +11,7 @@ This follow-up to [Three comparisons on the Riemann hypothesis](https://doi.org/
 | Search | What it measures | Scope |
 | --- | --- | --- |
 | [01A](https://github.com/fractaloctopus/millennium-problem-notes/tree/cd62341217fefdf1bdc8b5ffc10954856a2601f3/01A) | L includes prime powers | 38,001 peaks from 3 through 600 million. All lower endpoints above −1/16. |
-| Studies 038–039 | F and the allowance relative to B | 104,192 peaks from 13 through four billion. The only observed failure was 17. Floating-point calculation. |
+| Studies 038–039 | F and the allowance relative to B | 104,192 peaks from 13 through four billion. The only observed failure was at the peak p = 17. Floating-point calculation. |
 
 The scans agree on all 37,999 overlapping locations. This is a comparison of indices. The scores and the standards of numerical evidence differ.
 
@@ -38,3 +38,5 @@ The scanner uses natural logarithms, a segmented sieve and compensated long-doub
 [Pairs.lean](Pairs.lean) gives the formal definitions and theorems from Study 039. Start with actualSplit, jointIff, jointTarget and eventualBranches. The last one requires an eventual estimate on each sign branch. [Scope.md](Scope.md) records the evidence checked for this release. No external proof was rerun here.
 
 James Ward proposed the research questions. OpenAI Codex assisted with derivation, formalization, software, calculations, checking and writing. Cited works retain their own attribution and terms.
+
+© 2026 James Ward. Comparison 017 and its accompanying original files are licensed under [Creative Commons Attribution 4.0 International](https://creativecommons.org/licenses/by/4.0/). Cited works retain their own terms.

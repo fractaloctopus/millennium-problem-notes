@@ -81,7 +81,7 @@ def scan(file,old=None):
     assert len(peaks)==104192 and peaks[:3]==[13,17,19]
     assert [p for p,b,f,s in data if b<T or s<0]==[17]
     assert [p for p,b,f,s in data if f<T]==[17]
-    print("104,192 rows. Only 17 fails. Last detected peak:",peaks[-1])
+    print("104,192 rows. The only observed failure was at the peak p = 17. Last detected peak:",peaks[-1])
     for lo,hi,n in [(19,610000000,38937),(610000001,2000000000,40672),(2000000001,4000000000,24581)]:
         a=[z for z in data if lo<=z[0]<=hi]
         assert len(a)==n

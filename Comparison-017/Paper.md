@@ -4,7 +4,7 @@
 
 *FOLLOW-UP TO COMPARISON 016*
 
-If I assume the Riemann hypothesis (RH), can I read off how far my prime count will move after a local maximum? I went back to the same peak and measured it two ways. At 17 one test passes and the other fails.
+If I assume the Riemann hypothesis (RH), can I read off how far my prime count will move after a local maximum? I went back to the same peak and measured it two ways. At p = 17 one test passes and the other fails.
 
 > **p = 17**  ·  L = +0.00703016  ·  F = −0.00529897
 
@@ -164,7 +164,7 @@ The new search tested F and the paired conditions on page 5 from 13 through four
 
 > **p = 17**  ·  B = −0.00050592  ·  F = −0.00529897
 
-Only 17 failed the new conditions. The first detected peak, 13, passed. The table starts at 19 to show the margins after the exception. The last detected peak was 3,999,236,081.
+The only observed failure was at the peak p = 17. The first detected peak, 13, passed. The table starts at 19 to show the margins after the exception. The last detected peak was 3,999,236,081.
 
 |Range of p|Peaks|Least B|Least F|Most used|
 | --- | --- | --- | --- | --- |

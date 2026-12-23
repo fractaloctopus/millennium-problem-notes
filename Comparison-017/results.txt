@@ -1,7 +1,7 @@
 Exact bound c < 9669/125000 < 0.078. Passed 40,401 algebra checks.
 p=17  L=0.007030159132  F=-0.005298967386  B=-0.000505922326
 Direct slope, selection and residual checks for 3 through 200. Peaks: 5 7 13 17 19 43 47 73 83 107 173 181 197 199
-104,192 rows. Only 17 fails. Last detected peak: 3999236081
+104,192 rows. The only observed failure was at the peak p = 17. Last detected peak: 3999236081
 19 to 610000000: 38937 peaks
   min B 0.02407913 at 253626733
   min F 0.03823318 at 595876661
