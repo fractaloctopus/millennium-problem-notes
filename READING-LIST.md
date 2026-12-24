@@ -5,6 +5,8 @@
 
 [Moving References 1.1](Moving-References-1.1/Ward-Moving-References-1.1.pdf) · [Seven papers by problem](Reading-copies/README.md) · [Edition 03 PDF](Reading-copies/Published/Mathematical-Notes-03.pdf) · [Reader’s guide 1.2](Reading-copies/Published/Readers-Guide-1.2.pdf)
 
+[Earlier reading copies and source records](Reading-copies/Earlier/)
+
 ## Where to start with Edition 03 · 24 December 2026
 
 [Edition 03](https://doi.org/10.5281/zenodo.25586264) · [Reader’s guide 1.2](https://doi.org/10.5281/zenodo.25586265) · [Moving References 1.1](https://doi.org/10.5281/zenodo.25587172) · [Version 1.0](https://doi.org/10.5281/zenodo.25586277) · [Comparison 017](https://doi.org/10.5281/zenodo.25582426)

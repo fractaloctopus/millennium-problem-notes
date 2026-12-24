@@ -4,6 +4,8 @@
 
 [Moving References 1.1](../Moving-References-1.1/Ward-Moving-References-1.1.pdf) · [One example at 115](../Moving-References-1.1/Visual-guide.pdf) · [Study 022](../Moving-References-1.1/Companion/Studies/Moving/022/Checks/)
 
+[Earlier papers, Edition 02 and the editable audit](Earlier/)
+
 ## Edition 03
 
 [Seven papers in one PDF](Published/Mathematical-Notes-03.pdf) · [Reader’s guide 1.2](Published/Readers-Guide-1.2.pdf) · [Verification guide](Published/Verification-03.pdf)
