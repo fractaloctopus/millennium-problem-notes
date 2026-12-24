@@ -3,6 +3,8 @@
 **James Ward** · [orcid.org/0009-0005-2476-7489](https://orcid.org/0009-0005-2476-7489) · [github.com/fractaloctopus](https://github.com/fractaloctopus)  
 [linkedin.com/in/james-ward-3869252b0](https://www.linkedin.com/in/james-ward-3869252b0/) · [X @1fractaloctopus](https://x.com/1fractaloctopus)
 
+[Moving References 1.1](Moving-References-1.1/Ward-Moving-References-1.1.pdf) · [Seven papers by problem](Reading-copies/README.md) · [Edition 03 PDF](Reading-copies/Published/Mathematical-Notes-03.pdf) · [Reader’s guide 1.2](Reading-copies/Published/Readers-Guide-1.2.pdf)
+
 ## Edition 03 · 24 December 2026
 
 [Edition 03](https://doi.org/10.5281/zenodo.25586264) · [Reader’s guide 1.2](https://doi.org/10.5281/zenodo.25586265) · [Moving References 1.1](https://doi.org/10.5281/zenodo.25587172) · [Version 1.0](https://doi.org/10.5281/zenodo.25586277) · [Comparison 017](https://doi.org/10.5281/zenodo.25582426)
@@ -13,13 +15,15 @@ At 130, did I keep the prime at 127? With the real primes the reversal can disap
 
 At 17 the original prime-only margin is positive. The score measured from the peak is negative. Which part of the second calculation changed the sign?
 
-[Read the seven papers](Edition-03/Ward-Mathematical-Notes-03.pdf) · [Try one example per paper](Edition-03/Guide/) · [Original working paper 1.0](Edition-03/Ward-Moving-References-1.0.pdf) · [Check the evidence](Edition-03/Ward-Verification-03.pdf)
+[Read the seven papers](Reading-copies/Published/Mathematical-Notes-03.pdf) · [Try one example per paper](Edition-03/Guide/) · [Original working paper 1.0](Edition-03/Ward-Moving-References-1.0.pdf) · [Check the evidence](Reading-copies/Published/Verification-03.pdf)
 
 ![The later sum takes the score down at 17 and up at 27,466,501.](Edition-03/Study-044-figure.png)
 
 The [Edition 03 folder](Edition-03/) includes the individual papers, data, Lean sources and [supporting studies](Edition-03/Companion/Studies/). For the [three-point tests for xi](https://github.com/fractaloctopus/riemann-hypothesis-notes), the spacing of the observations matters. In Note 01 the choice of reference matters too. Neither observation settles the Riemann hypothesis.
 
 I used the Factor ForWard architecture and the WardXI engine to follow these comparisons across fields. OpenAI ChatGPT and Codex assisted with derivations, code, checks, writing and figures. [CC BY 4.0 and MIT apply to their respective materials](Edition-03/Companion/Licenses/CONTENT.md).
+
+[Comparison 017 PDF](Reading-copies/Published/Comparison-017.pdf) · [Addendum 01A PDF](Reading-copies/Published/Prime-peaks-01A.pdf) · [All 13 reading copies](Reading-copies/Ward-Reading-Copies-01.zip)
 
 ## Earlier edition and related papers
 
@@ -51,17 +55,17 @@ Six studies examine restricted problems. The seventh explains an example related
 
 Each page pairs an example with its scope, the relevant calculation and a related study. The tables use paths from the repository root. The Lean table identifies declarations and their limits. The guide is a separate companion dated 22 December 2026. The Edition 02 archive and its checksums are unchanged.
 
-## Read by problem
+## Read by problem · Edition 03
 
 | Paper | Question and limit |
 | --- | --- |
-| [Riemann Hypothesis](Companion/Papers/01-riemann.pdf) | Can an eventual bound at prime peaks rule out oscillation? The bound remains open. |
-| [Navier–Stokes](Companion/Papers/02-navier-stokes.pdf) | Which measurement separates two initial rates? The flow belongs to a special family. |
-| [P versus NP](Companion/Papers/03-p-versus-np.pdf) | When does looking at an extra candidate reduce total reads? The experiment concerns 100 formulas. |
-| [Hodge Conjecture](Companion/Papers/04-hodge.pdf) | Two algebraic directions are constructed in a particular fourfold. |
-| [Yang–Mills and mass gap](Companion/Papers/05-yang-mills.pdf) | Finite models illustrate limits of spectral observations. The continuum question is open. |
-| [Birch and Swinnerton-Dyer](Companion/Papers/06-birch-swinnerton-dyer.pdf) | Which rational-point information can a finite selection of primes miss? |
-| [Poincaré Conjecture](Companion/Papers/07-poincare.pdf) | Rotation histories explain a double cover. This exposition credits Grigori Perelman’s solution. |
+| [Riemann Hypothesis](Reading-copies/Seven-notes/01-riemann.pdf) | Can an eventual bound at prime peaks rule out oscillation? The bound remains open. |
+| [Navier–Stokes](Reading-copies/Seven-notes/02-navier-stokes.pdf) | Which measurement separates two initial rates? The flow belongs to a special family. |
+| [P versus NP](Reading-copies/Seven-notes/03-p-versus-np.pdf) | When does looking at an extra candidate reduce total reads? The experiment concerns 100 formulas. |
+| [Hodge Conjecture](Reading-copies/Seven-notes/04-hodge.pdf) | Two algebraic directions are constructed in a particular fourfold. |
+| [Yang–Mills and mass gap](Reading-copies/Seven-notes/05-yang-mills.pdf) | Finite models illustrate limits of spectral observations. The continuum question is open. |
+| [Birch and Swinnerton-Dyer](Reading-copies/Seven-notes/06-birch-swinnerton-dyer.pdf) | Which rational-point information can a finite selection of primes miss? |
+| [Poincaré Conjecture](Reading-copies/Seven-notes/07-poincare.pdf) | Rotation histories explain a double cover. This exposition credits Grigori Perelman’s solution. |
 
 ## Test the claims
 

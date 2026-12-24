@@ -3,6 +3,8 @@
 **James Ward** · [orcid.org/0009-0005-2476-7489](https://orcid.org/0009-0005-2476-7489) · [github.com/fractaloctopus](https://github.com/fractaloctopus)  
 [linkedin.com/in/james-ward-3869252b0](https://www.linkedin.com/in/james-ward-3869252b0/) · [X @1fractaloctopus](https://x.com/1fractaloctopus)
 
+[Moving References 1.1](Moving-References-1.1/Ward-Moving-References-1.1.pdf) · [Seven papers by problem](Reading-copies/README.md) · [Edition 03 PDF](Reading-copies/Published/Mathematical-Notes-03.pdf) · [Reader’s guide 1.2](Reading-copies/Published/Readers-Guide-1.2.pdf)
+
 ## Where to start with Edition 03 · 24 December 2026
 
 [Edition 03](https://doi.org/10.5281/zenodo.25586264) · [Reader’s guide 1.2](https://doi.org/10.5281/zenodo.25586265) · [Moving References 1.1](https://doi.org/10.5281/zenodo.25587172) · [Version 1.0](https://doi.org/10.5281/zenodo.25586277) · [Comparison 017](https://doi.org/10.5281/zenodo.25582426)
