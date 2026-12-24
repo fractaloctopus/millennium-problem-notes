@@ -1,0 +1,87 @@
+selectedBalance references selectedDiffusion shellBalance smoothAxial lateOA
+primeCentered references frozenBalance readingCurvature
+frozenBalance references centerMass discreteBalance
+Balance2 4 matched 8 replayed
+WardShell.halfSecond ['propext', 'Classical.choice', 'Quot.sound'] ∀ (f : ℝ → ℝ) (x : ℝ), ContDiff ℝ ∞ f → deriv (deriv fun r => f r ^ 2 / 2) x = deriv f x ^ 2 + f x * deriv (deriv f) x
+WardShell.lapHalf ['propext', 'Classical.choice', 'Quot.sound'] ∀ (f : WardShell.Point3 → ℝ) (p : WardShell.Point3),
+  ContDiff ℝ ∞ f → WardShell.lap3 (fun q => f q ^ 2 / 2) p = WardShell.gradSq f p + f p * WardShell.lap3 f p
+WardShell.flatGrad ['propext', 'Classical.choice', 'Quot.sound'] ∀ (f : WardShell.Point3 → ℝ) (p : WardShell.Point3), (f =ᶠ[𝓝 p] fun x => 0) → WardShell.gradSq f p = 0
+WardShell.shellBalance ['propext', 'Classical.choice', 'Quot.sound'] ∀ (U : WardShell.Field3) (x : WardShell.Point3) (g : ℝ → ℝ),
+  ContDiff ℝ ∞ (WardShell.axialField U) →
+    U =ᶠ[𝓝 x] WardShell.swirl3 g →
+      WardShell.lap3 (fun p => WardShell.vortSq U p / 2) x =
+        WardShell.dissipation U x + WardShell.axialField U x * WardShell.lap3 (WardShell.axialField U) x
+SelectedBalance3 3 matched 3 replayed
+WardShell.smoothAxialOfSmooth ['propext', 'Classical.choice', 'Quot.sound'] ∀ (U : WardShell.Point3 → WardShell.Point3), ContDiff ℝ ∞ U → ContDiff ℝ ∞ (WardShell.axialField U)
+WardShell.smoothAxial ['propext', 'Classical.choice', 'Quot.sound'] ∀ (u : NavierStokes.ProblemStatement.VelocityField) (p : NavierStokes.ProblemStatement.PressureField)
+  (f : NavierStokes.ProblemStatement.VelocityField) (K : Set NavierStokes.ProblemStatement.Space),
+  NavierStokesR3.ProblemStatement.CandidateProperties 1 u p f K →
+    ∀ᶠ (t : ℝ) in 𝓝[>] 0, ContDiff ℝ ∞ (WardShell.axialField (WardShell.pullOA u t))
+WardShell.selectedBalance ['propext', 'Classical.choice', 'Quot.sound'] ∃ a f,
+  have u :=
+    NavierStokes.R3CompactCandidate.velocity (NavierStokes.LocalScheduleWitness.potentialSum a)
+      (NavierStokes.LocalScheduleWitness.directSum a);
+  have p := NavierStokes.R3CompactCandidate.pressure (NavierStokes.LocalScheduleWitness.pressureSum a);
+  have C :=
+    NavierStokes.BaseExterior.nominalHeatNormalization NavierStokes.CorrectionInitialization.ActualPrimary.nominal;
+  NavierStokesR3.ProblemStatement.CandidateProperties 1 u p f NavierStokes.SpatialLocalization.supportCylinder ∧
+    NavierStokes.LocalPaper.Properties NavierStokes.CorrectionInitialization.ActualPrimary.h
+        (NavierStokes.LocalPaperDomain.qstar a) NavierStokes.LocalPaperDomain.innerEdge
+        NavierStokes.LocalPaperDomain.outerEdge C (NavierStokes.LocalPotentialRebundle.potential a)
+        (NavierStokes.LocalPotentialRebundle.direct a) (NavierStokes.LocalAngularGrowth.selectedRawVelocity a)
+        (NavierStokes.LocalPotentialRebundle.pressure a) ∧
+      0 < C ∧
+        Filter.Tendsto (fun t => √t * WardShell.enstrophy (WardShell.vortSq (WardShell.pullOA u t))) (𝓝[>] 0)
+            Filter.atTop ∧
+          ∀ (a₀ b : ℝ),
+            0 < a₀ →
+              a₀ < b →
+                4 * NavierStokes.LocalPaperDomain.outerEdge < a₀ ^ 2 →
+                  ∀ᶠ (t : ℝ) in 𝓝[>] 0,
+                    ∀ (x : WardShell.Point3),
+                      WardShell.closedShell NavierStokes.CorrectionInitialization.ActualPrimary.h t a₀ b x →
+                        DifferentiableAt ℝ (WardShell.pullOA u t) x ∧
+                          (fderiv ℝ (WardShell.pullOA u t) x) (WardShell.curl3 (WardShell.pullOA u t) x) = 0 ∧
+                            WardShell.stretchingDensity (WardShell.pullOA u t) x = 0 ∧
+                              have w := WardShell.axialField (WardShell.pullOA u t) x;
+                              have L := WardShell.lap3 (WardShell.axialField (WardShell.pullOA u t)) x;
+                              w < 0 ∧
+                                L < 0 ∧
+                                  HasDerivAt (fun v => WardShell.axialField (WardShell.pullOA u (1 - v)) x) L (1 - t) ∧
+                                    HasDerivAt (fun v => WardShell.vortSq (WardShell.pullOA u (1 - v)) x) (2 * w * L)
+                                        (1 - t) ∧
+                                      0 < 2 * w * L ∧
+                                        have E :=
+                                          WardShell.lap3 (fun y => WardShell.vortSq (WardShell.pullOA u t) y / 2) x;
+                                        have D := WardShell.dissipation (WardShell.pullOA u t) x;
+                                        0 ≤ D ∧
+                                          D < E ∧
+                                            E - D = w * L ∧
+                                              HasDerivAt (fun v => WardShell.vortSq (WardShell.pullOA u (1 - v)) x / 2)
+                                                (E - D) (1 - t)
+PrimeDifference1 4 matched 16 replayed
+WardShell.discreteBalance ['propext', 'Classical.choice', 'Quot.sound'] ∀ (f : ℕ → ℝ) (n : ℕ), WardShell.secondP (fun i => f i ^ 2 / 2) n - WardShell.costP f n = f n * WardShell.secondP f n
+WardShell.readingStep ['propext', 'Classical.choice', 'Quot.sound'] ∀ (n : ℕ), WardShell.readingP (n + 1) = (WardShell.primeWeight (n + 1) - 1) / (2 * (↑n + 1)) + WardShell.readingP n
+WardShell.readingCurvature ['propext', 'Classical.choice', 'Quot.sound'] ∀ (n : ℕ),
+  3 ≤ n →
+    (Nat.Prime n → WardShell.secondP WardShell.readingP n < 0) ∧
+      (¬Nat.Prime n → 0 < WardShell.secondP WardShell.readingP n)
+WardShell.negativeReading ['propext', 'Classical.choice', 'Quot.sound'] ∀ (n : ℕ),
+  3 ≤ n →
+    WardShell.readingP n < 0 →
+      (WardShell.costP WardShell.readingP n < WardShell.secondP (fun i => WardShell.readingP i ^ 2 / 2) n ↔ Nat.Prime n)
+History1 4 matched 15 replayed
+WardShell.historyMass ['propext', 'Classical.choice', 'Quot.sound'] ∀ (n : ℕ), 2 * (↑n * WardShell.readingP n - ∑ j ∈ Finset.range n, WardShell.readingP j) = WardShell.thetaSum n - ↑n
+WardShell.centerMass ['propext', 'Classical.choice', 'Quot.sound'] ∀ (n : ℕ), 0 < n → 2 * ↑n * (WardShell.readingP n - WardShell.pastMean n) = WardShell.thetaSum n - ↑n
+WardShell.frozenBalance ['propext', 'Classical.choice', 'Quot.sound'] ∀ (n : ℕ),
+  0 < n →
+    2 * ↑n *
+        (WardShell.secondP (fun j => (WardShell.readingP j - WardShell.pastMean n) ^ 2 / 2) n -
+          WardShell.costP WardShell.readingP n) =
+      (WardShell.thetaSum n - ↑n) * WardShell.secondP WardShell.readingP n
+WardShell.primeCentered ['propext', 'Classical.choice', 'Quot.sound'] ∀ (n : ℕ),
+  3 ≤ n →
+    Nat.Prime n →
+      (WardShell.costP WardShell.readingP n <
+          WardShell.secondP (fun j => (WardShell.readingP j - WardShell.pastMean n) ^ 2 / 2) n ↔
+        WardShell.thetaSum n < ↑n)

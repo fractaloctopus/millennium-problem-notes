@@ -1,0 +1,212 @@
+164 named statements 197 distinct declarations
+alwaysTwenty uses finishThrough start41
+alwaysThree uses threeGains staysPositive
+recoverCurvature uses offsetContrast
+removeWholeFirst uses dropFirst
+dropFirst uses secondGain blockLower
+firstPersistent uses earlierPositive
+scan and tables reproduced
+Tail2 8 matched 22 replayed
+WardShell.stepMass ['propext', 'Classical.choice', 'Quot.sound'] ∀ (n : ℕ), 0 < n → 2 * ↑n * (↑n + 1) * WardShell.stepH n = WardShell.thetaSum n - ↑n
+WardShell.squareChange ['propext', 'Classical.choice', 'Quot.sound'] ∀ (n : ℕ),
+  2 ≤ n →
+    16 * (↑n - 1) * ↑n ^ 2 * WardShell.changeH n =
+      (8 * ↑n * WardShell.stepH n - (WardShell.primeWeight n - 1)) ^ 2 - (WardShell.primeWeight n - 1) ^ 2
+WardShell.logEnvelope ['propext', 'Classical.choice', 'Quot.sound'] ∀ (x : ℝ), 2 ≤ x → Real.log x ≤ √(x / 2) + 1
+WardShell.weightSquare ['propext', 'Classical.choice', 'Quot.sound'] ∀ (n : ℕ), 2 ≤ n → (WardShell.primeWeight n - 1) ^ 2 ≤ ↑n / 2
+WardShell.oneLoss ['propext', 'Classical.choice', 'Quot.sound'] ∀ (n : ℕ), 2 ≤ n → 1 / (32 * ↑n) - 1 / (32 * (↑n - 1)) ≤ WardShell.changeH n
+WardShell.blockLower ['propext', 'Classical.choice', 'Quot.sound'] ∀ (k N : ℕ), 0 < k → 1 / (32 * (↑k + ↑N)) - 1 / (32 * ↑k) ≤ WardShell.block k N
+WardShell.secondGain ['propext', 'Classical.choice', 'Quot.sound'] 1 / 36 ≤ WardShell.changeH 2
+WardShell.dropFirst ['propext', 'Classical.choice', 'Quot.sound'] ∀ (N : ℕ), 0 < N → 7 / 576 + 1 / (32 * (↑N + 1)) ≤ WardShell.block 1 N ∧ 0 < WardShell.block 1 N
+Window1R 8 matched 13 replayed
+WardShell.blockSplit ['propext', 'Classical.choice', 'Quot.sound'] ∀ (k m n : ℕ), WardShell.block k (m + n) = WardShell.block k m + WardShell.block (k + m) n
+WardShell.upper ['propext', 'Classical.choice', 'Quot.sound'] ∀ (k m : ℕ), WardShell.block k m ≤ WardShell.stepH k ^ 2
+WardShell.staysNegative ['propext', 'Classical.choice', 'Quot.sound'] ∀ (k m : ℕ), WardShell.block k m + WardShell.stepH (k + m) ^ 2 < 0 → ∀ (n : ℕ), WardShell.block k (m + n) < 0
+WardShell.staysPositive ['propext', 'Classical.choice', 'Quot.sound'] ∀ (k m : ℕ), 0 < k + m → 1 / (32 * ↑(k + m)) ≤ WardShell.block k m → ∀ (n : ℕ), 0 < WardShell.block k (m + n)
+WardShell.nextBlock ['propext', 'Classical.choice', 'Quot.sound'] ∀ (k m : ℕ),
+  WardShell.block k (m + 1) + WardShell.stepH (k + m + 1) ^ 2 =
+    WardShell.block k m + WardShell.stepH (k + m) ^ 2 - (WardShell.stepH (k + m + 1) - WardShell.stepH (k + m)) ^ 2
+WardShell.beginThrough ['propext', 'Classical.choice', 'Quot.sound'] ∀ (k : ℕ) (l u : ℝ), l ≤ WardShell.stepH k ∧ WardShell.stepH k ≤ u → u ≤ 0 → WardShell.through k 0 l u (l ^ 2)
+WardShell.addThrough ['propext', 'Classical.choice', 'Quot.sound'] ∀ (k m : ℕ) (l u cap a b c g : ℝ),
+  WardShell.through k m l u cap →
+    a ≤ WardShell.stepH (k + m + 1) ∧ WardShell.stepH (k + m + 1) ≤ b →
+      0 ≤ g ∧ (g ≤ a - u ∨ g ≤ l - b ∨ g = 0) → cap - g ^ 2 ≤ c → b ≤ 0 ∧ c < b ^ 2 → WardShell.through k (m + 1) a b c
+WardShell.finishThrough ['propext', 'Classical.choice', 'Quot.sound'] ∀ (k m : ℕ) (l u c : ℝ), WardShell.through k m l u c → c < 0 → ∀ (j : ℕ), 0 < j → WardShell.block k j < 0
+LogTools2 4 matched 4 replayed
+WardShell.logBracket ['propext', 'Classical.choice', 'Quot.sound'] ∀ (n k : ℕ),
+  0 < n →
+    2 ^ k ≤ n ^ 128 →
+      n ^ 128 ≤ 2 ^ (k + 1) → ↑k * 693147 / 128000000 ≤ Real.log ↑n ∧ Real.log ↑n ≤ (↑k + 1) * 693148 / 128000000
+WardShell.addPrime ['propext', 'Classical.choice', 'Quot.sound'] ∀ (m k : ℕ) (l u a b : ℝ),
+  l ≤ WardShell.thetaSum m ∧ WardShell.thetaSum m ≤ u →
+    Nat.Prime (m + 1) →
+      2 ^ k ≤ (m + 1) ^ 128 →
+        (m + 1) ^ 128 ≤ 2 ^ (k + 1) →
+          l + ↑k * 693147 / 128000000 = a →
+            u + (↑k + 1) * 693148 / 128000000 = b → a ≤ WardShell.thetaSum (m + 1) ∧ WardShell.thetaSum (m + 1) ≤ b
+WardShell.skipComposite ['propext', 'Classical.choice', 'Quot.sound'] ∀ (m : ℕ) (l u : ℝ),
+  l ≤ WardShell.thetaSum m ∧ WardShell.thetaSum m ≤ u →
+    ¬Nat.Prime (m + 1) → l ≤ WardShell.thetaSum (m + 1) ∧ WardShell.thetaSum (m + 1) ≤ u
+WardShell.stepBracket ['propext', 'Classical.choice', 'Quot.sound'] ∀ (m : ℕ) (l u a b : ℝ),
+  l ≤ WardShell.thetaSum m ∧ WardShell.thetaSum m ≤ u →
+    0 < m →
+      2 * ↑m * (↑m + 1) * a ≤ l - ↑m → u - ↑m ≤ 2 * ↑m * (↑m + 1) * b → a ≤ WardShell.stepH m ∧ WardShell.stepH m ≤ b
+Enclosures4 73 matched 73 replayed
+WardShell.massAt0 ['propext', 'Classical.choice', 'Quot.sound'] 0 / 128000000 ≤ WardShell.thetaSum 0 ∧ WardShell.thetaSum 0 ≤ 0 / 128000000
+WardShell.massAt1 ['propext', 'Classical.choice', 'Quot.sound'] 0 / 128000000 ≤ WardShell.thetaSum 1 ∧ WardShell.thetaSum 1 ≤ 0 / 128000000
+WardShell.massAt2 ['propext', 'Classical.choice', 'Quot.sound'] 88722816 / 128000000 ≤ WardShell.thetaSum 2 ∧ WardShell.thetaSum 2 ≤ 89416092 / 128000000
+WardShell.stepAt2 ['propext', 'Classical.choice', 'Quot.sound'] -108904417 / 1000000000 ≤ WardShell.stepH 2 ∧ WardShell.stepH 2 ≤ -108453065 / 1000000000
+WardShell.massAt3 ['propext', 'Classical.choice', 'Quot.sound'] 228738510 / 128000000 ≤ WardShell.thetaSum 3 ∧ WardShell.thetaSum 3 ≤ 230125136 / 128000000
+WardShell.stepAt3 ['propext', 'Classical.choice', 'Quot.sound'] -50540850 / 1000000000 ≤ WardShell.stepH 3 ∧ WardShell.stepH 3 ≤ -50089473 / 1000000000
+WardShell.massAt4 ['propext', 'Classical.choice', 'Quot.sound'] 228738510 / 128000000 ≤ WardShell.thetaSum 4 ∧ WardShell.thetaSum 4 ≤ 230125136 / 128000000
+WardShell.stepAt4 ['propext', 'Classical.choice', 'Quot.sound'] -55324510 / 1000000000 ≤ WardShell.stepH 4 ∧ WardShell.stepH 4 ≤ -55053684 / 1000000000
+WardShell.massAt5 ['propext', 'Classical.choice', 'Quot.sound'] 434603169 / 128000000 ≤ WardShell.thetaSum 5 ∧ WardShell.thetaSum 5 ≤ 436683240 / 128000000
+WardShell.stepAt5 ['propext', 'Classical.choice', 'Quot.sound'] -26744380 / 1000000000 ≤ WardShell.stepH 5 ∧ WardShell.stepH 5 ≤ -26473536 / 1000000000
+WardShell.massAt6 ['propext', 'Classical.choice', 'Quot.sound'] 434603169 / 128000000 ≤ WardShell.thetaSum 6 ∧ WardShell.thetaSum 6 ≤ 436683240 / 128000000
+WardShell.massAt7 ['propext', 'Classical.choice', 'Quot.sound'] 683442942 / 128000000 ≤ WardShell.thetaSum 7 ∧ WardShell.thetaSum 7 ≤ 686216520 / 128000000
+WardShell.massAt8 ['propext', 'Classical.choice', 'Quot.sound'] 683442942 / 128000000 ≤ WardShell.thetaSum 8 ∧ WardShell.thetaSum 8 ≤ 686216520 / 128000000
+WardShell.massAt9 ['propext', 'Classical.choice', 'Quot.sound'] 683442942 / 128000000 ≤ WardShell.thetaSum 9 ∧ WardShell.thetaSum 9 ≤ 686216520 / 128000000
+WardShell.massAt10 ['propext', 'Classical.choice', 'Quot.sound'] 683442942 / 128000000 ≤ WardShell.thetaSum 10 ∧ WardShell.thetaSum 10 ≤ 686216520 / 128000000
+WardShell.massAt11 ['propext', 'Classical.choice', 'Quot.sound'] 989813916 / 128000000 ≤ WardShell.thetaSum 11 ∧ WardShell.thetaSum 11 ≤ 993281084 / 128000000
+WardShell.massAt12 ['propext', 'Classical.choice', 'Quot.sound'] 989813916 / 128000000 ≤ WardShell.thetaSum 12 ∧ WardShell.thetaSum 12 ≤ 993281084 / 128000000
+WardShell.massAt13 ['propext', 'Classical.choice', 'Quot.sound'] 1317672447 / 128000000 ≤ WardShell.thetaSum 13 ∧ WardShell.thetaSum 13 ≤ 1321833236 / 128000000
+WardShell.massAt14 ['propext', 'Classical.choice', 'Quot.sound'] 1317672447 / 128000000 ≤ WardShell.thetaSum 14 ∧ WardShell.thetaSum 14 ≤ 1321833236 / 128000000
+WardShell.massAt15 ['propext', 'Classical.choice', 'Quot.sound'] 1317672447 / 128000000 ≤ WardShell.thetaSum 15 ∧ WardShell.thetaSum 15 ≤ 1321833236 / 128000000
+WardShell.massAt16 ['propext', 'Classical.choice', 'Quot.sound'] 1317672447 / 128000000 ≤ WardShell.thetaSum 16 ∧ WardShell.thetaSum 16 ≤ 1321833236 / 128000000
+WardShell.massAt17 ['propext', 'Classical.choice', 'Quot.sound'] 1680188328 / 128000000 ≤ WardShell.thetaSum 17 ∧ WardShell.thetaSum 17 ≤ 1685042788 / 128000000
+WardShell.massAt18 ['propext', 'Classical.choice', 'Quot.sound'] 1680188328 / 128000000 ≤ WardShell.thetaSum 18 ∧ WardShell.thetaSum 18 ≤ 1685042788 / 128000000
+WardShell.massAt19 ['propext', 'Classical.choice', 'Quot.sound'] 2056567149 / 128000000 ≤ WardShell.thetaSum 19 ∧ WardShell.thetaSum 19 ≤ 2062115300 / 128000000
+WardShell.stepAt19 ['propext', 'Classical.choice', 'Quot.sound'] -3859302 / 1000000000 ≤ WardShell.stepH 19 ∧ WardShell.stepH 19 ≤ -3802268 / 1000000000
+WardShell.massAt20 ['propext', 'Classical.choice', 'Quot.sound'] 2056567149 / 128000000 ≤ WardShell.thetaSum 20 ∧ WardShell.thetaSum 20 ≤ 2062115300 / 128000000
+WardShell.stepAt20 ['propext', 'Classical.choice', 'Quot.sound'] -4682226 / 1000000000 ≤ WardShell.stepH 20 ∧ WardShell.stepH 20 ≤ -4630624 / 1000000000
+WardShell.massAt21 ['propext', 'Classical.choice', 'Quot.sound'] 2056567149 / 128000000 ≤ WardShell.thetaSum 21 ∧ WardShell.thetaSum 21 ≤ 2062115300 / 128000000
+WardShell.stepAt21 ['propext', 'Classical.choice', 'Quot.sound'] -5338820 / 1000000000 ≤ WardShell.stepH 21 ∧ WardShell.stepH 21 ≤ -5291909 / 1000000000
+WardShell.massAt22 ['propext', 'Classical.choice', 'Quot.sound'] 2056567149 / 128000000 ≤ WardShell.thetaSum 22 ∧ WardShell.thetaSum 22 ≤ 2062115300 / 128000000
+WardShell.stepAt22 ['propext', 'Classical.choice', 'Quot.sound'] -5862717 / 1000000000 ≤ WardShell.stepH 22 ∧ WardShell.stepH 22 ≤ -5819885 / 1000000000
+WardShell.massAt23 ['propext', 'Classical.choice', 'Quot.sound'] 2457899262 / 128000000 ≤ WardShell.thetaSum 23 ∧ WardShell.thetaSum 23 ≤ 2464141140 / 128000000
+WardShell.stepAt23 ['propext', 'Classical.choice', 'Quot.sound'] -3439912 / 1000000000 ≤ WardShell.stepH 23 ∧ WardShell.stepH 23 ≤ -3395740 / 1000000000
+WardShell.massAt24 ['propext', 'Classical.choice', 'Quot.sound'] 2457899262 / 128000000 ≤ WardShell.thetaSum 24 ∧ WardShell.thetaSum 24 ≤ 2464141140 / 128000000
+WardShell.stepAt24 ['propext', 'Classical.choice', 'Quot.sound'] -3998052 / 1000000000 ≤ WardShell.stepH 24 ∧ WardShell.stepH 24 ≤ -3957414 / 1000000000
+WardShell.massAt25 ['propext', 'Classical.choice', 'Quot.sound'] 2457899262 / 128000000 ≤ WardShell.thetaSum 25 ∧ WardShell.thetaSum 25 ≤ 2464141140 / 128000000
+WardShell.stepAt25 ['propext', 'Classical.choice', 'Quot.sound'] -4459741 / 1000000000 ≤ WardShell.stepH 25 ∧ WardShell.stepH 25 ≤ -4422228 / 1000000000
+WardShell.massAt26 ['propext', 'Classical.choice', 'Quot.sound'] 2457899262 / 128000000 ≤ WardShell.thetaSum 26 ∧ WardShell.thetaSum 26 ≤ 2464141140 / 128000000
+WardShell.stepAt26 ['propext', 'Classical.choice', 'Quot.sound'] -4841640 / 1000000000 ≤ WardShell.stepH 26 ∧ WardShell.stepH 26 ≤ -4806906 / 1000000000
+WardShell.massAt27 ['propext', 'Classical.choice', 'Quot.sound'] 2457899262 / 128000000 ≤ WardShell.thetaSum 27 ∧ WardShell.thetaSum 27 ≤ 2464141140 / 128000000
+WardShell.stepAt27 ['propext', 'Classical.choice', 'Quot.sound'] -5157184 / 1000000000 ≤ WardShell.stepH 27 ∧ WardShell.stepH 27 ≤ -5124932 / 1000000000
+WardShell.massAt28 ['propext', 'Classical.choice', 'Quot.sound'] 2457899262 / 128000000 ≤ WardShell.thetaSum 28 ∧ WardShell.thetaSum 28 ≤ 2464141140 / 128000000
+WardShell.stepAt28 ['propext', 'Classical.choice', 'Quot.sound'] -5417280 / 1000000000 ≤ WardShell.stepH 28 ∧ WardShell.stepH 28 ≤ -5387252 / 1000000000
+WardShell.massAt29 ['propext', 'Classical.choice', 'Quot.sound'] 2888343549 / 128000000 ≤ WardShell.thetaSum 29 ∧ WardShell.thetaSum 29 ≤ 2895279196 / 128000000
+WardShell.stepAt29 ['propext', 'Classical.choice', 'Quot.sound'] -3698171 / 1000000000 ≤ WardShell.stepH 29 ∧ WardShell.stepH 29 ≤ -3667029 / 1000000000
+WardShell.massAt30 ['propext', 'Classical.choice', 'Quot.sound'] 2888343549 / 128000000 ≤ WardShell.thetaSum 30 ∧ WardShell.thetaSum 30 ≤ 2895279196 / 128000000
+WardShell.stepAt30 ['propext', 'Classical.choice', 'Quot.sound'] -3997213 / 1000000000 ≤ WardShell.stepH 30 ∧ WardShell.stepH 30 ≤ -3968081 / 1000000000
+WardShell.massAt31 ['propext', 'Classical.choice', 'Quot.sound'] 3327798747 / 128000000 ≤ WardShell.thetaSum 31 ∧ WardShell.thetaSum 31 ≤ 3335428176 / 128000000
+WardShell.stepAt31 ['propext', 'Classical.choice', 'Quot.sound'] -2520954 / 1000000000 ≤ WardShell.stepH 31 ∧ WardShell.stepH 31 ≤ -2490910 / 1000000000
+WardShell.massAt32 ['propext', 'Classical.choice', 'Quot.sound'] 3327798747 / 128000000 ≤ WardShell.thetaSum 32 ∧ WardShell.thetaSum 32 ≤ 3335428176 / 128000000
+WardShell.stepAt32 ['propext', 'Classical.choice', 'Quot.sound'] -2841654 / 1000000000 ≤ WardShell.stepH 32 ∧ WardShell.stepH 32 ≤ -2813431 / 1000000000
+WardShell.massAt33 ['propext', 'Classical.choice', 'Quot.sound'] 3327798747 / 128000000 ≤ WardShell.thetaSum 33 ∧ WardShell.thetaSum 33 ≤ 3335428176 / 128000000
+WardShell.stepAt33 ['propext', 'Classical.choice', 'Quot.sound'] -3120131 / 1000000000 ≤ WardShell.stepH 33 ∧ WardShell.stepH 33 ≤ -3093568 / 1000000000
+WardShell.massAt34 ['propext', 'Classical.choice', 'Quot.sound'] 3327798747 / 128000000 ≤ WardShell.thetaSum 34 ∧ WardShell.thetaSum 34 ≤ 3335428176 / 128000000
+WardShell.stepAt34 ['propext', 'Classical.choice', 'Quot.sound'] -3362006 / 1000000000 ≤ WardShell.stepH 34 ∧ WardShell.stepH 34 ≤ -3336961 / 1000000000
+WardShell.massAt35 ['propext', 'Classical.choice', 'Quot.sound'] 3327798747 / 128000000 ≤ WardShell.thetaSum 35 ∧ WardShell.thetaSum 35 ≤ 3335428176 / 128000000
+WardShell.stepAt35 ['propext', 'Classical.choice', 'Quot.sound'] -3572053 / 1000000000 ≤ WardShell.stepH 35 ∧ WardShell.stepH 35 ≤ -3548399 / 1000000000
+WardShell.massAt36 ['propext', 'Classical.choice', 'Quot.sound'] 3327798747 / 128000000 ≤ WardShell.thetaSum 36 ∧ WardShell.thetaSum 36 ≤ 3335428176 / 128000000
+WardShell.stepAt36 ['propext', 'Classical.choice', 'Quot.sound'] -3754344 / 1000000000 ≤ WardShell.stepH 36 ∧ WardShell.stepH 36 ≤ -3731969 / 1000000000
+WardShell.massAt37 ['propext', 'Classical.choice', 'Quot.sound'] 3789434649 / 128000000 ≤ WardShell.thetaSum 37 ∧ WardShell.thetaSum 37 ≤ 3797757892 / 128000000
+WardShell.stepAt37 ['propext', 'Classical.choice', 'Quot.sound'] -2629816 / 1000000000 ≤ WardShell.stepH 37 ∧ WardShell.stepH 37 ≤ -2606691 / 1000000000
+WardShell.massAt38 ['propext', 'Classical.choice', 'Quot.sound'] 3789434649 / 128000000 ≤ WardShell.thetaSum 38 ∧ WardShell.thetaSum 38 ≤ 3797757892 / 128000000
+WardShell.stepAt38 ['propext', 'Classical.choice', 'Quot.sound'] -2832336 / 1000000000 ≤ WardShell.stepH 38 ∧ WardShell.stepH 38 ≤ -2810396 / 1000000000
+WardShell.massAt39 ['propext', 'Classical.choice', 'Quot.sound'] 3789434649 / 128000000 ≤ WardShell.thetaSum 39 ∧ WardShell.thetaSum 39 ≤ 3797757892 / 128000000
+WardShell.stepAt39 ['propext', 'Classical.choice', 'Quot.sound'] -3011232 / 1000000000 ≤ WardShell.stepH 39 ∧ WardShell.stepH 39 ≤ -2990389 / 1000000000
+WardShell.massAt40 ['propext', 'Classical.choice', 'Quot.sound'] 3789434649 / 128000000 ≤ WardShell.thetaSum 40 ∧ WardShell.thetaSum 40 ≤ 3797757892 / 128000000
+WardShell.stepAt40 ['propext', 'Classical.choice', 'Quot.sound'] -3169221 / 1000000000 ≤ WardShell.stepH 40 ∧ WardShell.stepH 40 ≤ -3149395 / 1000000000
+WardShell.massAt41 ['propext', 'Classical.choice', 'Quot.sound'] 4264240344 / 128000000 ≤ WardShell.thetaSum 41 ∧ WardShell.thetaSum 41 ≤ 4273257420 / 128000000
+WardShell.stepAt41 ['propext', 'Classical.choice', 'Quot.sound'] -2231598 / 1000000000 ≤ WardShell.stepH 41 ∧ WardShell.stepH 41 ≤ -2211142 / 1000000000
+WardShell.massAt42 ['propext', 'Classical.choice', 'Quot.sound'] 4264240344 / 128000000 ≤ WardShell.thetaSum 42 ∧ WardShell.thetaSum 42 ≤ 4273257420 / 128000000
+WardShell.stepAt42 ['propext', 'Classical.choice', 'Quot.sound'] -2404658 / 1000000000 ≤ WardShell.stepH 42 ∧ WardShell.stepH 42 ≤ -2385154 / 1000000000
+WardShell.massAt43 ['propext', 'Classical.choice', 'Quot.sound'] 4745284362 / 128000000 ≤ WardShell.thetaSum 43 ∧ WardShell.thetaSum 43 ≤ 4754995280 / 128000000
+WardShell.stepAt43 ['propext', 'Classical.choice', 'Quot.sound'] -1566456 / 1000000000 ≤ WardShell.stepH 43 ∧ WardShell.stepH 43 ≤ -1546405 / 1000000000
+Three1 3 matched 5 replayed
+WardShell.threeGains ['propext', 'Classical.choice', 'Quot.sound'] 57 / 10000 ≤ WardShell.changeH 3 ∧
+  -(7 / 10000) ≤ WardShell.changeH 4 ∧ WardShell.changeH 4 < 0 ∧ 14 / 10000 ≤ WardShell.changeH 5
+WardShell.alwaysThree ['propext', 'Classical.choice', 'Quot.sound'] ∀ (N : ℕ), 0 < N → 0 < WardShell.block 2 N
+WardShell.reversalFour ['propext', 'Classical.choice', 'Quot.sound'] WardShell.block 3 1 < 0 ∧ 0 < WardShell.block 3 2
+Twenty1 24 matched 24 replayed
+WardShell.start19 ['propext', 'Classical.choice', 'Quot.sound'] WardShell.through 19 0 (-3859302 / 1000000000) (-3802268 / 1000000000) ((-3859302 / 1000000000) ^ 2)
+WardShell.start20 ['propext', 'Classical.choice', 'Quot.sound'] WardShell.through 19 1 (-4682226 / 1000000000) (-4630624 / 1000000000) (14299274299520 / 1000000000000000000)
+WardShell.start21 ['propext', 'Classical.choice', 'Quot.sound'] WardShell.through 19 2 (-5338820 / 1000000000) (-5291909 / 1000000000) (13927560939031 / 1000000000000000000)
+WardShell.start22 ['propext', 'Classical.choice', 'Quot.sound'] WardShell.through 19 3 (-5862717 / 1000000000) (-5819885 / 1000000000) (13696137404806 / 1000000000000000000)
+WardShell.start23 ['propext', 'Classical.choice', 'Quot.sound'] WardShell.through 19 4 (-3439912 / 1000000000) (-3395740 / 1000000000) (8031865924077 / 1000000000000000000)
+WardShell.start24 ['propext', 'Classical.choice', 'Quot.sound'] WardShell.through 19 5 (-3998052 / 1000000000) (-3957414 / 1000000000) (7764057604073 / 1000000000000000000)
+WardShell.start25 ['propext', 'Classical.choice', 'Quot.sound'] WardShell.through 19 6 (-4459741 / 1000000000) (-4422228 / 1000000000) (7584132325097 / 1000000000000000000)
+WardShell.start26 ['propext', 'Classical.choice', 'Quot.sound'] WardShell.through 19 7 (-4841640 / 1000000000) (-4806906 / 1000000000) (7463608787872 / 1000000000000000000)
+WardShell.start27 ['propext', 'Classical.choice', 'Quot.sound'] WardShell.through 19 8 (-5157184 / 1000000000) (-5124932 / 1000000000) (7383354430608 / 1000000000000000000)
+WardShell.start28 ['propext', 'Classical.choice', 'Quot.sound'] WardShell.through 19 9 (-5417280 / 1000000000) (-5387252 / 1000000000) (7330423145984 / 1000000000000000000)
+WardShell.start29 ['propext', 'Classical.choice', 'Quot.sound'] WardShell.through 19 10 (-3698171 / 1000000000) (-3667029 / 1000000000) (4477428521423 / 1000000000000000000)
+WardShell.start30 ['propext', 'Classical.choice', 'Quot.sound'] WardShell.through 19 11 (-3997213 / 1000000000) (-3968081 / 1000000000) (4404577113323 / 1000000000000000000)
+WardShell.start31 ['propext', 'Classical.choice', 'Quot.sound'] WardShell.through 19 12 (-2520954 / 1000000000) (-2490910 / 1000000000) (2310400559194 / 1000000000000000000)
+WardShell.start32 ['propext', 'Classical.choice', 'Quot.sound'] WardShell.through 19 13 (-2841654 / 1000000000) (-2813431 / 1000000000) (2224857763665 / 1000000000000000000)
+WardShell.start33 ['propext', 'Classical.choice', 'Quot.sound'] WardShell.through 19 14 (-3120131 / 1000000000) (-3093568 / 1000000000) (2161397100269 / 1000000000000000000)
+WardShell.start34 ['propext', 'Classical.choice', 'Quot.sound'] WardShell.through 19 15 (-3362006 / 1000000000) (-3336961 / 1000000000) (2114381851369 / 1000000000000000000)
+WardShell.start35 ['propext', 'Classical.choice', 'Quot.sound'] WardShell.through 19 16 (-3572053 / 1000000000) (-3548399 / 1000000000) (2079639500920 / 1000000000000000000)
+WardShell.start36 ['propext', 'Classical.choice', 'Quot.sound'] WardShell.through 19 17 (-3754344 / 1000000000) (-3731969 / 1000000000) (2054066373864 / 1000000000000000000)
+WardShell.start37 ['propext', 'Classical.choice', 'Quot.sound'] WardShell.through 19 18 (-2629816 / 1000000000) (-2606691 / 1000000000) (839325138455 / 1000000000000000000)
+WardShell.start38 ['propext', 'Classical.choice', 'Quot.sound'] WardShell.through 19 19 (-2832336 / 1000000000) (-2810396 / 1000000000) (806716002055 / 1000000000000000000)
+WardShell.start39 ['propext', 'Classical.choice', 'Quot.sound'] WardShell.through 19 20 (-3011232 / 1000000000) (-2990389 / 1000000000) (781735251246 / 1000000000000000000)
+WardShell.start40 ['propext', 'Classical.choice', 'Quot.sound'] WardShell.through 19 21 (-3169221 / 1000000000) (-3149395 / 1000000000) (762646236677 / 1000000000000000000)
+WardShell.start41 ['propext', 'Classical.choice', 'Quot.sound'] WardShell.through 19 22 (-2231598 / 1000000000) (-2211142 / 1000000000) (-79705096532 / 1000000000000000000)
+WardShell.alwaysTwenty ['propext', 'Classical.choice', 'Quot.sound'] ∀ (N : ℕ), 0 < N → WardShell.block 19 N < 0
+Initial1 3 matched 4 replayed
+WardShell.initialCorrection ['propext', 'Classical.choice', 'Quot.sound'] WardShell.changeH 1 = -(1 / 8)
+WardShell.removeOnlySquare ['propext', 'Classical.choice', 'Quot.sound'] ∀ (N : ℕ), 0 < N → WardShell.block 0 N + 1 / 16 < 0
+WardShell.removeWholeFirst ['propext', 'Classical.choice', 'Quot.sound'] ∀ (N : ℕ), 0 < N → 0 < WardShell.block 0 (1 + N) - WardShell.changeH 1
+Recover2 4 matched 14 replayed
+WardShell.offsetContrast ['propext', 'Classical.choice', 'Quot.sound'] ∀ (f h : ℕ → ℝ) (n : ℕ) (c : ℝ), WardShell.contrast f h n c = -(f n - h n - c) * WardShell.secondP h n
+WardShell.blindAtCenter ['propext', 'Classical.choice', 'Quot.sound'] ∀ (f h : ℕ → ℝ) (n : ℕ), WardShell.contrast f h n (f n - h n) = 0
+WardShell.recoverCurvature ['propext', 'Classical.choice', 'Quot.sound'] ∀ (f h : ℕ → ℝ) (n : ℕ) (a b : ℝ),
+  a ≠ b → (WardShell.contrast f h n b - WardShell.contrast f h n a) / (b - a) = WardShell.secondP h n
+WardShell.actualContrast ['propext', 'Classical.choice', 'Quot.sound'] ∀ (n : ℕ), WardShell.contrast WardShell.readingP WardShell.pastMean n 0 = WardShell.changeH n * (↑n + 1) / 2
+Earliest1 37 matched 38 replayed
+WardShell.advance ['propext', 'Classical.choice', 'Quot.sound'] ∀ (k m : ℕ) (a b l u x y g : ℝ),
+  a ≤ WardShell.block k m + WardShell.stepH (k + m) ^ 2 →
+    l ≤ WardShell.stepH (k + m) ∧ WardShell.stepH (k + m) ≤ u →
+      x ≤ WardShell.stepH (k + m + 1) ∧ WardShell.stepH (k + m + 1) ≤ y →
+        y - l ≤ g ∧ u - x ≤ g → b ≤ a - g ^ 2 → b ≤ WardShell.block k (m + 1) + WardShell.stepH (k + (m + 1)) ^ 2
+WardShell.baseLow ['propext', 'Classical.choice', 'Quot.sound'] ∀ (k : ℕ) (l u : ℝ),
+  l ≤ WardShell.stepH k ∧ WardShell.stepH k ≤ u → u ≤ 0 → u ^ 2 ≤ WardShell.block k 0 + WardShell.stepH (k + 0) ^ 2
+WardShell.positiveEnd ['propext', 'Classical.choice', 'Quot.sound'] ∀ (k m : ℕ) (l u a : ℝ),
+  l ≤ WardShell.stepH (k + m) ∧ WardShell.stepH (k + m) ≤ u →
+    a ≤ WardShell.block k m + WardShell.stepH (k + m) ^ 2 → u ≤ 0 ∧ l ^ 2 < a → 0 < WardShell.block k m
+WardShell.stepAt1 ['propext', 'Classical.choice', 'Quot.sound'] -250000000 / 1000000000 ≤ WardShell.stepH 1 ∧ WardShell.stepH 1 ≤ -250000000 / 1000000000
+WardShell.stepAt6 ['propext', 'Classical.choice', 'Quot.sound'] -31007890 / 1000000000 ≤ WardShell.stepH 6 ∧ WardShell.stepH 6 ≤ -30814430 / 1000000000
+WardShell.stepAt7 ['propext', 'Classical.choice', 'Quot.sound'] -14826804 / 1000000000 ≤ WardShell.stepH 7 ∧ WardShell.stepH 7 ≤ -14633334 / 1000000000
+WardShell.stepAt8 ['propext', 'Classical.choice', 'Quot.sound'] -18476403 / 1000000000 ≤ WardShell.stepH 8 ∧ WardShell.stepH 8 ≤ -18325926 / 1000000000
+WardShell.stepAt9 ['propext', 'Classical.choice', 'Quot.sound'] -20336678 / 1000000000 ≤ WardShell.stepH 9 ∧ WardShell.stepH 9 ≤ -20216296 / 1000000000
+WardShell.stepAt10 ['propext', 'Classical.choice', 'Quot.sound'] -21184555 / 1000000000 ≤ WardShell.stepH 10 ∧ WardShell.stepH 10 ≤ -21086061 / 1000000000
+WardShell.stepAt11 ['propext', 'Classical.choice', 'Quot.sound'] -12375299 / 1000000000 ≤ WardShell.stepH 11 ∧ WardShell.stepH 11 ≤ -12272695 / 1000000000
+WardShell.stepAt12 ['propext', 'Classical.choice', 'Quot.sound'] -13676535 / 1000000000 ≤ WardShell.stepH 12 ∧ WardShell.stepH 12 ≤ -13589716 / 1000000000
+WardShell.stepAt13 ['propext', 'Classical.choice', 'Quot.sound'] -7433198 / 1000000000 ≤ WardShell.stepH 13 ∧ WardShell.stepH 13 ≤ -7343895 / 1000000000
+WardShell.stepAt14 ['propext', 'Classical.choice', 'Quot.sound'] -8823058 / 1000000000 ≤ WardShell.stepH 14 ∧ WardShell.stepH 14 ≤ -8745661 / 1000000000
+WardShell.stepAt15 ['propext', 'Classical.choice', 'Quot.sound'] -9803509 / 1000000000 ≤ WardShell.stepH 15 ∧ WardShell.stepH 15 ≤ -9735787 / 1000000000
+WardShell.stepAt16 ['propext', 'Classical.choice', 'Quot.sound'] -10488390 / 1000000000 ≤ WardShell.stepH 16 ∧ WardShell.stepH 16 ≤ -10428635 / 1000000000
+WardShell.stepAt17 ['propext', 'Classical.choice', 'Quot.sound'] -6329296 / 1000000000 ≤ WardShell.stepH 17 ∧ WardShell.stepH 17 ≤ -6267325 / 1000000000
+WardShell.stepAt18 ['propext', 'Classical.choice', 'Quot.sound'] -7125042 / 1000000000 ≤ WardShell.stepH 18 ∧ WardShell.stepH 18 ≤ -7069595 / 1000000000
+WardShell.witness2 ['propext', 'Classical.choice', 'Quot.sound'] 0 < WardShell.block 1 1
+WardShell.witness3 ['propext', 'Classical.choice', 'Quot.sound'] 0 < WardShell.block 2 1
+WardShell.witness4 ['propext', 'Classical.choice', 'Quot.sound'] 0 < WardShell.block 3 2
+WardShell.witness5 ['propext', 'Classical.choice', 'Quot.sound'] 0 < WardShell.block 4 1
+WardShell.witness6 ['propext', 'Classical.choice', 'Quot.sound'] 0 < WardShell.block 5 2
+WardShell.witness7 ['propext', 'Classical.choice', 'Quot.sound'] 0 < WardShell.block 6 1
+WardShell.witness8 ['propext', 'Classical.choice', 'Quot.sound'] 0 < WardShell.block 7 6
+WardShell.witness9 ['propext', 'Classical.choice', 'Quot.sound'] 0 < WardShell.block 8 3
+WardShell.witness10 ['propext', 'Classical.choice', 'Quot.sound'] 0 < WardShell.block 9 2
+WardShell.witness11 ['propext', 'Classical.choice', 'Quot.sound'] 0 < WardShell.block 10 1
+WardShell.witness12 ['propext', 'Classical.choice', 'Quot.sound'] 0 < WardShell.block 11 2
+WardShell.witness13 ['propext', 'Classical.choice', 'Quot.sound'] 0 < WardShell.block 12 1
+WardShell.witness14 ['propext', 'Classical.choice', 'Quot.sound'] 0 < WardShell.block 13 6
+WardShell.witness15 ['propext', 'Classical.choice', 'Quot.sound'] 0 < WardShell.block 14 3
+WardShell.witness16 ['propext', 'Classical.choice', 'Quot.sound'] 0 < WardShell.block 15 2
+WardShell.witness17 ['propext', 'Classical.choice', 'Quot.sound'] 0 < WardShell.block 16 1
+WardShell.witness18 ['propext', 'Classical.choice', 'Quot.sound'] 0 < WardShell.block 17 2
+WardShell.witness19 ['propext', 'Classical.choice', 'Quot.sound'] 0 < WardShell.block 18 1
+WardShell.earlierPositive ['propext', 'Classical.choice', 'Quot.sound'] ∀ (a : ℕ), 2 ≤ a → a < 20 → ∃ m, 0 < m ∧ a + m - 1 ≤ 19 ∧ 0 < WardShell.block (a - 1) m
+WardShell.firstPersistent ['propext', 'Classical.choice', 'Quot.sound'] ∀ (a : ℕ), 2 ≤ a → (∀ (m : ℕ), 0 < m → WardShell.block (a - 1) m < 0) → 20 ≤ a

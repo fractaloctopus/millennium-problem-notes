@@ -1,0 +1,35 @@
+Threshold2 6 matched 14 replayed
+WardShell.squareMargin ['propext', 'Classical.choice', 'Quot.sound'] ∀ (b w d q c x z : ℝ), 2 * q * z = x - c → WardShell.margin b w d q c x = 2 * q ^ 2 * (b + w * WardShell.gain d z)
+WardShell.oldExact ['propext', 'Classical.choice', 'Quot.sound'] ∀ (k m : ℕ) (x : ℝ),
+  WardShell.oldBound k m x < 0 ↔
+    WardShell.block k m + WardShell.gain (WardShell.stepH (k + m)) (WardShell.nextH k m x) < 0
+WardShell.resetExact ['propext', 'Classical.choice', 'Quot.sound'] ∀ (k m : ℕ) (x : ℝ),
+  0 < WardShell.resetBound k m x ↔
+    0 < WardShell.control k m + WardShell.ratioW k m * WardShell.gain (WardShell.drift k m) (WardShell.nextD k m x)
+WardShell.beforePrime ['propext', 'Classical.choice', 'Quot.sound'] ∀ (k m : ℕ),
+  Nat.Prime (k + m + 1) →
+    (WardShell.reversedAt k (m + 1) ↔
+      WardShell.oldBound k m (Real.log (WardShell.posN k m)) < 0 ∧
+        0 < WardShell.resetBound k m (Real.log (WardShell.posN k m)))
+WardShell.compositeStep ['propext', 'Classical.choice', 'Quot.sound'] ∀ (k m : ℕ),
+  ¬Nat.Prime (k + m + 1) →
+    (↑m + 2) * -WardShell.drift k (m + 1) = ↑m * -WardShell.drift k m + 1 / (2 * WardShell.posN k m)
+WardShell.compositeBounds ['propext', 'Classical.choice', 'Quot.sound'] ∀ (k m : ℕ),
+  (∀ i ≤ m, ¬Nat.Prime (k + i + 1)) →
+    1 / (4 * WardShell.posN k m) ≤ -WardShell.drift k (m + 1) ∧ -WardShell.drift k (m + 1) ≤ 1 / (4 * (↑k + 1))
+RunBound2 4 matched 8 replayed
+WardShell.firstCost ['propext', 'Classical.choice', 'Quot.sound'] ∀ (k : ℕ),
+  ¬Nat.Prime (k + 1) →
+    WardShell.drift k 1 = -WardShell.scaleA k ∧
+      WardShell.control k 1 = -2 * WardShell.ratioW k 0 * WardShell.scaleA k ^ 2
+WardShell.runGain ['propext', 'Classical.choice', 'Quot.sound'] ∀ (k m : ℕ), (∀ i ≤ m + 1, ¬Nat.Prime (k + i + 1)) → WardShell.control k (m + 1) < WardShell.control k (m + 1 + 1)
+WardShell.prefixCap ['propext', 'Classical.choice', 'Quot.sound'] ∀ (k m : ℕ),
+  (∀ i ≤ m, ¬Nat.Prime (k + i + 1)) →
+    WardShell.control k (m + 1) ≤
+      -2 * WardShell.ratioW k 0 * WardShell.scaleA k ^ 2 +
+        WardShell.ratioW k (m + 1) * (WardShell.scaleA k ^ 2 - WardShell.drift k (m + 1) ^ 2)
+WardShell.lengthExclusion ['propext', 'Classical.choice', 'Quot.sound'] ∀ (k m : ℕ),
+  (∀ i ≤ m, ¬Nat.Prime (k + i + 1)) →
+    WardShell.ratioW k (m + 1) * (WardShell.scaleA k ^ 2 - (1 / (4 * WardShell.posN k m)) ^ 2 / 2) ≤
+        2 * WardShell.ratioW k 0 * WardShell.scaleA k ^ 2 →
+      ¬WardShell.reversedAt k (m + 1 + 1)

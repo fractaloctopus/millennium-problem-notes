@@ -1,0 +1,189 @@
+selectedTransport references selectedBalance massNear transport
+massNear references physicalMass heightBound
+transport references actualSlope windowData
+prefixLoss references firstStep windowBudget
+sameSignAtPrime references primeCentered movingPrime
+stepCorrection references meanStep movingCorrection
+MovingHistory1 9 matched 31 replayed
+WardShell.referenceShift ['propext', 'Classical.choice', 'Quot.sound'] ∀ (f g : ℕ → ℝ) (n : ℕ),
+  WardShell.excess (fun i => f i - g i) n =
+    WardShell.excess (fun i => f i - g n) n - (f n - g n) * WardShell.secondP g n
+WardShell.meanStep ['propext', 'Classical.choice', 'Quot.sound'] ∀ (n : ℕ), WardShell.pastMean (n + 1) - WardShell.pastMean n = WardShell.shifted n / (↑n + 1)
+WardShell.thetaStep ['propext', 'Classical.choice', 'Quot.sound'] ∀ (n : ℕ), WardShell.thetaSum (n + 1) = WardShell.thetaSum n + WardShell.primeWeight (n + 1)
+WardShell.movingCorrection ['propext', 'Classical.choice', 'Quot.sound'] ∀ (n : ℕ),
+  WardShell.excess WardShell.shifted n =
+    WardShell.excess (fun i => WardShell.readingP i - WardShell.pastMean n) n -
+      WardShell.shifted n * WardShell.secondP WardShell.pastMean n
+WardShell.shiftedFormula ['propext', 'Classical.choice', 'Quot.sound'] ∀ (n : ℕ), 0 < n → WardShell.shifted n = (WardShell.thetaSum n - ↑n) / (2 * ↑n)
+WardShell.movingCurve ['propext', 'Classical.choice', 'Quot.sound'] ∀ (n : ℕ),
+  3 ≤ n →
+    2 * ↑n * (↑n + 1) * WardShell.secondP WardShell.shifted n =
+      2 * WardShell.thetaSum (n - 1) / (↑n - 1) + ↑n * WardShell.primeWeight (n + 1) -
+        (↑n + 2) * WardShell.primeWeight n
+WardShell.priorBounds ['propext', 'Classical.choice', 'Quot.sound'] ∀ (n : ℕ), 3 ≤ n → 0 < WardShell.thetaSum (n - 1) / (↑n - 1) ∧ WardShell.thetaSum (n - 1) / (↑n - 1) ≤ Real.log ↑n
+WardShell.movingSigns ['propext', 'Classical.choice', 'Quot.sound'] ∀ (n : ℕ),
+  3 ≤ n →
+    (Nat.Prime n → WardShell.secondP WardShell.shifted n < 0) ∧
+      (¬Nat.Prime n → 0 < WardShell.secondP WardShell.shifted n)
+WardShell.movingPrime ['propext', 'Classical.choice', 'Quot.sound'] ∀ (n : ℕ), 3 ≤ n → Nat.Prime n → (0 < WardShell.excess WardShell.shifted n ↔ WardShell.thetaSum n < ↑n)
+HistoryBudget2 5 matched 8 replayed
+WardShell.stepCorrection ['propext', 'Classical.choice', 'Quot.sound'] ∀ (n : ℕ),
+  WardShell.changeH (n + 1) =
+    WardShell.stepH n ^ 2 - WardShell.stepH (n + 1) ^ 2 - (WardShell.stepH (n + 1) - WardShell.stepH n) ^ 2
+WardShell.windowBudget ['propext', 'Classical.choice', 'Quot.sound'] ∀ (k N : ℕ),
+  ∑ j ∈ Finset.range N, WardShell.changeH (k + j + 1) =
+    WardShell.stepH k ^ 2 - WardShell.stepH (k + N) ^ 2 -
+      ∑ j ∈ Finset.range N, (WardShell.stepH (k + j + 1) - WardShell.stepH (k + j)) ^ 2
+WardShell.firstStep ['propext', 'Classical.choice', 'Quot.sound'] WardShell.stepH 0 = 0 ∧ WardShell.stepH 1 = -1 / 4
+WardShell.prefixLoss ['propext', 'Classical.choice', 'Quot.sound'] ∀ (N : ℕ), 0 < N → ∑ j ∈ Finset.range N, WardShell.changeH (j + 1) ≤ -(1 / 16) - WardShell.stepH N ^ 2
+WardShell.sameSignAtPrime ['propext', 'Classical.choice', 'Quot.sound'] ∀ (n : ℕ),
+  3 ≤ n →
+    Nat.Prime n →
+      (0 < WardShell.excess WardShell.shifted n ↔
+        0 < WardShell.excess (fun j => WardShell.readingP j - WardShell.pastMean n) n)
+ShellMass3 5 matched 14 replayed
+WardShell.ringRegular ['propext', 'Classical.choice', 'Quot.sound'] ∀ (B h r : ℝ), 0 < h → 0 < r → ContinuousAt (WardShell.ringMass B h 1) r
+WardShell.windowData ['propext', 'Classical.choice', 'Quot.sound'] ∀ (B h a b : ℝ),
+  0 < B →
+    0 < h →
+      0 < a →
+        a < b → 0 < WardShell.windowMass B h a b 1 ∧ HasDerivAt (WardShell.windowMass B h a b) (WardShell.rim B h a b) 1
+WardShell.scaledRing ['propext', 'Classical.choice', 'Quot.sound'] ∀ (B h t x : ℝ), 0 < t → √t * WardShell.ringMass B h t (x * √t) = t ^ (-1 - 2 * h) * WardShell.ringMass B h 1 x
+WardShell.modelIntegral ['propext', 'Classical.choice', 'Quot.sound'] ∀ (B h a b t u : ℝ),
+  0 < t →
+    0 < u →
+      2 * WardShell.width h u * ∫ (r : ℝ) in a * √u..b * √u, WardShell.ringMass B h t r =
+        WardShell.modelMass B h a b t u
+WardShell.physicalMass ['propext', 'Classical.choice', 'Quot.sound'] ∀ (U : ℝ → WardShell.Field3) (B h a b t u : ℝ),
+  0 < h →
+    0 < a →
+      a < b →
+        0 < t →
+          0 < u →
+            (∀ (p : WardShell.Point3),
+                WardShell.closedShell h u a b p → U t =ᶠ[𝓝 p] WardShell.swirl3 (WardShell.swirlG B h t)) →
+              WardShell.actualMass U h a b t u = WardShell.modelMass B h a b t u
+Neighborhood2 2 matched 2 replayed
+WardShell.heightBound ['propext', 'Classical.choice', 'Quot.sound'] ∀ (t q d z e : ℝ), 0 < t → 1 / 4 ≤ d → z = q ^ d * e → |z| ≤ (t / 2) ^ d → q * (1 - e ^ 2) ≤ t → q ≤ 2 * t
+WardShell.massNear ['propext', 'Classical.choice', 'Quot.sound'] ∀ (u v A D : NavierStokes.ProblemStatement.VelocityField) (c h X Q a b : ℝ),
+  0 < h →
+    h < 1 / 100 →
+      0 < X →
+        0 < Q →
+          0 < a →
+            a < b →
+              4 * X < a ^ 2 →
+                (∀ (w : NavierStokes.ProblemStatement.SpaceTime),
+                    w.1 < 1 → v w = NavierStokes.SpatialCurl.spatialCurl A w + D w) →
+                  WardShell.exteriorOA h Q X c A D →
+                    WardShell.agreeOA u v →
+                      ∀ᶠ (t : ℝ) in 𝓝[>] 0,
+                        ∀ᶠ (z : ℝ × ℝ) in 𝓝 (t, t),
+                          WardShell.actualMass (WardShell.pullOA u) h a b z.1 z.2 =
+                            WardShell.modelMass (2 ^ (1 / 2 + h) * c) h a b z.1 z.2
+Motion2 4 matched 16 replayed
+WardShell.ratioSlope ['propext', 'Classical.choice', 'Quot.sound'] ∀ (X Y : ℝ → ℝ) (x t m n : ℝ),
+  0 < t →
+    X x = t → Y x = t → HasDerivAt X m x → HasDerivAt Y n x → HasDerivAt (fun v => √(Y v / X v)) ((n - m) / (2 * t)) x
+WardShell.modelSlope ['propext', 'Classical.choice', 'Quot.sound'] ∀ (B h a b t : ℝ) (X Y : ℝ → ℝ) (x m n : ℝ),
+  0 < t →
+    HasDerivAt (WardShell.windowMass B h a b) (WardShell.rim B h a b) 1 →
+      X x = t →
+        Y x = t →
+          HasDerivAt X m x →
+            HasDerivAt Y n x →
+              HasDerivAt (fun v => WardShell.modelMass B h a b (X v) (Y v)) (WardShell.pathRate B h a b t m n) x
+WardShell.actualSlope ['propext', 'Classical.choice', 'Quot.sound'] ∀ (U : ℝ → WardShell.Field3) (B h a b t : ℝ) (X Y : ℝ → ℝ) (x m n : ℝ),
+  0 < t →
+    HasDerivAt (WardShell.windowMass B h a b) (WardShell.rim B h a b) 1 →
+      (∀ᶠ (z : ℝ × ℝ) in 𝓝 (t, t), WardShell.actualMass U h a b z.1 z.2 = WardShell.modelMass B h a b z.1 z.2) →
+        X x = t →
+          Y x = t →
+            HasDerivAt X m x →
+              HasDerivAt Y n x →
+                HasDerivAt (fun v => WardShell.actualMass U h a b (X v) (Y v)) (WardShell.pathRate B h a b t m n) x
+WardShell.transport ['propext', 'Classical.choice', 'Quot.sound'] ∀ (U : ℝ → WardShell.Field3) (B h a b t : ℝ),
+  0 < B →
+    0 < h →
+      0 < a →
+        a < b →
+          0 < t →
+            (∀ᶠ (z : ℝ × ℝ) in 𝓝 (t, t), WardShell.actualMass U h a b z.1 z.2 = WardShell.modelMass B h a b z.1 z.2) →
+              have M := WardShell.actualMass U h a b t t;
+              have I := WardShell.interiorRate B h a b t;
+              have W := WardShell.wallRate B h a b t;
+              0 < M ∧
+                0 < I + W ∧
+                  I + W = (1 / 2 + 3 * h) * M / t ∧
+                    HasDerivAt (fun v => WardShell.actualMass U h a b (1 - v) t) I (1 - t) ∧
+                      HasDerivAt (fun v => WardShell.actualMass U h a b t (1 - v)) W (1 - t) ∧
+                        HasDerivAt (fun v => WardShell.actualMass U h a b (1 - v) (1 - v)) (I + W) (1 - t)
+SelectedTransport1 1 matched 1 replayed
+WardShell.selectedTransport ['propext', 'Classical.choice', 'Quot.sound'] ∃ a f,
+  have u :=
+    NavierStokes.R3CompactCandidate.velocity (NavierStokes.LocalScheduleWitness.potentialSum a)
+      (NavierStokes.LocalScheduleWitness.directSum a);
+  have p := NavierStokes.R3CompactCandidate.pressure (NavierStokes.LocalScheduleWitness.pressureSum a);
+  have C :=
+    NavierStokes.BaseExterior.nominalHeatNormalization NavierStokes.CorrectionInitialization.ActualPrimary.nominal;
+  NavierStokesR3.ProblemStatement.CandidateProperties 1 u p f NavierStokes.SpatialLocalization.supportCylinder ∧
+    NavierStokes.LocalPaper.Properties NavierStokes.CorrectionInitialization.ActualPrimary.h
+        (NavierStokes.LocalPaperDomain.qstar a) NavierStokes.LocalPaperDomain.innerEdge
+        NavierStokes.LocalPaperDomain.outerEdge C (NavierStokes.LocalPotentialRebundle.potential a)
+        (NavierStokes.LocalPotentialRebundle.direct a) (NavierStokes.LocalAngularGrowth.selectedRawVelocity a)
+        (NavierStokes.LocalPotentialRebundle.pressure a) ∧
+      0 < C ∧
+        Filter.Tendsto (fun t => √t * WardShell.enstrophy (WardShell.vortSq (WardShell.pullOA u t))) (𝓝[>] 0)
+            Filter.atTop ∧
+          ∀ (a₀ b : ℝ),
+            0 < a₀ →
+              a₀ < b →
+                4 * NavierStokes.LocalPaperDomain.outerEdge < a₀ ^ 2 →
+                  ∀ᶠ (t : ℝ) in 𝓝[>] 0,
+                    have B := 2 ^ (1 / 2 + NavierStokes.CorrectionInitialization.ActualPrimary.h) * C;
+                    have M :=
+                      WardShell.actualMass (WardShell.pullOA u) NavierStokes.CorrectionInitialization.ActualPrimary.h a₀
+                        b t t;
+                    have I := WardShell.interiorRate B NavierStokes.CorrectionInitialization.ActualPrimary.h a₀ b t;
+                    have W := WardShell.wallRate B NavierStokes.CorrectionInitialization.ActualPrimary.h a₀ b t;
+                    (0 < M ∧
+                        0 < I + W ∧
+                          I + W = (1 / 2 + 3 * NavierStokes.CorrectionInitialization.ActualPrimary.h) * M / t ∧
+                            HasDerivAt
+                                (fun v =>
+                                  WardShell.actualMass (WardShell.pullOA u)
+                                    NavierStokes.CorrectionInitialization.ActualPrimary.h a₀ b (1 - v) t)
+                                I (1 - t) ∧
+                              HasDerivAt
+                                  (fun v =>
+                                    WardShell.actualMass (WardShell.pullOA u)
+                                      NavierStokes.CorrectionInitialization.ActualPrimary.h a₀ b t (1 - v))
+                                  W (1 - t) ∧
+                                HasDerivAt
+                                  (fun v =>
+                                    WardShell.actualMass (WardShell.pullOA u)
+                                      NavierStokes.CorrectionInitialization.ActualPrimary.h a₀ b (1 - v) (1 - v))
+                                  (I + W) (1 - t)) ∧
+                      ∀ (x : WardShell.Point3),
+                        WardShell.closedShell NavierStokes.CorrectionInitialization.ActualPrimary.h t a₀ b x →
+                          DifferentiableAt ℝ (WardShell.pullOA u t) x ∧
+                            (fderiv ℝ (WardShell.pullOA u t) x) (WardShell.curl3 (WardShell.pullOA u t) x) = 0 ∧
+                              WardShell.stretchingDensity (WardShell.pullOA u t) x = 0 ∧
+                                have w := WardShell.axialField (WardShell.pullOA u t) x;
+                                have L := WardShell.lap3 (WardShell.axialField (WardShell.pullOA u t)) x;
+                                w < 0 ∧
+                                  L < 0 ∧
+                                    HasDerivAt (fun v => WardShell.axialField (WardShell.pullOA u (1 - v)) x) L
+                                        (1 - t) ∧
+                                      HasDerivAt (fun v => WardShell.vortSq (WardShell.pullOA u (1 - v)) x) (2 * w * L)
+                                          (1 - t) ∧
+                                        0 < 2 * w * L ∧
+                                          have E :=
+                                            WardShell.lap3 (fun y => WardShell.vortSq (WardShell.pullOA u t) y / 2) x;
+                                          have D := WardShell.dissipation (WardShell.pullOA u t) x;
+                                          0 ≤ D ∧
+                                            D < E ∧
+                                              E - D = w * L ∧
+                                                HasDerivAt
+                                                  (fun v => WardShell.vortSq (WardShell.pullOA u (1 - v)) x / 2) (E - D)
+                                                  (1 - t)

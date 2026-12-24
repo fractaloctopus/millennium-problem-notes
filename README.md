@@ -5,11 +5,15 @@
 
 ## Edition 03 · 24 December 2026
 
-[Edition 03](https://doi.org/10.5281/zenodo.25586264) · [Reader’s guide 1.2](https://doi.org/10.5281/zenodo.25586265) · [What changes when I move the reference?](https://doi.org/10.5281/zenodo.25586277) · [Comparison 017](https://doi.org/10.5281/zenodo.25582426)
+[Edition 03](https://doi.org/10.5281/zenodo.25586264) · [Reader’s guide 1.2](https://doi.org/10.5281/zenodo.25586265) · [Moving References 1.1](https://doi.org/10.5281/zenodo.25587172) · [Version 1.0](https://doi.org/10.5281/zenodo.25586277) · [Comparison 017](https://doi.org/10.5281/zenodo.25582426)
+
+At 130, did I keep the prime at 127? With the real primes the reversal can disappear and return. If I keep the earlier history fixed and try one first arrival at a time, the passing lengths form a single interval whenever any pass.
+
+[Paper](Moving-References-1.1/Ward-Moving-References-1.1.pdf) · [Download and verify](Releases/Moving-References-1.1/) · [One example at 115](Moving-References-1.1/Visual-guide.pdf) · [Study 022 and the additional checks](Moving-References-1.1/Companion/Studies/Moving/022/Checks/)
 
 At 17 the original prime-only margin is positive. The score measured from the peak is negative. Which part of the second calculation changed the sign?
 
-[Read the seven papers](Edition-03/Ward-Mathematical-Notes-03.pdf) · [Try one example per paper](Edition-03/Guide/) · [Read the moving-references paper](Edition-03/Ward-Moving-References-1.0.pdf) · [Check the evidence](Edition-03/Ward-Verification-03.pdf)
+[Read the seven papers](Edition-03/Ward-Mathematical-Notes-03.pdf) · [Try one example per paper](Edition-03/Guide/) · [Original working paper 1.0](Edition-03/Ward-Moving-References-1.0.pdf) · [Check the evidence](Edition-03/Ward-Verification-03.pdf)
 
 ![The later sum takes the score down at 17 and up at 27,466,501.](Edition-03/Study-044-figure.png)
 

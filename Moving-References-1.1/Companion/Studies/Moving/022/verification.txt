@@ -1,0 +1,167 @@
+EarlySign1 3 matched 3 replayed
+WardShell.largeLogs ['propext', 'Classical.choice', 'Quot.sound'] ∀ (x : ℝ), 10000 ≤ x → 9 ≤ Real.log x ∧ 100 * Real.log x ^ 2 ≤ x
+WardShell.earlyProduct ['propext', 'Classical.choice', 'Quot.sound'] ∀ (x t L A V : ℝ),
+  9 ≤ L →
+    100 * L ^ 2 ≤ x →
+      x ≤ 2 * t + 1 →
+        t + L ≤ x →
+          x - t - 2 * L + 1 / 2 ≤ A →
+            x - 2 * t - 2 * L ≤ V → V ≤ x - 2 * t - 2 * L + 1 → A * V + L * (x - 2 * t - 1) ≤ 0
+WardShell.shapeEstimate ['propext', 'Classical.choice', 'Quot.sound'] ∀ (x t : ℝ),
+  10000 ≤ x →
+    x ≤ 2 * t + 1 →
+      t + Real.log x ≤ x →
+        (x + 1 - t - Real.log (x + 1) - (1 + 2 / x) * Real.log x) *
+              (x - 2 * t - 2 * Real.log x + x * (Real.log (x + 1) - Real.log x)) +
+            Real.log x * (x - 2 * t - 1) * ((x + 2) ^ 2 / (x * (x - 1))) ≤
+          0
+Descent1 2 matched 2 replayed
+WardShell.earlyDelta ['propext', 'Classical.choice', 'Quot.sound'] ∀ (x t L H : ℝ),
+  1 < x →
+    (x + 1 - t - H - (1 + 2 / x) * L) * (x - 2 * t - 2 * L + x * (H - L)) +
+          L * (x - 2 * t - 1) * ((x + 2) ^ 2 / (x * (x - 1))) ≤
+        0 →
+      have o := (t - (x - 1)) / (2 * (x - 1) * x);
+      have d := (t - x) / (2 * x * (x + 1));
+      have z := (t + L - x) / (2 * x * (x + 1));
+      have y := (t + H - (x + 1)) / (2 * (x + 1) * (x + 2));
+      z ^ 2 + (z - o) ^ 2 - (d - o) ^ 2 - (y ^ 2 + (y - d) ^ 2) ≤ 0
+WardShell.earlyDescent ['propext', 'Classical.choice', 'Quot.sound'] ∀ (a j : ℕ) (t : ℝ),
+  10000 ≤ ↑(a + j) →
+    ↑(a + j) ≤ 2 * t + 1 →
+      t + Real.log ↑(a + j) ≤ ↑(a + j) → WardShell.retainedScore a t (j + 1) ≤ WardShell.retainedScore a t j
+Middle1 2 matched 4 replayed
+WardShell.midMagnitude ['propext', 'Classical.choice', 'Quot.sound'] ∀ (k x t : ℝ),
+  0 < k →
+    10000 ≤ x →
+      19 * k ≤ 20 * t →
+        20 * t ≤ 21 * k →
+          2 * t + 1 ≤ x →
+            x ≤ 2 * (t + Real.log x) →
+              ((t - k) / (2 * k * (k + 1))) ^ 2 < ((t + Real.log x - x) / (2 * x * (x + 1))) ^ 2
+WardShell.bridgeNegative ['propext', 'Classical.choice', 'Quot.sound'] ∀ (a j : ℕ) (t : ℝ),
+  10001 ≤ a →
+    19 * ↑(a - 1) ≤ 20 * t →
+      20 * t ≤ 21 * ↑(a - 1) →
+        2 * t + 1 ≤ ↑(a + j) → ↑(a + j) ≤ 2 * (t + Real.log ↑(a + j)) → WardShell.retainedScore a t j < 0
+Join1 2 matched 6 replayed
+WardShell.staysPastLog ['propext', 'Classical.choice', 'Quot.sound'] ∀ (a i k : ℕ), 10001 ≤ a → i ≤ k → ∀ (t : ℝ), t + Real.log ↑(a + i) ≤ ↑(a + i) → t + Real.log ↑(a + k) ≤ ↑(a + k)
+WardShell.joinEarly ['propext', 'Classical.choice', 'Quot.sound'] ∀ (a : ℕ),
+  10001 ≤ a →
+    19 * ↑(a - 1) ≤ 20 * WardShell.thetaSum (a - 1) →
+      20 * WardShell.thetaSum (a - 1) ≤ 21 * ↑(a - 1) →
+        (∀ (l : ℕ), WardShell.eligible a l → WardShell.thetaSum (a - 1) + Real.log ↑(a + l) ≤ ↑(a + l)) →
+          (∀ (l i : ℕ), l ≤ i → WardShell.eligible a l → 0 < WardShell.resetScore a i) → WardShell.noHole a
+Entry1 3 matched 3 replayed
+WardShell.energyGap ['propext', 'Classical.choice', 'Quot.sound'] ∀ (j L d : ℝ), 9 ≤ L → 2 * L ≤ j → j + 1 - L ≤ d → j * (11 / 10) ^ 2 + (d - (j + 1 - L)) ^ 2 + (L - 4 / 5) ^ 2 < d ^ 2
+WardShell.initialScale ['propext', 'Classical.choice', 'Quot.sound'] ∀ (k x t : ℝ),
+  10000 ≤ k →
+    k + 1 ≤ x →
+      20 * t ≤ 21 * k →
+        x ≤ t + Real.log x →
+          |2 * k * (k + 1) * ((t - x) / (2 * x * (x + 1)) - (t - (x - 1)) / (2 * (x - 1) * x))| ≤ 11 / 10
+WardShell.endScale ['propext', 'Classical.choice', 'Quot.sound'] ∀ (k x t : ℝ),
+  10000 ≤ k →
+    k + 1 ≤ x →
+      20 * t ≤ 21 * k →
+        x ≤ t + Real.log x →
+          |2 * k * (k + 1) * ((t + Real.log x - x) / (2 * x * (x + 1)) - (t - (x - 1)) / (2 * (x - 1) * x))| ≤
+            Real.log x - 4 / 5
+Barrier2 1 matched 14 replayed
+WardShell.startBarrier ['propext', 'Classical.choice', 'Quot.sound'] ∀ (a j : ℕ) (t : ℝ),
+  10001 ≤ a →
+    20 * t ≤ 21 * ↑(a - 1) →
+      2 * Real.log ↑(a + j) ≤ ↑j → WardShell.retainedScore a t j < 0 → t + Real.log ↑(a + j) ≤ ↑(a + j)
+Connected1 3 matched 6 replayed
+WardShell.thresholdStep ['propext', 'Classical.choice', 'Quot.sound'] ∀ (a l i : ℕ), 10001 ≤ a → l < i → 2 * Real.log ↑(a + l) < ↑l → 2 * Real.log ↑(a + i) + 9 / 10 ≤ ↑i
+WardShell.fromThresholds ['propext', 'Classical.choice', 'Quot.sound'] ∀ (a : ℕ),
+  10001 ≤ a →
+    19 * ↑(a - 1) ≤ 20 * WardShell.thetaSum (a - 1) →
+      20 * WardShell.thetaSum (a - 1) ≤ 21 * ↑(a - 1) →
+        (∀ (j : ℕ), 0 < WardShell.resetScore a j → 2 * Real.log ↑(a + j) < ↑j) →
+          (∀ (j : ℕ), 2 * Real.log ↑(a + j) + 9 / 10 ≤ ↑j → 0 < WardShell.resetScore a j) → WardShell.noHole a
+WardShell.smallFromCut ['propext', 'Classical.choice', 'Quot.sound'] ∀ (a j : ℕ),
+  WardShell.late (WardShell.thetaSum (a - 1)) ↑(a + j) →
+    WardShell.settled a j →
+      (∀ (l i k : ℕ),
+          l ≤ i → i ≤ k → k ≤ j → WardShell.eligible a l → WardShell.eligible a k → WardShell.eligible a i) →
+        WardShell.noHole a
+Units2 5 matched 11 replayed
+WardShell.scaledValues ['propext', 'Classical.choice', 'Quot.sound'] ∀ (a : ℕ), 0 < a → WardShell.unitM a 1 = 1 ∧ WardShell.unitB a 1 = -4 * ↑a / (↑a + 1)
+WardShell.unitUpdate ['propext', 'Classical.choice', 'Quot.sound'] ∀ (a j : ℕ), 0 < a → (↑j + 2) * WardShell.unitM a (j + 1) = ↑j * WardShell.unitM a j + 2 * ↑a / (↑a + ↑j)
+WardShell.unitStep ['propext', 'Classical.choice', 'Quot.sound'] ∀ (a j : ℕ),
+  WardShell.unitB a (j + 1) =
+    WardShell.unitB a j +
+      2 * ↑a * ((↑j + 2) / (↑a + ↑j + 1)) * WardShell.unitM a (j + 1) *
+        (WardShell.unitM a j - WardShell.unitM a (j + 1))
+WardShell.unitSandwich ['propext', 'Classical.choice', 'Quot.sound'] ∀ (a j : ℕ),
+  0 < a →
+    1 ≤ j →
+      ↑a / (↑a + ↑j) ≤ WardShell.unitM a j ∧
+        WardShell.unitM a j ≤ 1 ∧ 2 * (↑j - 1) ≤ 3 * (↑a + ↑j) * (1 - WardShell.unitM a j)
+WardShell.scaledScore ['propext', 'Classical.choice', 'Quot.sound'] ∀ (a j : ℕ),
+  0 < a →
+    16 * ↑a ^ 3 * WardShell.resetScore a j =
+      WardShell.unitB a j +
+        2 * (↑a / (↑a + ↑j + 1)) * WardShell.speed a j * (WardShell.unitM a j - WardShell.speed a j / (↑j + 2))
+Prefix1 6 matched 11 replayed
+WardShell.cubeLog ['propext', 'Classical.choice', 'Quot.sound'] ∀ (x : ℝ), 10000 ≤ x → 10 * Real.log x ^ 3 ≤ x
+WardShell.unitFalls ['propext', 'Classical.choice', 'Quot.sound'] ∀ (a j : ℕ), 0 < a → 1 ≤ j → WardShell.unitM a (j + 1) ≤ WardShell.unitM a j
+WardShell.prefixMin ['propext', 'Classical.choice', 'Quot.sound'] ∀ (a j : ℕ), 0 < a → 1 ≤ j → -4 < WardShell.unitB a j
+WardShell.simpleCap ['propext', 'Classical.choice', 'Quot.sound'] ∀ (a j : ℕ), 0 < a → 1 ≤ j → WardShell.unitB a j ≤ WardShell.unitB a 1 + 2 * (↑j + 1) * (1 - WardShell.unitM a j)
+WardShell.prefixMax ['propext', 'Classical.choice', 'Quot.sound'] ∀ (a j : ℕ), 0 < a → 1 ≤ j → WardShell.unitB a j ≤ -4 + (4 + 2 * ↑j * (↑j + 1)) / ↑a
+WardShell.longGain ['propext', 'Classical.choice', 'Quot.sound'] ∀ (a p r : ℕ),
+  0 < a →
+    1 ≤ p →
+      a ≤ 10 * p →
+        p ≤ r →
+          2 * r ≤ a → WardShell.unitB a p + ↑a / 10 * (WardShell.unitM a p - WardShell.unitM a r) ≤ WardShell.unitB a r
+Delay2 4 matched 11 replayed
+WardShell.scaleSpeed ['propext', 'Classical.choice', 'Quot.sound'] ∀ (a j : ℕ),
+  10001 ≤ a →
+    1 ≤ j →
+      2 * (↑a / (↑a + ↑j)) * Real.log (↑a + ↑j) ≤ WardShell.speed a j ∧ WardShell.speed a j ≤ 2 * Real.log (↑a + ↑j)
+WardShell.shortGain ['propext', 'Classical.choice', 'Quot.sound'] ∀ (a j L u v : ℝ),
+  10001 ≤ a →
+    0 ≤ j →
+      9 ≤ L →
+        j ≤ 2 * L →
+          u ≤ 1 →
+            2 * (a / (a + j)) * L ≤ v →
+              v ≤ 2 * L → 2 * (a / (a + j + 1)) * v * (u - v / (j + 2)) ≤ 4 * L * (1 / (L + 1) + j / a)
+WardShell.shortLoss ['propext', 'Classical.choice', 'Quot.sound'] ∀ (a j L : ℝ),
+  10001 ≤ a →
+    0 ≤ j → 9 ≤ L → 10 * L ^ 3 ≤ a + j → j ≤ 2 * L → -4 + (4 + 2 * j * (j + 1)) / a + 4 * L * (1 / (L + 1) + j / a) < 0
+WardShell.necessaryDelay ['propext', 'Classical.choice', 'Quot.sound'] ∀ (a j : ℕ), 10001 ≤ a → 0 < WardShell.resetScore a j → 2 * Real.log ↑(a + j) < ↑j
+Gain1 2 matched 2 replayed
+WardShell.windowProduct ['propext', 'Classical.choice', 'Quot.sound'] ∀ (a j L : ℝ),
+  10001 ≤ a →
+    0 ≤ j →
+      9 ≤ L →
+        100 * L ^ 2 ≤ a + j →
+          10 * L ^ 3 ≤ a + j →
+            2 * L + 9 / 10 ≤ j → 2 * j ≤ a → 1 < (a / (a + j + 1)) ^ 2 * (L * (a / (a + j + 1) - 2 * L / (j + 2)))
+WardShell.gainEnough ['propext', 'Classical.choice', 'Quot.sound'] ∀ (a j L u v : ℝ),
+  10001 ≤ a →
+    0 ≤ j →
+      9 ≤ L →
+        100 * L ^ 2 ≤ a + j →
+          10 * L ^ 3 ≤ a + j →
+            2 * L + 9 / 10 ≤ j →
+              2 * j ≤ a →
+                a / (a + j) ≤ u →
+                  2 * (a / (a + j)) * L ≤ v → v ≤ 2 * L → 4 < 2 * (a / (a + j + 1)) * v * (u - v / (j + 2))
+Interval1 5 matched 18 replayed
+WardShell.prefixHalf ['propext', 'Classical.choice', 'Quot.sound'] ∀ (a : ℕ), 10001 ≤ a → 0 < WardShell.unitB a (a / 2)
+WardShell.prefixBeyond ['propext', 'Classical.choice', 'Quot.sound'] ∀ (a j : ℕ), 10001 ≤ a → a / 2 ≤ j → 0 < WardShell.baseSum a j
+WardShell.sufficientDelay ['propext', 'Classical.choice', 'Quot.sound'] ∀ (a j : ℕ), 10001 ≤ a → 2 * Real.log ↑(a + j) + 9 / 10 ≤ ↑j → 0 < WardShell.resetScore a j
+WardShell.largeConnected ['propext', 'Classical.choice', 'Quot.sound'] ∀ (a : ℕ),
+  10001 ≤ a →
+    19 * ↑(a - 1) ≤ 20 * WardShell.thetaSum (a - 1) →
+      20 * WardShell.thetaSum (a - 1) ≤ 21 * ↑(a - 1) → WardShell.noHole a
+WardShell.noReentry ['propext', 'Classical.choice', 'Quot.sound'] ∀ (a : ℕ),
+  10001 ≤ a →
+    19 * ↑(a - 1) ≤ 20 * WardShell.thetaSum (a - 1) →
+      20 * WardShell.thetaSum (a - 1) ≤ 21 * ↑(a - 1) →
+        ∀ (l i : ℕ),
+          l ≤ i → WardShell.eligible a l → ¬WardShell.eligible a i → ∀ (k : ℕ), i ≤ k → ¬WardShell.eligible a k

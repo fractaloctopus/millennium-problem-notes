@@ -5,7 +5,11 @@
 
 ## Where to start with Edition 03 · 24 December 2026
 
-[Edition 03](https://doi.org/10.5281/zenodo.25586264) · [Reader’s guide 1.2](https://doi.org/10.5281/zenodo.25586265) · [What changes when I move the reference?](https://doi.org/10.5281/zenodo.25586277) · [Comparison 017](https://doi.org/10.5281/zenodo.25582426)
+[Edition 03](https://doi.org/10.5281/zenodo.25586264) · [Reader’s guide 1.2](https://doi.org/10.5281/zenodo.25586265) · [Moving References 1.1](https://doi.org/10.5281/zenodo.25587172) · [Version 1.0](https://doi.org/10.5281/zenodo.25586277) · [Comparison 017](https://doi.org/10.5281/zenodo.25582426)
+
+For the two histories, compare the rows on page 13. Page 21 distinguishes the numerical checks from the Lean arguments.
+
+[Paper](Moving-References-1.1/Ward-Moving-References-1.1.pdf) · [One example at 115](Moving-References-1.1/Visual-guide.pdf) · [Study 022 and the additional checks](Moving-References-1.1/Companion/Studies/Moving/022/Checks/)
 
 * [Reader’s guide](Edition-03/Guide/) · [Illustrated PDF](Edition-03/Ward-Readers-Guide-1.2.pdf) · [Individual papers](Edition-03/Companion/Papers/)
 * [Note 01](Edition-03/Companion/Papers/01-riemann.pdf) starts with the sign at 17. [Studies 043–045](Edition-03/Companion/Studies/) ask how much of the score I already knew at the peak.

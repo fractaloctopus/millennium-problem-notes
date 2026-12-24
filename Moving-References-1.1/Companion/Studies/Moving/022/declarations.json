@@ -1,0 +1,925 @@
+[
+  {
+    "module": "EarlySign",
+    "sha256": "f84f5a89c309e509b0c1c889704b4791f2b6866c7053765bc0e59eb7706e990c",
+    "matched": 3,
+    "replayed": 3,
+    "targets": [
+      "WardShell.largeLogs",
+      "WardShell.earlyProduct",
+      "WardShell.shapeEstimate"
+    ],
+    "declarations": [
+      {
+        "name": "WardShell.shapeEstimate",
+        "statement": "∀ (x t : ℝ),\n  10000 ≤ x →\n    x ≤ 2 * t + 1 →\n      t + Real.log x ≤ x →\n        (x + 1 - t - Real.log (x + 1) - (1 + 2 / x) * Real.log x) *\n              (x - 2 * t - 2 * Real.log x + x * (Real.log (x + 1) - Real.log x)) +\n            Real.log x * (x - 2 * t - 1) * ((x + 2) ^ 2 / (x * (x - 1))) ≤\n          0",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "name": "WardShell.earlyProduct",
+        "statement": "∀ (x t L A V : ℝ),\n  9 ≤ L →\n    100 * L ^ 2 ≤ x →\n      x ≤ 2 * t + 1 →\n        t + L ≤ x →\n          x - t - 2 * L + 1 / 2 ≤ A →\n            x - 2 * t - 2 * L ≤ V → V ≤ x - 2 * t - 2 * L + 1 → A * V + L * (x - 2 * t - 1) ≤ 0",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "name": "WardShell.largeLogs",
+        "statement": "∀ (x : ℝ), 10000 ≤ x → 9 ≤ Real.log x ∧ 100 * Real.log x ^ 2 ≤ x",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      }
+    ]
+  },
+  {
+    "module": "Descent",
+    "sha256": "321c20ab457bc4969e13616375ab947fb4399cc642b6c834fbf27d72b3338647",
+    "matched": 2,
+    "replayed": 2,
+    "targets": [
+      "WardShell.earlyDelta",
+      "WardShell.earlyDescent"
+    ],
+    "declarations": [
+      {
+        "name": "WardShell.earlyDescent",
+        "statement": "∀ (a j : ℕ) (t : ℝ),\n  10000 ≤ ↑(a + j) →\n    ↑(a + j) ≤ 2 * t + 1 →\n      t + Real.log ↑(a + j) ≤ ↑(a + j) → WardShell.retainedScore a t (j + 1) ≤ WardShell.retainedScore a t j",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "name": "WardShell.earlyDelta",
+        "statement": "∀ (x t L H : ℝ),\n  1 < x →\n    (x + 1 - t - H - (1 + 2 / x) * L) * (x - 2 * t - 2 * L + x * (H - L)) +\n          L * (x - 2 * t - 1) * ((x + 2) ^ 2 / (x * (x - 1))) ≤\n        0 →\n      have o := (t - (x - 1)) / (2 * (x - 1) * x);\n      have d := (t - x) / (2 * x * (x + 1));\n      have z := (t + L - x) / (2 * x * (x + 1));\n      have y := (t + H - (x + 1)) / (2 * (x + 1) * (x + 2));\n      z ^ 2 + (z - o) ^ 2 - (d - o) ^ 2 - (y ^ 2 + (y - d) ^ 2) ≤ 0",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      }
+    ]
+  },
+  {
+    "module": "Middle",
+    "sha256": "cd5c278de69df8020ffc4c2295838faf66738d918cb9b48ebed5e3369488954c",
+    "matched": 2,
+    "replayed": 4,
+    "targets": [
+      "WardShell.midMagnitude",
+      "WardShell.bridgeNegative"
+    ],
+    "declarations": [
+      {
+        "name": "WardShell.bridgeNegative._proof_2",
+        "statement": "∀ (a j : ℕ), 10001 ≤ a → ¬10000 ≤ a + j → False",
+        "axioms": [
+          "propext",
+          "Quot.sound"
+        ]
+      },
+      {
+        "name": "WardShell.bridgeNegative",
+        "statement": "∀ (a j : ℕ) (t : ℝ),\n  10001 ≤ a →\n    19 * ↑(a - 1) ≤ 20 * t →\n      20 * t ≤ 21 * ↑(a - 1) →\n        2 * t + 1 ≤ ↑(a + j) → ↑(a + j) ≤ 2 * (t + Real.log ↑(a + j)) → WardShell.retainedScore a t j < 0",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "name": "WardShell.midMagnitude",
+        "statement": "∀ (k x t : ℝ),\n  0 < k →\n    10000 ≤ x →\n      19 * k ≤ 20 * t →\n        20 * t ≤ 21 * k →\n          2 * t + 1 ≤ x →\n            x ≤ 2 * (t + Real.log x) →\n              ((t - k) / (2 * k * (k + 1))) ^ 2 < ((t + Real.log x - x) / (2 * x * (x + 1))) ^ 2",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "name": "WardShell.bridgeNegative._proof_1",
+        "statement": "∀ (a : ℕ), 10001 ≤ a → ¬0 < a - 1 → False",
+        "axioms": [
+          "propext",
+          "Quot.sound"
+        ]
+      }
+    ]
+  },
+  {
+    "module": "Join",
+    "sha256": "4f2a864fdff1ecfa73cfe3e7e094b9dcc99601dbcc27efe8997550ce0b8b161a",
+    "matched": 2,
+    "replayed": 6,
+    "targets": [
+      "WardShell.staysPastLog",
+      "WardShell.joinEarly"
+    ],
+    "declarations": [
+      {
+        "name": "WardShell.noHole",
+        "statement": "",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "name": "WardShell.staysPastLog",
+        "statement": "∀ (a i k : ℕ), 10001 ≤ a → i ≤ k → ∀ (t : ℝ), t + Real.log ↑(a + i) ≤ ↑(a + i) → t + Real.log ↑(a + k) ≤ ↑(a + k)",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "name": "WardShell.staysPastLog._proof_1",
+        "statement": "∀ (a i : ℕ), 10001 ≤ a → ∀ (j : ℕ), ¬8 ≤ a + j → False",
+        "axioms": [
+          "propext",
+          "Quot.sound"
+        ]
+      },
+      {
+        "name": "WardShell.joinEarly._proof_2",
+        "statement": "∀ (a : ℕ), 10001 ≤ a → ∀ (l i k : ℕ), ¬10000 ≤ a + i → False",
+        "axioms": [
+          "propext",
+          "Quot.sound"
+        ]
+      },
+      {
+        "name": "WardShell.joinEarly",
+        "statement": "∀ (a : ℕ),\n  10001 ≤ a →\n    19 * ↑(a - 1) ≤ 20 * WardShell.thetaSum (a - 1) →\n      20 * WardShell.thetaSum (a - 1) ≤ 21 * ↑(a - 1) →\n        (∀ (l : ℕ), WardShell.eligible a l → WardShell.thetaSum (a - 1) + Real.log ↑(a + l) ≤ ↑(a + l)) →\n          (∀ (l i : ℕ), l ≤ i → WardShell.eligible a l → 0 < WardShell.resetScore a i) → WardShell.noHole a",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "name": "WardShell.joinEarly._proof_1",
+        "statement": "∀ (a : ℕ), 10001 ≤ a → ∀ (l j : ℕ), ¬10000 ≤ a + j → False",
+        "axioms": [
+          "propext",
+          "Quot.sound"
+        ]
+      }
+    ]
+  },
+  {
+    "module": "Entry",
+    "sha256": "499f24b39f0766052b0a93570500e80e0760ccb26d4010fe0495b6ccad6e14d9",
+    "matched": 3,
+    "replayed": 3,
+    "targets": [
+      "WardShell.energyGap",
+      "WardShell.initialScale",
+      "WardShell.endScale"
+    ],
+    "declarations": [
+      {
+        "name": "WardShell.energyGap",
+        "statement": "∀ (j L d : ℝ), 9 ≤ L → 2 * L ≤ j → j + 1 - L ≤ d → j * (11 / 10) ^ 2 + (d - (j + 1 - L)) ^ 2 + (L - 4 / 5) ^ 2 < d ^ 2",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "name": "WardShell.initialScale",
+        "statement": "∀ (k x t : ℝ),\n  10000 ≤ k →\n    k + 1 ≤ x →\n      20 * t ≤ 21 * k →\n        x ≤ t + Real.log x →\n          |2 * k * (k + 1) * ((t - x) / (2 * x * (x + 1)) - (t - (x - 1)) / (2 * (x - 1) * x))| ≤ 11 / 10",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "name": "WardShell.endScale",
+        "statement": "∀ (k x t : ℝ),\n  10000 ≤ k →\n    k + 1 ≤ x →\n      20 * t ≤ 21 * k →\n        x ≤ t + Real.log x →\n          |2 * k * (k + 1) * ((t + Real.log x - x) / (2 * x * (x + 1)) - (t - (x - 1)) / (2 * (x - 1) * x))| ≤\n            Real.log x - 4 / 5",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      }
+    ]
+  },
+  {
+    "module": "Barrier",
+    "sha256": "7a398c559c5074c8e498e3797af97f1a9103148ca52e591932b70451faadb68f",
+    "matched": 1,
+    "replayed": 14,
+    "targets": [
+      "WardShell.startBarrier"
+    ],
+    "declarations": [
+      {
+        "name": "WardShell.startBarrier._simp_5",
+        "statement": "∀ {M₀ : Type u_1} [inst : Mul M₀] [inst_1 : Zero M₀] [NoZeroDivisors M₀] {a b : M₀}, a ≠ 0 → b ≠ 0 → (a * b = 0) = False",
+        "axioms": [
+          "propext"
+        ]
+      },
+      {
+        "name": "WardShell.startBarrier._simp_8",
+        "statement": "∀ {R : Type u_1} [inst : AddMonoidWithOne R] [CharZero R] (n : ℕ), (↑n + 1 = 0) = False",
+        "axioms": [
+          "propext"
+        ]
+      },
+      {
+        "name": "WardShell.startBarrier._proof_1",
+        "statement": "∀ (a : ℕ), 10001 ≤ a → ¬10000 ≤ a - 1 → False",
+        "axioms": [
+          "propext",
+          "Quot.sound"
+        ]
+      },
+      {
+        "name": "WardShell.startBarrier._proof_10",
+        "statement": "∀ (a j i : ℕ), ¬a ≤ a + i → False",
+        "axioms": [
+          "propext",
+          "Quot.sound"
+        ]
+      },
+      {
+        "name": "WardShell.startBarrier._proof_2",
+        "statement": "∀ (a : ℕ), 10001 ≤ a → ¬1 ≤ a → False",
+        "axioms": [
+          "propext",
+          "Quot.sound"
+        ]
+      },
+      {
+        "name": "WardShell.startBarrier._simp_4",
+        "statement": "∀ {α : Type u_2} [inst : Zero α] [inst_1 : OfNat α 4] [NeZero 4], (4 = 0) = False",
+        "axioms": [
+          "propext"
+        ]
+      },
+      {
+        "name": "WardShell.startBarrier._proof_8",
+        "statement": "∀ (a j : ℕ), 10001 ≤ a → ¬1 ≤ a + j → False",
+        "axioms": [
+          "propext",
+          "Quot.sound"
+        ]
+      },
+      {
+        "name": "WardShell.startBarrier._simp_3",
+        "statement": "∀ {α : Type u_2} [inst : Zero α] [inst_1 : OfNat α 3] [NeZero 3], (3 = 0) = False",
+        "axioms": [
+          "propext"
+        ]
+      },
+      {
+        "name": "WardShell.startBarrier._simp_2",
+        "statement": "∀ {α : Type u_2} [inst : Zero α] [inst_1 : OfNat α 2] [NeZero 2], (2 = 0) = False",
+        "axioms": [
+          "propext"
+        ]
+      },
+      {
+        "name": "WardShell.startBarrier._simp_6",
+        "statement": "∀ {M₀ : Type u_1} [inst : MonoidWithZero M₀] {a : M₀} [IsReduced M₀] (n : ℕ), a ≠ 0 → (a ^ n = 0) = False",
+        "axioms": [
+          "propext"
+        ]
+      },
+      {
+        "name": "WardShell.startBarrier",
+        "statement": "∀ (a j : ℕ) (t : ℝ),\n  10001 ≤ a →\n    20 * t ≤ 21 * ↑(a - 1) →\n      2 * Real.log ↑(a + j) ≤ ↑j → WardShell.retainedScore a t j < 0 → t + Real.log ↑(a + j) ≤ ↑(a + j)",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "name": "WardShell.startBarrier._proof_11",
+        "statement": "∀ (a j : ℕ), 10001 ≤ a → ∀ (i : ℕ), ¬1 ≤ a + i → False",
+        "axioms": [
+          "propext",
+          "Quot.sound"
+        ]
+      },
+      {
+        "name": "WardShell.startBarrier._simp_7",
+        "statement": "∀ {G₀ : Type u_3} [inst : GroupWithZero G₀] {a : G₀} (n : ℤ), a ≠ 0 → (a ^ n = 0) = False",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "name": "WardShell.startBarrier._proof_9",
+        "statement": "∀ (a j : ℕ), 10001 ≤ a → ∀ (i : ℕ), ¬1 ≤ a → False",
+        "axioms": [
+          "propext",
+          "Quot.sound"
+        ]
+      }
+    ]
+  },
+  {
+    "module": "Connected",
+    "sha256": "7aedbb241f7c341940bd7d04b7402d5443f2a3dcf23bccb8b92aecea69a43bf5",
+    "matched": 3,
+    "replayed": 6,
+    "targets": [
+      "WardShell.thresholdStep",
+      "WardShell.fromThresholds",
+      "WardShell.smallFromCut"
+    ],
+    "declarations": [
+      {
+        "name": "WardShell.smallFromCut._proof_2",
+        "statement": "∀ (j l i k : ℕ), ¬j ≤ i → ¬i ≤ j → False",
+        "axioms": [
+          "propext",
+          "Quot.sound"
+        ]
+      },
+      {
+        "name": "WardShell.fromThresholds",
+        "statement": "∀ (a : ℕ),\n  10001 ≤ a →\n    19 * ↑(a - 1) ≤ 20 * WardShell.thetaSum (a - 1) →\n      20 * WardShell.thetaSum (a - 1) ≤ 21 * ↑(a - 1) →\n        (∀ (j : ℕ), 0 < WardShell.resetScore a j → 2 * Real.log ↑(a + j) < ↑j) →\n          (∀ (j : ℕ), 2 * Real.log ↑(a + j) + 9 / 10 ≤ ↑j → 0 < WardShell.resetScore a j) → WardShell.noHole a",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "name": "WardShell.smallFromCut._proof_1",
+        "statement": "∀ (j l i k : ℕ), ¬k ≤ j → ¬j ≤ k → False",
+        "axioms": [
+          "propext",
+          "Quot.sound"
+        ]
+      },
+      {
+        "name": "WardShell.thresholdStep._proof_1",
+        "statement": "∀ (a l i : ℕ), 10001 ≤ a → ∀ (j : ℕ), ¬10000 ≤ a + j → False",
+        "axioms": [
+          "propext",
+          "Quot.sound"
+        ]
+      },
+      {
+        "name": "WardShell.thresholdStep",
+        "statement": "∀ (a l i : ℕ), 10001 ≤ a → l < i → 2 * Real.log ↑(a + l) < ↑l → 2 * Real.log ↑(a + i) + 9 / 10 ≤ ↑i",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "name": "WardShell.smallFromCut",
+        "statement": "∀ (a j : ℕ),\n  WardShell.late (WardShell.thetaSum (a - 1)) ↑(a + j) →\n    WardShell.settled a j →\n      (∀ (l i k : ℕ),\n          l ≤ i → i ≤ k → k ≤ j → WardShell.eligible a l → WardShell.eligible a k → WardShell.eligible a i) →\n        WardShell.noHole a",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      }
+    ]
+  },
+  {
+    "module": "Units",
+    "sha256": "6b1b6add28f4a6f1b28b5ee30e447ff1f38f8be7803c67c6cb225e8cbf2ef302",
+    "matched": 5,
+    "replayed": 11,
+    "targets": [
+      "WardShell.scaledValues",
+      "WardShell.unitUpdate",
+      "WardShell.unitStep",
+      "WardShell.unitSandwich",
+      "WardShell.scaledScore"
+    ],
+    "declarations": [
+      {
+        "name": "WardShell.speed",
+        "statement": "",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "name": "WardShell.unitM._proof_1",
+        "statement": "(3 + 1).AtLeastTwo",
+        "axioms": [
+          "propext"
+        ]
+      },
+      {
+        "name": "WardShell.unitM",
+        "statement": "",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "name": "WardShell.unitB._proof_1",
+        "statement": "(15 + 1).AtLeastTwo",
+        "axioms": [
+          "propext"
+        ]
+      },
+      {
+        "name": "WardShell.unitStep",
+        "statement": "∀ (a j : ℕ),\n  WardShell.unitB a (j + 1) =\n    WardShell.unitB a j +\n      2 * ↑a * ((↑j + 2) / (↑a + ↑j + 1)) * WardShell.unitM a (j + 1) *\n        (WardShell.unitM a j - WardShell.unitM a (j + 1))",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "name": "WardShell.unitSandwich",
+        "statement": "∀ (a j : ℕ),\n  0 < a →\n    1 ≤ j →\n      ↑a / (↑a + ↑j) ≤ WardShell.unitM a j ∧\n        WardShell.unitM a j ≤ 1 ∧ 2 * (↑j - 1) ≤ 3 * (↑a + ↑j) * (1 - WardShell.unitM a j)",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "name": "WardShell.scaledValues",
+        "statement": "∀ (a : ℕ), 0 < a → WardShell.unitM a 1 = 1 ∧ WardShell.unitB a 1 = -4 * ↑a / (↑a + 1)",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "name": "WardShell.unitUpdate",
+        "statement": "∀ (a j : ℕ), 0 < a → (↑j + 2) * WardShell.unitM a (j + 1) = ↑j * WardShell.unitM a j + 2 * ↑a / (↑a + ↑j)",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "name": "WardShell.speed._proof_1",
+        "statement": "(1 + 1).AtLeastTwo",
+        "axioms": [
+          "propext"
+        ]
+      },
+      {
+        "name": "WardShell.scaledScore",
+        "statement": "∀ (a j : ℕ),\n  0 < a →\n    16 * ↑a ^ 3 * WardShell.resetScore a j =\n      WardShell.unitB a j +\n        2 * (↑a / (↑a + ↑j + 1)) * WardShell.speed a j * (WardShell.unitM a j - WardShell.speed a j / (↑j + 2))",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "name": "WardShell.unitB",
+        "statement": "",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      }
+    ]
+  },
+  {
+    "module": "Prefix",
+    "sha256": "3d9649a2420447305796604fd94658a20d80c9ae765d7557db2004814823a8f9",
+    "matched": 6,
+    "replayed": 11,
+    "targets": [
+      "WardShell.cubeLog",
+      "WardShell.unitFalls",
+      "WardShell.prefixMin",
+      "WardShell.simpleCap",
+      "WardShell.prefixMax",
+      "WardShell.longGain"
+    ],
+    "declarations": [
+      {
+        "name": "WardShell.longGain",
+        "statement": "∀ (a p r : ℕ),\n  0 < a →\n    1 ≤ p →\n      a ≤ 10 * p →\n        p ≤ r →\n          2 * r ≤ a → WardShell.unitB a p + ↑a / 10 * (WardShell.unitM a p - WardShell.unitM a r) ≤ WardShell.unitB a r",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "name": "WardShell.longGain._proof_4",
+        "statement": "∀ (a p : ℕ), a ≤ 10 * p → ∀ (j : ℕ), p ≤ j → 2 * (j + 1) ≤ a → ¬1 ≤ j → False",
+        "axioms": [
+          "propext",
+          "Quot.sound"
+        ]
+      },
+      {
+        "name": "WardShell.prefixMax",
+        "statement": "∀ (a j : ℕ), 0 < a → 1 ≤ j → WardShell.unitB a j ≤ -4 + (4 + 2 * ↑j * (↑j + 1)) / ↑a",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "name": "WardShell.simpleCap",
+        "statement": "∀ (a j : ℕ), 0 < a → 1 ≤ j → WardShell.unitB a j ≤ WardShell.unitB a 1 + 2 * (↑j + 1) * (1 - WardShell.unitM a j)",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "name": "WardShell.prefixMin",
+        "statement": "∀ (a j : ℕ), 0 < a → 1 ≤ j → -4 < WardShell.unitB a j",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "name": "WardShell.unitFalls",
+        "statement": "∀ (a j : ℕ), 0 < a → 1 ≤ j → WardShell.unitM a (j + 1) ≤ WardShell.unitM a j",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "name": "WardShell.longGain._proof_2",
+        "statement": "∀ (a p j : ℕ), ¬1 ≤ j + 1 → False",
+        "axioms": [
+          "propext",
+          "Quot.sound"
+        ]
+      },
+      {
+        "name": "WardShell.longGain._proof_1",
+        "statement": "∀ (a p : ℕ), a ≤ 10 * p → ∀ (j : ℕ), p ≤ j → ¬a ≤ 10 * j → False",
+        "axioms": [
+          "propext",
+          "Quot.sound"
+        ]
+      },
+      {
+        "name": "WardShell.simpleCap._proof_1",
+        "statement": "∀ (a j : ℕ), 1 ≤ j → ¬1 ≤ j + 1 → False",
+        "axioms": [
+          "propext",
+          "Quot.sound"
+        ]
+      },
+      {
+        "name": "WardShell.longGain._proof_3",
+        "statement": "∀ (a p j : ℕ), 2 * (j + 1) ≤ a → ¬2 * j ≤ a → False",
+        "axioms": [
+          "propext",
+          "Quot.sound"
+        ]
+      },
+      {
+        "name": "WardShell.cubeLog",
+        "statement": "∀ (x : ℝ), 10000 ≤ x → 10 * Real.log x ^ 3 ≤ x",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      }
+    ]
+  },
+  {
+    "module": "Delay",
+    "sha256": "e46a1ad2e3f0a95cec5507454bfd7b4672a984ceabc47a26f3a79bed7af9c607",
+    "matched": 4,
+    "replayed": 11,
+    "targets": [
+      "WardShell.scaleSpeed",
+      "WardShell.shortGain",
+      "WardShell.shortLoss",
+      "WardShell.necessaryDelay"
+    ],
+    "declarations": [
+      {
+        "name": "WardShell.necessaryDelay._proof_4",
+        "statement": "∀ (a j : ℕ), ¬j = 0 → ¬1 ≤ j → False",
+        "axioms": [
+          "propext",
+          "Quot.sound"
+        ]
+      },
+      {
+        "name": "WardShell.necessaryDelay",
+        "statement": "∀ (a j : ℕ), 10001 ≤ a → 0 < WardShell.resetScore a j → 2 * Real.log ↑(a + j) < ↑j",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "name": "WardShell.scaleSpeed._proof_1",
+        "statement": "∀ (a j : ℕ), 10001 ≤ a → 1 ≤ j → ¬10000 ≤ a + j → False",
+        "axioms": [
+          "propext",
+          "Quot.sound"
+        ]
+      },
+      {
+        "name": "WardShell.unitB.eq_1",
+        "statement": "∀ (a j : ℕ), WardShell.unitB a j = 16 * ↑a ^ 3 * WardShell.baseSum a j",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "name": "WardShell.shortGain",
+        "statement": "∀ (a j L u v : ℝ),\n  10001 ≤ a →\n    0 ≤ j →\n      9 ≤ L →\n        j ≤ 2 * L →\n          u ≤ 1 →\n            2 * (a / (a + j)) * L ≤ v →\n              v ≤ 2 * L → 2 * (a / (a + j + 1)) * v * (u - v / (j + 2)) ≤ 4 * L * (1 / (L + 1) + j / a)",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "name": "WardShell.scaleSpeed._proof_2",
+        "statement": "∀ (a j : ℕ), 10001 ≤ a → ¬0 < a → False",
+        "axioms": [
+          "propext",
+          "Quot.sound"
+        ]
+      },
+      {
+        "name": "WardShell.necessaryDelay._proof_1",
+        "statement": "∀ (a : ℕ), 10001 ≤ a → ¬0 < a → False",
+        "axioms": [
+          "propext",
+          "Quot.sound"
+        ]
+      },
+      {
+        "name": "WardShell.scaleSpeed",
+        "statement": "∀ (a j : ℕ),\n  10001 ≤ a →\n    1 ≤ j →\n      2 * (↑a / (↑a + ↑j)) * Real.log (↑a + ↑j) ≤ WardShell.speed a j ∧ WardShell.speed a j ≤ 2 * Real.log (↑a + ↑j)",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "name": "WardShell.unitM.eq_1",
+        "statement": "∀ (a j : ℕ), WardShell.unitM a j = 4 * ↑a * WardShell.mag a j",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "name": "WardShell.baseSum.eq_1",
+        "statement": "∀ (a j : ℕ), WardShell.baseSum a j = (WardShell.zeroState a j).2",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "name": "WardShell.shortLoss",
+        "statement": "∀ (a j L : ℝ),\n  10001 ≤ a →\n    0 ≤ j → 9 ≤ L → 10 * L ^ 3 ≤ a + j → j ≤ 2 * L → -4 + (4 + 2 * j * (j + 1)) / a + 4 * L * (1 / (L + 1) + j / a) < 0",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      }
+    ]
+  },
+  {
+    "module": "Gain",
+    "sha256": "f6586b1e7b55f990f602e2db2c56b362849c0e4e0e6adc1f3d350c5f9d81a1aa",
+    "matched": 2,
+    "replayed": 2,
+    "targets": [
+      "WardShell.windowProduct",
+      "WardShell.gainEnough"
+    ],
+    "declarations": [
+      {
+        "name": "WardShell.windowProduct",
+        "statement": "∀ (a j L : ℝ),\n  10001 ≤ a →\n    0 ≤ j →\n      9 ≤ L →\n        100 * L ^ 2 ≤ a + j →\n          10 * L ^ 3 ≤ a + j →\n            2 * L + 9 / 10 ≤ j → 2 * j ≤ a → 1 < (a / (a + j + 1)) ^ 2 * (L * (a / (a + j + 1) - 2 * L / (j + 2)))",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "name": "WardShell.gainEnough",
+        "statement": "∀ (a j L u v : ℝ),\n  10001 ≤ a →\n    0 ≤ j →\n      9 ≤ L →\n        100 * L ^ 2 ≤ a + j →\n          10 * L ^ 3 ≤ a + j →\n            2 * L + 9 / 10 ≤ j →\n              2 * j ≤ a →\n                a / (a + j) ≤ u →\n                  2 * (a / (a + j)) * L ≤ v → v ≤ 2 * L → 4 < 2 * (a / (a + j + 1)) * v * (u - v / (j + 2))",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      }
+    ]
+  },
+  {
+    "module": "Interval",
+    "sha256": "e897fee8c3e5da30564dd14d72c97ceeb01e7223a7846805966c947d3feb99a3",
+    "matched": 5,
+    "replayed": 18,
+    "targets": [
+      "WardShell.prefixHalf",
+      "WardShell.prefixBeyond",
+      "WardShell.sufficientDelay",
+      "WardShell.largeConnected",
+      "WardShell.noReentry"
+    ],
+    "declarations": [
+      {
+        "name": "WardShell.noReentry",
+        "statement": "∀ (a : ℕ),\n  10001 ≤ a →\n    19 * ↑(a - 1) ≤ 20 * WardShell.thetaSum (a - 1) →\n      20 * WardShell.thetaSum (a - 1) ≤ 21 * ↑(a - 1) →\n        ∀ (l i : ℕ),\n          l ≤ i → WardShell.eligible a l → ¬WardShell.eligible a i → ∀ (k : ℕ), i ≤ k → ¬WardShell.eligible a k",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "name": "WardShell.prefixHalf._proof_2",
+        "statement": "∀ (a : ℕ), 10001 ≤ a → ¬1 ≤ a / 2 → False",
+        "axioms": [
+          "propext",
+          "Quot.sound"
+        ]
+      },
+      {
+        "name": "WardShell.prefixBeyond._proof_3",
+        "statement": "∀ (a : ℕ), 10001 ≤ a → ∀ (j : ℕ), a / 2 ≤ j → ¬1 ≤ j → False",
+        "axioms": [
+          "propext",
+          "Quot.sound"
+        ]
+      },
+      {
+        "name": "WardShell.prefixHalf._proof_1",
+        "statement": "∀ (a : ℕ), 10001 ≤ a → ¬1 ≤ a / 8 → False",
+        "axioms": [
+          "propext",
+          "Quot.sound"
+        ]
+      },
+      {
+        "name": "WardShell.prefixHalf._proof_7",
+        "statement": "∀ (a : ℕ), 10001 ≤ a → ¬a / 8 ≤ a / 2 → False",
+        "axioms": [
+          "propext",
+          "Quot.sound"
+        ]
+      },
+      {
+        "name": "WardShell.prefixHalf",
+        "statement": "∀ (a : ℕ), 10001 ≤ a → 0 < WardShell.unitB a (a / 2)",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "name": "WardShell.sufficientDelay",
+        "statement": "∀ (a j : ℕ), 10001 ≤ a → 2 * Real.log ↑(a + j) + 9 / 10 ≤ ↑j → 0 < WardShell.resetScore a j",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "name": "WardShell.sufficientDelay._proof_2",
+        "statement": "∀ (a j : ℕ), ¬2 * j ≤ a → ¬a / 2 ≤ j → False",
+        "axioms": [
+          "propext",
+          "Quot.sound"
+        ]
+      },
+      {
+        "name": "WardShell.largeConnected",
+        "statement": "∀ (a : ℕ),\n  10001 ≤ a →\n    19 * ↑(a - 1) ≤ 20 * WardShell.thetaSum (a - 1) →\n      20 * WardShell.thetaSum (a - 1) ≤ 21 * ↑(a - 1) → WardShell.noHole a",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "name": "WardShell.prefixBeyond._proof_1",
+        "statement": "∀ (a : ℕ), 10001 ≤ a → ∀ (j : ℕ), ¬0 < a → False",
+        "axioms": [
+          "propext",
+          "Quot.sound"
+        ]
+      },
+      {
+        "name": "WardShell.prefixHalf._proof_4",
+        "statement": "∀ (a : ℕ), ¬a ≤ 2 * (a / 2) + 1 → False",
+        "axioms": [
+          "propext",
+          "Quot.sound"
+        ]
+      },
+      {
+        "name": "WardShell.prefixHalf._proof_5",
+        "statement": "∀ (a : ℕ), 10001 ≤ a → ¬0 < a → False",
+        "axioms": [
+          "propext",
+          "Quot.sound"
+        ]
+      },
+      {
+        "name": "WardShell.prefixHalf._proof_3",
+        "statement": "∀ (a : ℕ), ¬8 * (a / 8) ≤ a → False",
+        "axioms": [
+          "propext",
+          "Quot.sound"
+        ]
+      },
+      {
+        "name": "WardShell.prefixBeyond",
+        "statement": "∀ (a j : ℕ), 10001 ≤ a → a / 2 ≤ j → 0 < WardShell.baseSum a j",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "name": "WardShell.prefixHalf._proof_8",
+        "statement": "∀ (a : ℕ), ¬2 * (a / 2) ≤ a → False",
+        "axioms": [
+          "propext",
+          "Quot.sound"
+        ]
+      },
+      {
+        "name": "WardShell.sufficientDelay._proof_1",
+        "statement": "∀ (a j : ℕ), 10001 ≤ a → ¬10000 ≤ a + j → False",
+        "axioms": [
+          "propext",
+          "Quot.sound"
+        ]
+      },
+      {
+        "name": "WardShell.prefixBeyond._proof_2",
+        "statement": "∀ (a j : ℕ), ¬1 ≤ j + 1 → False",
+        "axioms": [
+          "propext",
+          "Quot.sound"
+        ]
+      },
+      {
+        "name": "WardShell.prefixHalf._proof_6",
+        "statement": "∀ (a : ℕ), 10001 ≤ a → 1 ≤ a / 8 → ¬a ≤ 10 * (a / 8) → False",
+        "axioms": [
+          "propext",
+          "Quot.sound"
+        ]
+      }
+    ]
+  }
+]

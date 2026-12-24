@@ -1,0 +1,2 @@
+Theta bounds passed through 3594641
+Verified 48513242 proposals and 9984 nonempty sets

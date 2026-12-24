@@ -1,0 +1,1 @@
+eligible 4222743 none 16 holes 0 early 93561 match 837 after 5515 absent 16 later_than_64 8 hits 6352

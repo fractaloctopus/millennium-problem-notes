@@ -1,0 +1,9 @@
+Theta coverage inclusive 10000 to 3594641 via Decimal natural logarithms and linear sieve. 256357 primes. Final bounds times 10^18: 3591494826479269657174732 3591494826479269657943803
+Maximum tested endpoint in prefix table 19812
+Negative upper bound at a=1, m=2 is -0.0625
+Negative upper bound at a=2, m=2 is -0.00520833
+Negative upper bound at a=3, m=3 is -0.000964506
+Negative upper bound at a=4, m=4 is -3.53423e-05
+Negative upper bound at a=5, m=9 is -2.92352e-05
+Negative upper bound at a=6, m=78 is -2.78642e-08
+48513242 sign decisions matched. 9994 joint stops. 6 negative caps. 16 empty prefixes. 9983 passing at cut.

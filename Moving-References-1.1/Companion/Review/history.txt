@@ -1,0 +1,21 @@
+p, history + correction, later, score 17 0.02332571424 -0.02862468163 -0.00529896739
+p, history + correction, later, score 27466501 -0.02090224977 0.07293848125 0.05203623149
+p, history + correction, later, score 595876661 0.04086669408 -0.00263351334 0.03823318074
+044 after 17 {'peaks': 104190, 'deficits': 5690, 'negative': 30462, 'below': 0, 'slope': 72, 'literal': 5692, 'litneg': 30445} maximum need (0.04420224976796889, 27466501)
+Comparisons with 045 and direct 044 1.4337142584253115e-13 3.263778136641804e-13 conditional estimate passed [503] of 2659
+045 after 17 {'peaks': 132772, 'deficits': 8002, 'surpluses': 124770, 'negative': 38975, 'below': 0, 'short fails': 1749, 'extension': 28582, 'extra deficits': 2312} minimum score (0.038233180740941744, 595876661)
+Smallest recovery (1.6501078935254554, 27466501) largest loss share (0.6536609125032774, 1497662317) last peak 7185184883
+021 matched all 2002 ranges with 020. Of 1986 nonempty cases, 1985 already had a reset certificate at exit.
+020 all lengths for the first 2000 starts 16 empty 1984 one interval
+14 11.0 36.0
+20 10.0 95.0
+114 11.0 2431.0
+1628 17.0 125875.0
+2000 17.0 65932.0
+14088 21.0 1672224.0
+99937 25.0 36302572.0
+Direct p, H, correction, G, F 13 0.0467218292 0.0531612397 -0.0270965099 0.0727865590
+Direct p, H, correction, G, F 17 0.0037972265 0.0195284877 -0.0286246816 -0.0052989674
+Direct p, H, correction, G, F 19 0.0296011091 0.0710765211 -0.0124669936 0.0882106365
+Direct p, H, correction, G, F 43 0.0935165717 0.0009490872 -0.0341199723 0.0603456867
+Direct p, H, correction, G, F 503 0.0908859100 0.0314236789 0.0417428740 0.1640524629

@@ -1,0 +1,98 @@
+Linked to the selected field, time agreement and fixed-point result.
+Radial8 10 matched 28 replayed
+WardShell.dqDiff ['propext', 'Classical.choice', 'Quot.sound'] ∀ (h z : ℝ), 0 < h → 0 < z → HasDerivAt (WardShell.dq h) (WardShell.ddq h z) z
+WardShell.gapDiff ['propext', 'Classical.choice', 'Quot.sound'] ∀ (h z : ℝ), 0 < h → 0 < z → HasDerivAt (WardShell.gap h) (WardShell.gapD h z) z
+WardShell.gapPos ['propext', 'Classical.choice', 'Quot.sound'] ∀ (h z : ℝ), 0 < h → 0 < z → 0 < WardShell.gap h z
+WardShell.gapNeg ['propext', 'Classical.choice', 'Quot.sound'] ∀ (h z : ℝ), 0 < h → 0 < z → WardShell.gapD h z < 0
+WardShell.gapODE ['propext', 'Classical.choice', 'Quot.sound'] ∀ (h z : ℝ), 0 < h → 0 < z → (h + 1) * WardShell.gap h z + z * WardShell.gapD h z = -WardShell.dq h z
+WardShell.radialSign ['propext', 'Classical.choice', 'Quot.sound'] ∀ (B h t s : ℝ), 0 < B → 0 < h → 0 < t → 0 < s → WardShell.omegaR B h t s < 0 ∧ WardShell.rateR B h t s < 0
+WardShell.radialTime ['propext', 'Classical.choice', 'Quot.sound'] ∀ (B h t s : ℝ),
+  0 < h → 0 < t → 0 < s → HasDerivAt (fun u => WardShell.omegaR B h (1 - u) s) (WardShell.rateR B h t s) (1 - t)
+WardShell.powerSlope ['propext', 'Classical.choice', 'Quot.sound'] ∀ (k s : ℝ), 0 < s → HasDerivAt (fun x => x ^ k) (k * s ^ k / s) s
+WardShell.radialSpace ['propext', 'Classical.choice', 'Quot.sound'] ∀ (B h t s : ℝ),
+  0 < h →
+    0 < t →
+      0 < s →
+        HasDerivAt (WardShell.omegaR B h t) (WardShell.fluxR B h t s / s) s ∧
+          HasDerivAt (WardShell.fluxR B h t) (WardShell.rateR B h t s / 4) s
+WardShell.radialCurl ['propext', 'Classical.choice', 'Quot.sound'] ∀ (B h t x y : ℝ),
+  0 < h →
+    0 < t → 0 < x ^ 2 + y ^ 2 → WardShell.curlZ (WardShell.swirlG B h t) x y = WardShell.omegaR B h t (x ^ 2 + y ^ 2)
+Cartesian2 4 matched 7 replayed
+WardShell.axisSecond ['propext', 'Classical.choice', 'Quot.sound'] ∀ (B h t x c : ℝ),
+  0 < h →
+    0 < t →
+      0 < x ^ 2 + c →
+        have s := x ^ 2 + c;
+        deriv (deriv fun r => WardShell.omegaR B h t (r ^ 2 + c)) x =
+          2 * WardShell.fluxR B h t s / s +
+            4 * x ^ 2 * ((WardShell.rateR B h t s / 4 * s - WardShell.fluxR B h t s) / s ^ 2)
+WardShell.radialLap ['propext', 'Classical.choice', 'Quot.sound'] ∀ (B h t : ℝ) (p : WardShell.Point3),
+  0 < h →
+    0 < t →
+      0 < WardShell.squareRadius p →
+        WardShell.lap3 (fun q => WardShell.omegaR B h t (WardShell.squareRadius q)) p =
+          WardShell.rateR B h t (WardShell.squareRadius p)
+WardShell.lapLocal ['propext', 'Classical.choice', 'Quot.sound'] ∀ (F G : WardShell.Point3 → ℝ) (p : WardShell.Point3), F =ᶠ[𝓝 p] G → WardShell.lap3 F p = WardShell.lap3 G p
+WardShell.fixedPoint ['propext', 'Classical.choice', 'Quot.sound'] ∀ (V : ℝ → WardShell.Field3) (B h t : ℝ) (p : WardShell.Point3),
+  0 < B →
+    0 < h →
+      0 < t →
+        0 < WardShell.squareRadius p →
+          (∀ᶠ (r : ℝ) in 𝓝 t, V r =ᶠ[𝓝 p] WardShell.swirl3 (WardShell.swirlG B h r)) →
+            have w := WardShell.axialField (V t) p;
+            have L := WardShell.lap3 (WardShell.axialField (V t)) p;
+            w < 0 ∧
+              L < 0 ∧
+                HasDerivAt (fun u => WardShell.axialField (V (1 - u)) p) L (1 - t) ∧
+                  HasDerivAt (fun u => WardShell.vortSq (V (1 - u)) p) (2 * w * L) (1 - t) ∧ 0 < 2 * w * L
+Diffusion1 2 matched 2 replayed
+WardShell.temporalOA ['propext', 'Classical.choice', 'Quot.sound'] ∀ (u v A D : NavierStokes.ProblemStatement.VelocityField) (c h X Q a b : ℝ),
+  0 < h →
+    h < 1 / 100 →
+      0 < X →
+        0 < Q →
+          0 < a →
+            4 * X < a ^ 2 →
+              (∀ (w : NavierStokes.ProblemStatement.SpaceTime),
+                  w.1 < 1 → v w = NavierStokes.SpatialCurl.spatialCurl A w + D w) →
+                WardShell.exteriorOA h Q X c A D →
+                  WardShell.agreeOA u v →
+                    ∀ᶠ (t : ℝ) in 𝓝[>] 0,
+                      ∀ (p : WardShell.Point3),
+                        WardShell.closedShell h t a b p →
+                          ∀ᶠ (s : ℝ) in 𝓝 t, WardShell.pullOA u s =ᶠ[𝓝 p] WardShell.swirl3 (WardShell.profile3 c h s)
+WardShell.selectedDiffusion ['propext', 'Classical.choice', 'Quot.sound'] ∃ a f,
+  have u :=
+    NavierStokes.R3CompactCandidate.velocity (NavierStokes.LocalScheduleWitness.potentialSum a)
+      (NavierStokes.LocalScheduleWitness.directSum a);
+  have p := NavierStokes.R3CompactCandidate.pressure (NavierStokes.LocalScheduleWitness.pressureSum a);
+  have C :=
+    NavierStokes.BaseExterior.nominalHeatNormalization NavierStokes.CorrectionInitialization.ActualPrimary.nominal;
+  NavierStokesR3.ProblemStatement.CandidateProperties 1 u p f NavierStokes.SpatialLocalization.supportCylinder ∧
+    NavierStokes.LocalPaper.Properties NavierStokes.CorrectionInitialization.ActualPrimary.h
+        (NavierStokes.LocalPaperDomain.qstar a) NavierStokes.LocalPaperDomain.innerEdge
+        NavierStokes.LocalPaperDomain.outerEdge C (NavierStokes.LocalPotentialRebundle.potential a)
+        (NavierStokes.LocalPotentialRebundle.direct a) (NavierStokes.LocalAngularGrowth.selectedRawVelocity a)
+        (NavierStokes.LocalPotentialRebundle.pressure a) ∧
+      0 < C ∧
+        Filter.Tendsto (fun t => √t * WardShell.enstrophy (WardShell.vortSq (WardShell.pullOA u t))) (𝓝[>] 0)
+            Filter.atTop ∧
+          ∀ (a₀ b : ℝ),
+            0 < a₀ →
+              a₀ < b →
+                4 * NavierStokes.LocalPaperDomain.outerEdge < a₀ ^ 2 →
+                  ∀ᶠ (t : ℝ) in 𝓝[>] 0,
+                    ∀ (x : WardShell.Point3),
+                      WardShell.closedShell NavierStokes.CorrectionInitialization.ActualPrimary.h t a₀ b x →
+                        DifferentiableAt ℝ (WardShell.pullOA u t) x ∧
+                          (fderiv ℝ (WardShell.pullOA u t) x) (WardShell.curl3 (WardShell.pullOA u t) x) = 0 ∧
+                            WardShell.stretchingDensity (WardShell.pullOA u t) x = 0 ∧
+                              have w := WardShell.axialField (WardShell.pullOA u t) x;
+                              have L := WardShell.lap3 (WardShell.axialField (WardShell.pullOA u t)) x;
+                              w < 0 ∧
+                                L < 0 ∧
+                                  HasDerivAt (fun v => WardShell.axialField (WardShell.pullOA u (1 - v)) x) L (1 - t) ∧
+                                    HasDerivAt (fun v => WardShell.vortSq (WardShell.pullOA u (1 - v)) x) (2 * w * L)
+                                        (1 - t) ∧
+                                      0 < 2 * w * L

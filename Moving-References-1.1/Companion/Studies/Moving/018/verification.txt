@@ -1,0 +1,11 @@
+Forecast1 7 matched 21 replayed
+WardShell.predictD ['propext', 'Classical.choice', 'Quot.sound'] ∀ (k m : ℕ), WardShell.nextD k m (WardShell.primeWeight (k + m + 1)) = WardShell.drift k (m + 1)
+WardShell.predictH ['propext', 'Classical.choice', 'Quot.sound'] ∀ (k m : ℕ), WardShell.nextH k m (WardShell.primeWeight (k + m + 1)) = WardShell.stepH (k + m + 1)
+WardShell.exactBranch ['propext', 'Classical.choice', 'Quot.sound'] ∀ (k m : ℕ), WardShell.reversedAt k (m + 1) ↔ WardShell.signal k m (WardShell.primeWeight (k + m + 1))
+WardShell.decideBefore ['propext', 'Classical.choice', 'Quot.sound'] ∀ (k m : ℕ) (p : Prop),
+  (WardShell.signal k m 0 ↔ p) →
+    (WardShell.signal k m (Real.log ↑(k + m + 1)) ↔ p) → (WardShell.reversedAt k (m + 1) ↔ p)
+WardShell.gainLimit ['propext', 'Classical.choice', 'Quot.sound'] ∀ (d z : ℝ), WardShell.gain d z ≤ d ^ 2 / 2
+WardShell.noNext ['propext', 'Classical.choice', 'Quot.sound'] ∀ (k m : ℕ),
+  WardShell.control k m + WardShell.ratioW k m * WardShell.drift k m ^ 2 / 2 ≤ 0 → ¬WardShell.reversedAt k (m + 1)
+WardShell.frozenRule ['propext', 'Classical.choice', 'Quot.sound'] ∀ (m L : ℝ), 0 < m + 1 → (0 < -4 + (m + 1) * WardShell.gain (-1) (-1 + 2 * L / (m + 1)) ↔ 2 * L ^ 2 < (m + 1) * (L - 1))

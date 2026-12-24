@@ -1,0 +1,58 @@
+ExitGeometry1 5 matched 8 replayed
+WardShell.logIncrement ['propext', 'Classical.choice', 'Quot.sound'] ∀ (x : ℝ), 8 ≤ x → Real.log x ≤ Real.log (x + 1) ∧ Real.log (x + 1) ≤ Real.log x + 1 / 2
+WardShell.logWindow ['propext', 'Classical.choice', 'Quot.sound'] ∀ (x : ℝ), 8 ≤ x → 1 ≤ Real.log x ∧ 3 * Real.log x ≤ x
+WardShell.lateNext ['propext', 'Classical.choice', 'Quot.sound'] ∀ (x t : ℝ), WardShell.late t x → WardShell.late t (x + 1)
+WardShell.exitSigns ['propext', 'Classical.choice', 'Quot.sound'] ∀ (x t : ℝ),
+  WardShell.late t x →
+    0 < Real.log x / (2 * x * (x + 1)) ∧
+      (t - (x - 1)) / (2 * (x - 1) * x) < (t - x) / (2 * x * (x + 1)) ∧
+        (t + Real.log x - x) / (2 * x * (x + 1)) ≤ (t + Real.log (x + 1) - (x + 1)) / (2 * (x + 1) * (x + 2)) ∧
+          (t + Real.log (x + 1) - (x + 1)) / (2 * (x + 1) * (x + 2)) + Real.log x / (2 * x * (x + 1)) ≤ 0
+WardShell.exitIdentity ['propext', 'Classical.choice', 'Quot.sound'] ∀ (o d z y : ℝ),
+  z ^ 2 + (z - o) ^ 2 - (d - o) ^ 2 - (y ^ 2 + (y - d) ^ 2) = 2 * ((-y - (z - d)) * (y - z) + (z - d) * (d - o))
+Permanent1 3 matched 4 replayed
+WardShell.strictCharge ['propext', 'Classical.choice', 'Quot.sound'] ∀ (t : ℝ) (n : ℕ),
+  WardShell.late t ↑n →
+    (WardShell.oldZero t n - WardShell.oldZero t (n - 1)) ^ 2 + WardShell.charge t (n + 1) < WardShell.charge t n
+WardShell.retainedRises ['propext', 'Classical.choice', 'Quot.sound'] ∀ (a j : ℕ) (t : ℝ), WardShell.late t ↑(a + j) → WardShell.retainedScore a t j < WardShell.retainedScore a t (j + 1)
+WardShell.permanentExit ['propext', 'Classical.choice', 'Quot.sound'] ∀ (a j : ℕ),
+  WardShell.late (WardShell.thetaSum (a - 1)) ↑(a + j) →
+    0 ≤ WardShell.retainedScore a (WardShell.thetaSum (a - 1)) j → ∀ (k : ℕ), j ≤ k → ¬WardShell.eligible a k
+Suffix1 4 matched 21 replayed
+WardShell.automaticLate ['propext', 'Classical.choice', 'Quot.sound'] ∀ (t x : ℝ), 8 ≤ x → 6 * t ≤ x → WardShell.late t x
+WardShell.resetPass ['propext', 'Classical.choice', 'Quot.sound'] ∀ (a j : ℕ), WardShell.settled a j → 0 < WardShell.resetScore a j
+WardShell.settledNext ['propext', 'Classical.choice', 'Quot.sound'] ∀ (a j : ℕ), WardShell.settled a j → WardShell.settled a (j + 1)
+WardShell.suffixShape ['propext', 'Classical.choice', 'Quot.sound'] ∀ (a j : ℕ),
+  WardShell.late (WardShell.thetaSum (a - 1)) ↑(a + j) →
+    WardShell.settled a j → ∀ (i : ℕ), j ≤ i → ¬WardShell.eligible a i → ∀ (k : ℕ), i ≤ k → ¬WardShell.eligible a k
+RunState4 7 matched 12 replayed
+WardShell.startPair ['propext', 'Classical.choice', 'Quot.sound'] ∀ (a : ℕ), 0 < a → WardShell.mag a 1 = 1 / (4 * ↑a) ∧ WardShell.baseSum a 1 = -1 / (4 * ↑a ^ 2 * (↑a + 1))
+WardShell.magRec ['propext', 'Classical.choice', 'Quot.sound'] ∀ (a j : ℕ), 0 < a → (↑j + 2) * WardShell.mag a (j + 1) = ↑j * WardShell.mag a j + 1 / (2 * (↑a + ↑j))
+WardShell.magLower ['propext', 'Classical.choice', 'Quot.sound'] ∀ (a j : ℕ), 0 < a → 1 ≤ j → 1 / (4 * (↑a + ↑j)) ≤ WardShell.mag a j
+WardShell.magUpper ['propext', 'Classical.choice', 'Quot.sound'] ∀ (a j : ℕ), 0 < a → (↑j + 1) * WardShell.mag a j ≤ 1 / 2
+WardShell.magFalls ['propext', 'Classical.choice', 'Quot.sound'] ∀ (a j : ℕ), 0 < a → 1 ≤ j → WardShell.mag a (j + 1) ≤ WardShell.mag a j
+WardShell.baseStep ['propext', 'Classical.choice', 'Quot.sound'] ∀ (a j : ℕ),
+  WardShell.baseSum a (j + 1) =
+    WardShell.baseSum a j +
+      (↑j + 2) / (↑a + ↑j + 1) * 2 * WardShell.mag a (j + 1) * (WardShell.mag a j - WardShell.mag a (j + 1))
+WardShell.baseRises ['propext', 'Classical.choice', 'Quot.sound'] ∀ (a j : ℕ), 0 < a → 1 ≤ j → WardShell.baseSum a 1 ≤ WardShell.baseSum a j
+Uniform1 5 matched 13 replayed
+WardShell.intervalGain ['propext', 'Classical.choice', 'Quot.sound'] ∀ (a j : ℕ),
+  0 < a →
+    a ≤ j →
+      j ≤ 8 * a →
+        WardShell.baseSum a a + 1 / (36 * ↑a) * (WardShell.mag a a - WardShell.mag a j) ≤ WardShell.baseSum a j
+WardShell.basePositive ['propext', 'Classical.choice', 'Quot.sound'] ∀ (a : ℕ), 144 ≤ a → 0 < WardShell.baseSum a (8 * a)
+WardShell.settledEight ['propext', 'Classical.choice', 'Quot.sound'] ∀ (a : ℕ), 144 ≤ a → WardShell.settled a (8 * a)
+WardShell.uniformSuffix ['propext', 'Classical.choice', 'Quot.sound'] ∀ (a j : ℕ),
+  144 ≤ a →
+    8 * a ≤ j →
+      6 * WardShell.thetaSum (a - 1) ≤ ↑(a + j) →
+        ∀ (i : ℕ), j ≤ i → ¬WardShell.eligible a i → ∀ (k : ℕ), i ≤ k → ¬WardShell.eligible a k
+WardShell.finiteReduction ['propext', 'Classical.choice', 'Quot.sound'] ∀ (a j : ℕ),
+  144 ≤ a →
+    8 * a ≤ j →
+      6 * WardShell.thetaSum (a - 1) ≤ ↑(a + j) →
+        (∀ (l i k : ℕ),
+            l ≤ i → i ≤ k → k ≤ j → WardShell.eligible a l → WardShell.eligible a k → WardShell.eligible a i) →
+          ∀ (l i k : ℕ), l ≤ i → i ≤ k → WardShell.eligible a l → WardShell.eligible a k → WardShell.eligible a i

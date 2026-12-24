@@ -1,0 +1,20 @@
+10 sources identical to their originals
+12 successful invocations, pins and logs verified
+Group replay covers all 10 compiled modules and 178 declarations
+Selected1 1 matched 1 replayed
+WardShell.selectedGrowth ['propext', 'Classical.choice', 'Quot.sound'] ∃ a f,
+  have u :=
+    NavierStokes.R3CompactCandidate.velocity (NavierStokes.LocalScheduleWitness.potentialSum a)
+      (NavierStokes.LocalScheduleWitness.directSum a);
+  have p := NavierStokes.R3CompactCandidate.pressure (NavierStokes.LocalScheduleWitness.pressureSum a);
+  have C :=
+    NavierStokes.BaseExterior.nominalHeatNormalization NavierStokes.CorrectionInitialization.ActualPrimary.nominal;
+  NavierStokesR3.ProblemStatement.CandidateProperties 1 u p f NavierStokes.SpatialLocalization.supportCylinder ∧
+    NavierStokes.LocalPaper.Properties NavierStokes.CorrectionInitialization.ActualPrimary.h
+        (NavierStokes.LocalPaperDomain.qstar a) NavierStokes.LocalPaperDomain.innerEdge
+        NavierStokes.LocalPaperDomain.outerEdge C (NavierStokes.LocalPotentialRebundle.potential a)
+        (NavierStokes.LocalPotentialRebundle.direct a) (NavierStokes.LocalAngularGrowth.selectedRawVelocity a)
+        (NavierStokes.LocalPotentialRebundle.pressure a) ∧
+      0 < C ∧
+        Filter.Tendsto (fun t => √t * WardShell.enstrophy (WardShell.vortSq (WardShell.pullOA u t))) (𝓝[>] 0)
+          Filter.atTop

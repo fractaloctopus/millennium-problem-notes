@@ -1,0 +1,9 @@
+10,000 starts. Checked overlap of the two reports at every start.
+48,513,242 proposals in the prefix table. 9,984 nonempty. Empty starts [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 16, 17, 29]
+9,983 pass at the cut. Six negative caps. The first 2,000 intervals match revision 021.
+Maximum last length / prefix cut at (9950, 9826, 1582359)
+Observed start 115 through 131. Passing endpoints 127 to 129 and 131.
+Proposals at 115. Lengths 11 to 1930 pass. Tested through 1931.
+Rebuilt scores at 13 starts from the running means.
+62 source hashes. Saved records for 022 agree on 12 modules, 38 target matches and 91 replayed declarations.
+These are comparisons against saved records. No Lean kernel or full prefix scan runs in this script.

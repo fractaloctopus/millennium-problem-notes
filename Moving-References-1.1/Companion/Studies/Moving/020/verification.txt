@@ -1,0 +1,62 @@
+RangeTest1 7 matched 20 replayed
+WardShell.potentialStep ['propext', 'Classical.choice', 'Quot.sound'] ∀ (a : ℕ) (t : ℝ) (j : ℕ),
+  WardShell.potential a t (j + 1) =
+    WardShell.potential a t j - (WardShell.oldZero t (a + j) - WardShell.oldZero t (a + j - 1)) ^ 2
+WardShell.potentialMono ['propext', 'Classical.choice', 'Quot.sound'] ∀ (a : ℕ) (t : ℝ), Antitone (WardShell.potential a t)
+WardShell.actualCost ['propext', 'Classical.choice', 'Quot.sound'] ∀ (a : ℕ) (t : ℝ) (j : ℕ),
+  WardShell.potential a t j - WardShell.charge t (a + j) =
+    WardShell.potential a t j - WardShell.oldZero t (a + j - 1) ^ 2 +
+      WardShell.gain (WardShell.oldZero t (a + j - 1)) (WardShell.arrive t (a + j))
+WardShell.passBlock ['propext', 'Classical.choice', 'Quot.sound'] ∀ (a lo hi : ℕ) (v : ℝ),
+  WardShell.potential a (WardShell.thetaSum (a - 1)) lo < v →
+    (∀ (j : ℕ), lo ≤ j → j ≤ hi → v ≤ WardShell.charge (WardShell.thetaSum (a - 1)) (a + j)) →
+      (∀ (j : ℕ), lo ≤ j → j ≤ hi → 0 < WardShell.resetScore a j) → ∀ (j : ℕ), lo ≤ j → j ≤ hi → WardShell.eligible a j
+WardShell.failBlock ['propext', 'Classical.choice', 'Quot.sound'] ∀ (a lo hi : ℕ),
+  ∀ v ≤ WardShell.potential a (WardShell.thetaSum (a - 1)) hi,
+    (∀ (j : ℕ), lo ≤ j → j ≤ hi → WardShell.charge (WardShell.thetaSum (a - 1)) (a + j) ≤ v) →
+      ∀ (j : ℕ), lo ≤ j → j ≤ hi → ¬WardShell.eligible a j
+WardShell.noReturn ['propext', 'Classical.choice', 'Quot.sound'] ∀ (a cut : ℕ) (v loss : ℝ),
+  v + loss ≤ WardShell.potential a (WardShell.thetaSum (a - 1)) cut →
+    (∀ (j : ℕ),
+        cut ≤ j →
+          WardShell.potential a (WardShell.thetaSum (a - 1)) cut -
+              WardShell.potential a (WardShell.thetaSum (a - 1)) j ≤
+            loss) →
+      (∀ (j : ℕ), cut ≤ j → WardShell.charge (WardShell.thetaSum (a - 1)) (a + j) ≤ v) →
+        ∀ (j : ℕ), cut ≤ j → ¬WardShell.eligible a j
+WardShell.intervalFromCover ['propext', 'Classical.choice', 'Quot.sound'] ∀ (a l u cut : ℕ),
+  u < cut →
+    (∀ j < cut, WardShell.eligible a j ↔ l ≤ j ∧ j ≤ u) →
+      (∀ (j : ℕ), cut ≤ j → ¬WardShell.eligible a j) → ∀ (j : ℕ), WardShell.eligible a j ↔ l ≤ j ∧ j ≤ u
+Jump1 4 matched 14 replayed
+WardShell.jumpSquare ['propext', 'Classical.choice', 'Quot.sound'] ∀ (x t : ℝ),
+  1 < x →
+    ((t - x) / (2 * x * (x + 1)) - (t - (x - 1)) / (2 * (x - 1) * x)) ^ 2 =
+      ((x - 1 - 2 * t) / (2 * (x - 1) * x * (x + 1))) ^ 2
+WardShell.decompose ['propext', 'Classical.choice', 'Quot.sound'] ∀ (x t : ℝ), 1 < x → ((x - 1 - 2 * t) / (2 * (x - 1) * x * (x + 1))) ^ 2 = WardShell.poles x (t + 1 / 2)
+WardShell.lowDiff ['propext', 'Classical.choice', 'Quot.sound'] ∀ (x : ℝ), 0 < x → WardShell.lowTail x - WardShell.lowTail (x + 1) ≤ 1 / x ^ 2
+WardShell.highDiff ['propext', 'Classical.choice', 'Quot.sound'] ∀ (x : ℝ), 0 < x → 1 / x ^ 2 ≤ WardShell.highTail x - WardShell.highTail (x + 1)
+Cover2 7 matched 11 replayed
+WardShell.joinCover ['propext', 'Classical.choice', 'Quot.sound'] ∀ (a l u p mid q : ℕ), WardShell.covers a l u p mid → WardShell.covers a l u mid q → WardShell.covers a l u p q
+WardShell.acceptCover ['propext', 'Classical.choice', 'Quot.sound'] ∀ (a l u p q : ℕ), l ≤ p → q ≤ u + 1 → (∀ (j : ℕ), p ≤ j → j < q → WardShell.eligible a j) → WardShell.covers a l u p q
+WardShell.rejectCover ['propext', 'Classical.choice', 'Quot.sound'] ∀ (a l u p q : ℕ), q ≤ l ∨ u < p → (∀ (j : ℕ), p ≤ j → j < q → ¬WardShell.eligible a j) → WardShell.covers a l u p q
+WardShell.completeCover ['propext', 'Classical.choice', 'Quot.sound'] ∀ (a l u q : ℕ),
+  l ≤ u →
+    u < q →
+      WardShell.covers a l u 0 q →
+        (∀ (j : ℕ), q ≤ j → ¬WardShell.eligible a j) →
+          WardShell.eligible a l ∧ WardShell.eligible a u ∧ ∀ (j : ℕ), WardShell.eligible a j ↔ l ≤ j ∧ j ≤ u
+WardShell.zeroMove ['propext', 'Classical.choice', 'Quot.sound'] ∀ (d z t w : ℝ),
+  0 < t →
+    d ≤ -1 / (4 * t) →
+      0 ≤ w →
+        w ≤ 1 →
+          ∀ (r : ℝ),
+            0 ≤ r →
+              (r + 2) * z = r * d - 1 / (2 * t) →
+                d ≤ z ∧ z ≤ -1 / (4 * t) ∧ 0 ≤ w * WardShell.gain d z ∧ w * WardShell.gain d z + z ^ 2 ≤ d ^ 2
+WardShell.arrivalSafe ['propext', 'Classical.choice', 'Quot.sound'] ∀ (d z t w r x : ℝ),
+  0 < t →
+    d ≤ -1 / (4 * t) →
+      0 ≤ w → 0 ≤ r → 1 ≤ x → 2 * x ≤ r → (r + 2) * z = r * d + (x - 1) / (2 * t) → 0 ≤ w * WardShell.gain d z
+WardShell.arrivalCap ['propext', 'Classical.choice', 'Quot.sound'] ∀ (d z w : ℝ), 0 ≤ w → w ≤ 1 → w * WardShell.gain d z ≤ d ^ 2

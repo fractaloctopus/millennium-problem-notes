@@ -1,0 +1,634 @@
+{
+  "source": "Pairs.lean",
+  "sha256": "d417bcb5cedf2907dad9536843e2058a8f85088452bb3ebf28361cd729fc9bbb",
+  "matched": 69,
+  "replayed": 232,
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "targets": [
+    {
+      "name": "JointMean.robustAt",
+      "statement": "∀ (p : ℕ),\n  JointMean.needed p ≤ JointMean.arm p (JointMean.x p) ∧ JointMean.needed p ≤ JointMean.arm p (JointMean.y p) ↔\n    ∀ (t : ℝ), 0 ≤ t → t ≤ 1 → JointMean.needed p ≤ JointMean.blend p t",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "JointMean.excessLimit",
+      "statement": "∀ (p : ℕ),\n  13 ≤ p →\n    ∀ (w : ℕ → ℝ),\n      (∀ (i : ℕ), 0 ≤ w i) →\n        JointMean.commonMass p ≤ JointMean.amount p w →\n          0 ≤ JointMean.commonMass p →\n            |(JointMean.proportion p w - 1) * JointMean.area p w| ≤\n              (JointMean.amount p w - JointMean.commonMass p) * JointMean.allowance p",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "JointMean.lateBranches",
+      "statement": "(∃ n, ∀ p ≥ n, JointMean.peak JointMean.W p → JointMean.compensation p ≤ JointMean.weigh p (JointMean.future p)) →\n  JointMean.claim016",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "JointMean.spanPos",
+      "statement": "∀ (p : ℕ), 13 ≤ p → 0 < JointMean.spanR p",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "JointMean.endHistory",
+      "statement": "∀ (p : ℕ), 13 ≤ p → JointMean.radius p ≤ JointMean.endBudget p",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "JointMean.anchoredMono",
+      "statement": "∀ (p : ℕ) (a b : ℝ), a ≤ b → JointMean.anchored p b ≤ JointMean.anchored p a",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "JointMean.samePeak",
+      "statement": "∀ (p : ℕ), JointMean.peak (JointMean.stopW p) p ↔ JointMean.peak JointMean.W p",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "JointMean.anchoredBase",
+      "statement": "∀ (p : ℕ), JointMean.anchored p (JointMean.raw p) = JointMean.baseScore p",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "JointMean.lateFromFloor",
+      "statement": "(∃ n,\n    ∀ p ≥ n,\n      JointMean.peak JointMean.W p →\n        JointMean.cutoff ≤ JointMean.baseScore p + JointMean.cheap p - JointMean.radius p) →\n  JointMean.claim016",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "JointMean.reciprocalHistory",
+      "statement": "∀ (p : ℕ), 13 ≤ p → JointMean.radius p ≤ JointMean.budget p",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "JointMean.logStep",
+      "statement": "∀ (i : ℕ), 0 < i → Real.log (↑i + 1 + 1) - Real.log (↑i + 1) ≤ 2 * ↑i * JointMean.wt i",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "JointMean.tiny",
+      "statement": "∀ (p : ℕ), 100000000 ≤ p → 1 + 2 * Real.log ↑p ≤ JointMean.rad p / 200",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "JointMean.certifiedFloor",
+      "statement": "∀ (p : ℕ),\n  13 ≤ p → JointMean.baseScore p + JointMean.cheap p - JointMean.radius p ≤ JointMean.net (JointMean.acc JointMean.W) p",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "JointMean.proxyPeak",
+      "statement": "∀ (p : ℕ), p % 4 = 3 → JointMean.peak JointMean.stream p",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "JointMean.lateEndpoint",
+      "statement": "(∃ n,\n    ∀ p ≥ n,\n      JointMean.peak JointMean.W p →\n        JointMean.cutoff ≤ JointMean.anchored p (JointMean.cap p) + JointMean.cheap p - JointMean.combined p) →\n  JointMean.claim016",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "JointMean.edgeBound",
+      "statement": "∀ (p : ℕ), 100000000 ≤ p → JointMean.W (2 * p + 1) ≤ JointMean.rad p / 200",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "JointMean.actualSplit",
+      "statement": "∀ (p : ℕ), 13 ≤ p → JointMean.net (JointMean.acc JointMean.W) p = JointMean.baseScore p + JointMean.signedPart p",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "JointMean.totalWeight",
+      "statement": "∀ (a b : ℕ), 0 < a → a ≤ b → ∑ i ∈ Finset.Ico a b, JointMean.wt i = JointMean.mass a b",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "JointMean.upperChord",
+      "statement": "∀ (p : ℕ), 13 ≤ p → JointMean.chordMass p ≤ JointMean.mass (JointMean.x p) (JointMean.y p) - JointMean.chordMass p",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "JointMean.blendIdentity",
+      "statement": "∀ (p : ℕ), 13 ≤ p → JointMean.weigh p (JointMean.future p) = JointMean.blend p (2 / 3)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "JointMean.bothReadings",
+      "statement": "∀ (p : ℕ), JointMean.slope JointMean.W p = JointMean.slope JointMean.W (p - 1) + JointMean.bottom p - JointMean.cap p",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "JointMean.proxySum",
+      "statement": "∀ (n : ℕ), JointMean.acc JointMean.stream n = JointMean.proxy n",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "JointMean.scaleMass",
+      "statement": "∀ (p : ℕ) (w : ℕ → ℝ),\n  (∀ (i : ℕ), 0 ≤ w i) →\n    JointMean.commonMass p ≤ JointMean.amount p w →\n      JointMean.proportion p w * JointMean.amount p w = JointMean.commonMass p",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "JointMean.splitHistory",
+      "statement": "∀ (p : ℕ),\n  13 ≤ p →\n    JointMean.net (JointMean.acc JointMean.W) p =\n      JointMean.weigh p (JointMean.past p) + JointMean.weigh p (JointMean.future p) -\n        JointMean.slope JointMean.W p * JointMean.sensitivity p",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "JointMean.proxyError",
+      "statement": "∀ (n : ℕ), |JointMean.acc JointMean.stream n - ↑n| ≤ 1 / 2 ∧ 0 ≤ JointMean.stream n",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "JointMean.anchorChange",
+      "statement": "∀ (p : ℕ), 13 ≤ p → ∀ (a b : ℝ), JointMean.anchored p a - JointMean.anchored p b = (b - a) * JointMean.sensitivity p",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "JointMean.primeDecision",
+      "statement": "∀ (p : ℕ),\n  13 ≤ p →\n    (JointMean.decideSign (JointMean.cheap p) (JointMean.radius p) = some true → 0 < JointMean.signedPart p) ∧\n      (JointMean.decideSign (JointMean.cheap p) (JointMean.radius p) = some false → JointMean.signedPart p < 0)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "JointMean.firstShift",
+      "statement": "∀ (avg start last jump : ℝ), avg - (start + last) / 2 - jump / 2 = avg - (start + jump + last) / 2",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "JointMean.prefixIdentity",
+      "statement": "∀ (p n : ℕ), JointMean.acc (JointMean.stopW p) n = JointMean.acc JointMean.W (min n (2 * p + 1))",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "JointMean.measuredFloor",
+      "statement": "∀ (p : ℕ),\n  13 ≤ p →\n    JointMean.anchored p (JointMean.cap p) - JointMean.slope JointMean.W p * JointMean.sensitivity p +\n          JointMean.cheap p -\n        JointMean.combined p ≤\n      JointMean.net (JointMean.acc JointMean.W) p",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "JointMean.actualHistory",
+      "statement": "∀ (p : ℕ),\n  13 ≤ p →\n    JointMean.removed p (JointMean.history p) (JointMean.share p JointMean.rise) (JointMean.share p JointMean.fall)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "JointMean.shareFacts",
+      "statement": "∀ (p : ℕ) (w : ℕ → ℝ),\n  (∀ (j : ℕ), 0 ≤ w j) →\n    JointMean.commonMass p ≤ JointMean.amount p w →\n      JointMean.amount p (JointMean.share p w) = JointMean.commonMass p ∧\n        (∀ (j : ℕ), 0 ≤ JointMean.share p w j) ∧\n          JointMean.moment p (JointMean.dur p) (JointMean.share p w) = JointMean.commonMass p * JointMean.meanD p w",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "JointMean.updateCovers",
+      "statement": "∀ (r s t : ℝ), r ≤ JointMean.updateRadius r s t ∧ |t - s| ≤ JointMean.updateRadius r s t",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "JointMean.stoppedSmall",
+      "statement": "∀ (p : ℕ), 100000000 ≤ p → JointMean.net (JointMean.acc (JointMean.stopW p)) p ≤ 1 / 400",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "JointMean.overlapIdentity",
+      "statement": "∀ (p : ℕ), 3 ≤ p → JointMean.net (JointMean.acc JointMean.W) p = JointMean.sharedF p + JointMean.outerF p",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "JointMean.conditionalTransfer",
+      "statement": "∀ (p : ℕ),\n  13 ≤ p →\n    ∀ (err : ℕ → ℝ),\n      (∀ i ∈ Finset.Ico (p + 1) (JointMean.y p), |JointMean.acc JointMean.W (2 * i) - ↑(2 * i)| ≤ err (2 * i)) →\n        JointMean.needed p ≤ JointMean.weigh p (JointMean.tailFloor p err) →\n          JointMean.cutoff ≤ JointMean.net (JointMean.acc JointMean.W) p",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "JointMean.lateArms",
+      "statement": "(∃ n,\n    ∀ p ≥ n,\n      JointMean.peak JointMean.W p →\n        JointMean.needed p ≤ JointMean.arm p (JointMean.x p) ∧ JointMean.needed p ≤ JointMean.arm p (JointMean.y p)) →\n  JointMean.claim016",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "JointMean.abelLoss",
+      "statement": "∀ (p : ℕ),\n  13 ≤ p →\n    ∀ (f u v : ℕ → ℝ),\n      JointMean.removed p f u v →\n        JointMean.net (JointMean.acc JointMean.W) p - JointMean.refValue p f =\n          JointMean.moment p (JointMean.dur p) u - JointMean.moment p (JointMean.dur p) v",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "JointMean.endpointArea",
+      "statement": "∀ (p : ℕ),\n  13 ≤ p → ∀ (w : ℕ → ℝ), (∀ (i : ℕ), 0 ≤ w i) → |JointMean.area p w| ≤ JointMean.amount p w * JointMean.endScale p",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "JointMean.exactRadius",
+      "statement": "∀ (p : ℕ), JointMean.radius p = |JointMean.corrected p - JointMean.cheap p|",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "JointMean.recoverDirection",
+      "statement": "∀ (p : ℕ), 13 ≤ p → JointMean.corrected p = JointMean.signedPart p",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "JointMean.errorRoute",
+      "statement": "∀ (p : ℕ),\n  13 ≤ p →\n    ∀ (err : ℕ → ℝ),\n      (∀ i ∈ Finset.Ico (p + 1) (JointMean.y p), |JointMean.acc JointMean.W (2 * i) - ↑(2 * i)| ≤ err (2 * i)) →\n        JointMean.weigh p (JointMean.tailFloor p err) ≤ JointMean.weigh p (JointMean.future p)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "JointMean.centeredPath",
+      "statement": "∀ (p i : ℕ),\n  JointMean.proportion p JointMean.rise * JointMean.deviation p i JointMean.rise -\n      JointMean.proportion p JointMean.fall * JointMean.deviation p i JointMean.fall =\n    JointMean.history p i",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "JointMean.proxyLate",
+      "statement": "∀ (n : ℕ),\n  ∃ p ≥ n, JointMean.peak JointMean.stream p ∧ JointMean.net (JointMean.acc JointMean.stream) p < JointMean.cutoff",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "JointMean.lowerChord",
+      "statement": "∀ (p : ℕ), 13 ≤ p → JointMean.lowerMass p ≤ JointMean.chordMass p",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "JointMean.keepSlope",
+      "statement": "∀ (p j : ℕ), j ≤ p → JointMean.slope (JointMean.stopW p) j = JointMean.slope JointMean.W j",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "JointMean.areaLimit",
+      "statement": "∀ (p : ℕ),\n  13 ≤ p → ∀ (w : ℕ → ℝ), (∀ (i : ℕ), 0 ≤ w i) → |JointMean.area p w| ≤ JointMean.amount p w * JointMean.allowance p",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "JointMean.errorControl",
+      "statement": "∀ (p : ℕ), 13 ≤ p → |JointMean.signedPart p - JointMean.cheap p| ≤ JointMean.radius p",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "JointMean.splitFlow",
+      "statement": "∀ (p i : ℕ),\n  i ∈ Finset.Ico (p + 1) (JointMean.y p) →\n    JointMean.flow (JointMean.acc JointMean.W) p i =\n      JointMean.flow (JointMean.acc (JointMean.stopW p)) p i + JointMean.arrivals p i",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "JointMean.measuredAnchor",
+      "statement": "∀ (p : ℕ),\n  13 ≤ p →\n    JointMean.anchored p (JointMean.cap p) - JointMean.slope JointMean.W p * JointMean.sensitivity p =\n        JointMean.baseScore p ∧\n      JointMean.anchored p (JointMean.bottom p) - JointMean.slope JointMean.W (p - 1) * JointMean.sensitivity p =\n        JointMean.baseScore p",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "JointMean.proxyFail",
+      "statement": "∀ (p : ℕ), p % 4 = 3 → JointMean.net (JointMean.acc JointMean.stream) p < JointMean.cutoff",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "JointMean.lateObligation",
+      "statement": "JointMean.claim016 ↔\n  ∃ N, ∀ p ≥ N, JointMean.peak JointMean.W p → JointMean.needed p ≤ JointMean.weigh p (JointMean.future p)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "JointMean.branchTest",
+      "statement": "∀ (p : ℕ),\n  13 ≤ p →\n    JointMean.compensation p ≤ JointMean.weigh p (JointMean.future p) →\n      JointMean.cutoff ≤ JointMean.net (JointMean.acc JointMean.W) p",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "JointMean.eventualCorrected",
+      "statement": "JointMean.claim016 ↔\n  ∃ n, ∀ p ≥ n, JointMean.peak JointMean.W p → JointMean.cutoff ≤ JointMean.baseScore p + JointMean.corrected p",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "JointMean.fullSide",
+      "statement": "∀ (p : ℕ) (w : ℕ → ℝ),\n  (∀ (j : ℕ), 0 ≤ w j) →\n    JointMean.commonMass p = JointMean.amount p w → (JointMean.proportion p w - 1) * JointMean.area p w = 0",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "JointMean.safeSign",
+      "statement": "∀ (s r t : ℝ),\n  |t - s| ≤ r → (JointMean.decideSign s r = some true → 0 < t) ∧ (JointMean.decideSign s r = some false → t < 0)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "JointMean.endExcess",
+      "statement": "∀ (p : ℕ),\n  13 ≤ p →\n    ∀ (w : ℕ → ℝ),\n      (∀ (i : ℕ), 0 ≤ w i) →\n        JointMean.commonMass p ≤ JointMean.amount p w →\n          0 ≤ JointMean.commonMass p →\n            |(JointMean.proportion p w - 1) * JointMean.area p w| ≤\n              (JointMean.amount p w - JointMean.commonMass p) * JointMean.endScale p",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "JointMean.exactObligation",
+      "statement": "∀ (p : ℕ),\n  13 ≤ p →\n    (JointMean.cutoff ≤ JointMean.net (JointMean.acc JointMean.W) p ↔\n      JointMean.needed p ≤ JointMean.weigh p (JointMean.future p))",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "JointMean.reciprocalFloor",
+      "statement": "∀ (p : ℕ),\n  13 ≤ p → JointMean.baseScore p + JointMean.cheap p - JointMean.budget p ≤ JointMean.net (JointMean.acc JointMean.W) p",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "JointMean.massStep",
+      "statement": "∀ (i b : ℕ), 0 < i → JointMean.mass i b - JointMean.mass (i + 1) b = JointMean.wt i",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "JointMean.reflectedTest",
+      "statement": "∀ (p : ℕ),\n  13 ≤ p →\n    ∀ (t : ℝ),\n      t ≤ JointMean.baseScore p + JointMean.cheap p - JointMean.radius p ↔\n        t ≤ JointMean.net (JointMean.acc JointMean.W) p ∧\n          JointMean.net (JointMean.acc JointMean.W) p ≤ 2 * (JointMean.baseScore p + JointMean.cheap p) - t",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "JointMean.arrivalIdentity",
+      "statement": "∀ (p : ℕ),\n  13 ≤ p →\n    JointMean.net (JointMean.acc JointMean.W) p =\n      JointMean.net (JointMean.acc (JointMean.stopW p)) p + JointMean.weigh p (JointMean.arrivals p)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "JointMean.peakEnvelope",
+      "statement": "∀ (p : ℕ),\n  13 ≤ p →\n    JointMean.peak JointMean.W p →\n      JointMean.anchored p (JointMean.cap p) + JointMean.cheap p - JointMean.combined p ≤\n          JointMean.net (JointMean.acc JointMean.W) p ∧\n        JointMean.net (JointMean.acc JointMean.W) p ≤\n          JointMean.anchored p (JointMean.bottom p) + JointMean.cheap p + JointMean.combined p",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "JointMean.nonW",
+      "statement": "∀ (n : ℕ), 0 ≤ JointMean.W n",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "JointMean.lateReciprocal",
+      "statement": "(∃ n,\n    ∀ p ≥ n,\n      JointMean.peak JointMean.W p →\n        JointMean.cutoff ≤ JointMean.baseScore p + JointMean.cheap p - JointMean.budget p) →\n  JointMean.claim016",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "JointMean.conservativeMemory",
+      "statement": "∀ (s r t prior : ℝ),\n  |t - s| ≤ r →\n    (JointMean.decideSign s (max r prior) = some true → 0 < t) ∧\n      (JointMean.decideSign s (max r prior) = some false → t < 0)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "JointMean.recoverScore",
+      "statement": "∀ (p : ℕ), 13 ≤ p → JointMean.baseScore p + JointMean.corrected p = JointMean.net (JointMean.acc JointMean.W) p",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "JointMean.requiredMass",
+      "statement": "∀ (p : ℕ),\n  100000000 ≤ p →\n    JointMean.cutoff ≤ JointMean.net (JointMean.acc JointMean.W) p →\n      208 / 10000 ≤ JointMean.weigh p (JointMean.arrivals p)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "JointMean.peakAnchor",
+      "statement": "∀ (p : ℕ),\n  JointMean.peak JointMean.W p →\n    JointMean.anchored p (JointMean.cap p) ≤ JointMean.baseScore p ∧\n      JointMean.baseScore p ≤ JointMean.anchored p (JointMean.bottom p)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+Stretch1 1 matched 3 replayed
+WardShell.swirlNoStretch ['propext', 'Classical.choice', 'Quot.sound'] ∀ (U : WardShell.Field3) (p : WardShell.Point3) (g : ℝ → ℝ),
+  DifferentiableAt ℝ U p →
+    U =ᶠ[𝓝 p] WardShell.swirl3 g → (fderiv ℝ U p) (WardShell.curl3 U p) = 0 ∧ WardShell.stretchingDensity U p = 0
+Combined1 1 matched 1 replayed
+WardShell.selectedNoStretch ['propext', 'Classical.choice', 'Quot.sound'] ∃ a f,
+  have u :=
+    NavierStokes.R3CompactCandidate.velocity (NavierStokes.LocalScheduleWitness.potentialSum a)
+      (NavierStokes.LocalScheduleWitness.directSum a);
+  have p := NavierStokes.R3CompactCandidate.pressure (NavierStokes.LocalScheduleWitness.pressureSum a);
+  have C :=
+    NavierStokes.BaseExterior.nominalHeatNormalization NavierStokes.CorrectionInitialization.ActualPrimary.nominal;
+  NavierStokesR3.ProblemStatement.CandidateProperties 1 u p f NavierStokes.SpatialLocalization.supportCylinder ∧
+    NavierStokes.LocalPaper.Properties NavierStokes.CorrectionInitialization.ActualPrimary.h
+        (NavierStokes.LocalPaperDomain.qstar a) NavierStokes.LocalPaperDomain.innerEdge
+        NavierStokes.LocalPaperDomain.outerEdge C (NavierStokes.LocalPotentialRebundle.potential a)
+        (NavierStokes.LocalPotentialRebundle.direct a) (NavierStokes.LocalAngularGrowth.selectedRawVelocity a)
+        (NavierStokes.LocalPotentialRebundle.pressure a) ∧
+      0 < C ∧
+        Filter.Tendsto (fun t => √t * WardShell.enstrophy (WardShell.vortSq (WardShell.pullOA u t))) (𝓝[>] 0)
+            Filter.atTop ∧
+          ∀ (a₀ b : ℝ),
+            0 < a₀ →
+              a₀ < b →
+                4 * NavierStokes.LocalPaperDomain.outerEdge < a₀ ^ 2 →
+                  ∀ᶠ (t : ℝ) in 𝓝[>] 0,
+                    ∀ (x : WardShell.Point3),
+                      WardShell.closedShell NavierStokes.CorrectionInitialization.ActualPrimary.h t a₀ b x →
+                        DifferentiableAt ℝ (WardShell.pullOA u t) x ∧
+                          (fderiv ℝ (WardShell.pullOA u t) x) (WardShell.curl3 (WardShell.pullOA u t) x) = 0 ∧
+                            WardShell.stretchingDensity (WardShell.pullOA u t) x = 0

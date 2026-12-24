@@ -1,0 +1,4 @@
+Finite squared-change sums through index 1592308
+9984 nonempty rows. All last retained signs negative, all next retained signs positive and in the late region.
+The restart sign follows from the earlier checked cut except for start 15, covered directly.
+Lower bound on the smallest absolute retained score among the tested pairs (units of 10^-150): 171931542886754420313058325047419519908838050511749095014421710755816348861523567918910910374261940014500630191618539236773540618

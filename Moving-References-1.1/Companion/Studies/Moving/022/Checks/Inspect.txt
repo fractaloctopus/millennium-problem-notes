@@ -1,0 +1,135 @@
+WardShell.largeLogs (x : ℝ) (hx : 10000 ≤ x) : 9 ≤ Real.log x ∧ 100 * Real.log x ^ 2 ≤ x
+'WardShell.largeLogs' depends on axioms: [propext, Classical.choice, Quot.sound]
+WardShell.earlyProduct (x t L A V : ℝ) (l : 9 ≤ L) (u : 100 * L ^ 2 ≤ x) (v : x ≤ 2 * t + 1) (s : t + L ≤ x)
+  (a : x - t - 2 * L + 1 / 2 ≤ A) (b : x - 2 * t - 2 * L ≤ V) (c : V ≤ x - 2 * t - 2 * L + 1) :
+  A * V + L * (x - 2 * t - 1) ≤ 0
+'WardShell.earlyProduct' depends on axioms: [propext, Classical.choice, Quot.sound]
+WardShell.shapeEstimate (x t : ℝ) (hx : 10000 ≤ x) (v : x ≤ 2 * t + 1) (s : t + Real.log x ≤ x) :
+  (x + 1 - t - Real.log (x + 1) - (1 + 2 / x) * Real.log x) *
+        (x - 2 * t - 2 * Real.log x + x * (Real.log (x + 1) - Real.log x)) +
+      Real.log x * (x - 2 * t - 1) * ((x + 2) ^ 2 / (x * (x - 1))) ≤
+    0
+'WardShell.shapeEstimate' depends on axioms: [propext, Classical.choice, Quot.sound]
+WardShell.earlyDelta (x t L H : ℝ) (p : 1 < x)
+  (sg :
+    (x + 1 - t - H - (1 + 2 / x) * L) * (x - 2 * t - 2 * L + x * (H - L)) +
+        L * (x - 2 * t - 1) * ((x + 2) ^ 2 / (x * (x - 1))) ≤
+      0) :
+  have o := (t - (x - 1)) / (2 * (x - 1) * x);
+  have d := (t - x) / (2 * x * (x + 1));
+  have z := (t + L - x) / (2 * x * (x + 1));
+  have y := (t + H - (x + 1)) / (2 * (x + 1) * (x + 2));
+  z ^ 2 + (z - o) ^ 2 - (d - o) ^ 2 - (y ^ 2 + (y - d) ^ 2) ≤ 0
+'WardShell.earlyDelta' depends on axioms: [propext, Classical.choice, Quot.sound]
+WardShell.earlyDescent (a j : ℕ) (t : ℝ) (hx : 10000 ≤ ↑(a + j)) (v : ↑(a + j) ≤ 2 * t + 1)
+  (s : t + Real.log ↑(a + j) ≤ ↑(a + j)) : WardShell.retainedScore a t (j + 1) ≤ WardShell.retainedScore a t j
+'WardShell.earlyDescent' depends on axioms: [propext, Classical.choice, Quot.sound]
+WardShell.midMagnitude (k x t : ℝ) (hk : 0 < k) (hx : 10000 ≤ x) (lo : 19 * k ≤ 20 * t) (hi : 20 * t ≤ 21 * k)
+  (left : 2 * t + 1 ≤ x) (right : x ≤ 2 * (t + Real.log x)) :
+  ((t - k) / (2 * k * (k + 1))) ^ 2 < ((t + Real.log x - x) / (2 * x * (x + 1))) ^ 2
+'WardShell.midMagnitude' depends on axioms: [propext, Classical.choice, Quot.sound]
+WardShell.bridgeNegative (a j : ℕ) (t : ℝ) (ha : 10001 ≤ a) (lo : 19 * ↑(a - 1) ≤ 20 * t) (hi : 20 * t ≤ 21 * ↑(a - 1))
+  (left : 2 * t + 1 ≤ ↑(a + j)) (right : ↑(a + j) ≤ 2 * (t + Real.log ↑(a + j))) : WardShell.retainedScore a t j < 0
+'WardShell.bridgeNegative' depends on axioms: [propext, Classical.choice, Quot.sound]
+WardShell.staysPastLog (a i k : ℕ) (ha : 10001 ≤ a) (ik : i ≤ k) (t : ℝ) (s : t + Real.log ↑(a + i) ≤ ↑(a + i)) :
+  t + Real.log ↑(a + k) ≤ ↑(a + k)
+'WardShell.staysPastLog' depends on axioms: [propext, Classical.choice, Quot.sound]
+WardShell.joinEarly (a : ℕ) (ha : 10001 ≤ a) (lo : 19 * ↑(a - 1) ≤ 20 * WardShell.thetaSum (a - 1))
+  (hi : 20 * WardShell.thetaSum (a - 1) ≤ 21 * ↑(a - 1))
+  (start : ∀ (l : ℕ), WardShell.eligible a l → WardShell.thetaSum (a - 1) + Real.log ↑(a + l) ≤ ↑(a + l))
+  (reset : ∀ (l i : ℕ), l ≤ i → WardShell.eligible a l → 0 < WardShell.resetScore a i) : WardShell.noHole a
+'WardShell.joinEarly' depends on axioms: [propext, Classical.choice, Quot.sound]
+WardShell.energyGap (j L d : ℝ) (hl : 9 ≤ L) (hj : 2 * L ≤ j) (hd : j + 1 - L ≤ d) :
+  j * (11 / 10) ^ 2 + (d - (j + 1 - L)) ^ 2 + (L - 4 / 5) ^ 2 < d ^ 2
+'WardShell.energyGap' depends on axioms: [propext, Classical.choice, Quot.sound]
+WardShell.initialScale (k x t : ℝ) (hk : 10000 ≤ k) (h : k + 1 ≤ x) (u : 20 * t ≤ 21 * k) (s : x ≤ t + Real.log x) :
+  |2 * k * (k + 1) * ((t - x) / (2 * x * (x + 1)) - (t - (x - 1)) / (2 * (x - 1) * x))| ≤ 11 / 10
+'WardShell.initialScale' depends on axioms: [propext, Classical.choice, Quot.sound]
+WardShell.endScale (k x t : ℝ) (hk : 10000 ≤ k) (h : k + 1 ≤ x) (u : 20 * t ≤ 21 * k) (s : x ≤ t + Real.log x) :
+  |2 * k * (k + 1) * ((t + Real.log x - x) / (2 * x * (x + 1)) - (t - (x - 1)) / (2 * (x - 1) * x))| ≤
+    Real.log x - 4 / 5
+'WardShell.endScale' depends on axioms: [propext, Classical.choice, Quot.sound]
+WardShell.startBarrier (a j : ℕ) (t : ℝ) (ha : 10001 ≤ a) (hi : 20 * t ≤ 21 * ↑(a - 1))
+  (hj : 2 * Real.log ↑(a + j) ≤ ↑j) (neg : WardShell.retainedScore a t j < 0) : t + Real.log ↑(a + j) ≤ ↑(a + j)
+'WardShell.startBarrier' depends on axioms: [propext, Classical.choice, Quot.sound]
+WardShell.thresholdStep (a l i : ℕ) (ha : 10001 ≤ a) (li : l < i) (first : 2 * Real.log ↑(a + l) < ↑l) :
+  2 * Real.log ↑(a + i) + 9 / 10 ≤ ↑i
+'WardShell.thresholdStep' depends on axioms: [propext, Classical.choice, Quot.sound]
+WardShell.fromThresholds (a : ℕ) (ha : 10001 ≤ a) (lo : 19 * ↑(a - 1) ≤ 20 * WardShell.thetaSum (a - 1))
+  (hi : 20 * WardShell.thetaSum (a - 1) ≤ 21 * ↑(a - 1))
+  (delay : ∀ (j : ℕ), 0 < WardShell.resetScore a j → 2 * Real.log ↑(a + j) < ↑j)
+  (onward : ∀ (j : ℕ), 2 * Real.log ↑(a + j) + 9 / 10 ≤ ↑j → 0 < WardShell.resetScore a j) : WardShell.noHole a
+'WardShell.fromThresholds' depends on axioms: [propext, Classical.choice, Quot.sound]
+WardShell.smallFromCut (a j : ℕ) (h : WardShell.late (WardShell.thetaSum (a - 1)) ↑(a + j)) (b : WardShell.settled a j)
+  (checked :
+    ∀ (l i k : ℕ), l ≤ i → i ≤ k → k ≤ j → WardShell.eligible a l → WardShell.eligible a k → WardShell.eligible a i) :
+  WardShell.noHole a
+'WardShell.smallFromCut' depends on axioms: [propext, Classical.choice, Quot.sound]
+WardShell.scaledValues (a : ℕ) (ha : 0 < a) : WardShell.unitM a 1 = 1 ∧ WardShell.unitB a 1 = -4 * ↑a / (↑a + 1)
+'WardShell.scaledValues' depends on axioms: [propext, Classical.choice, Quot.sound]
+WardShell.unitUpdate (a j : ℕ) (ha : 0 < a) :
+  (↑j + 2) * WardShell.unitM a (j + 1) = ↑j * WardShell.unitM a j + 2 * ↑a / (↑a + ↑j)
+'WardShell.unitUpdate' depends on axioms: [propext, Classical.choice, Quot.sound]
+WardShell.unitStep (a j : ℕ) :
+  WardShell.unitB a (j + 1) =
+    WardShell.unitB a j +
+      2 * ↑a * ((↑j + 2) / (↑a + ↑j + 1)) * WardShell.unitM a (j + 1) *
+        (WardShell.unitM a j - WardShell.unitM a (j + 1))
+'WardShell.unitStep' depends on axioms: [propext, Classical.choice, Quot.sound]
+WardShell.unitSandwich (a j : ℕ) (ha : 0 < a) (hj : 1 ≤ j) :
+  ↑a / (↑a + ↑j) ≤ WardShell.unitM a j ∧
+    WardShell.unitM a j ≤ 1 ∧ 2 * (↑j - 1) ≤ 3 * (↑a + ↑j) * (1 - WardShell.unitM a j)
+'WardShell.unitSandwich' depends on axioms: [propext, Classical.choice, Quot.sound]
+WardShell.scaledScore (a j : ℕ) (ha : 0 < a) :
+  16 * ↑a ^ 3 * WardShell.resetScore a j =
+    WardShell.unitB a j +
+      2 * (↑a / (↑a + ↑j + 1)) * WardShell.speed a j * (WardShell.unitM a j - WardShell.speed a j / (↑j + 2))
+'WardShell.scaledScore' depends on axioms: [propext, Classical.choice, Quot.sound]
+WardShell.cubeLog (x : ℝ) (hx : 10000 ≤ x) : 10 * Real.log x ^ 3 ≤ x
+'WardShell.cubeLog' depends on axioms: [propext, Classical.choice, Quot.sound]
+WardShell.unitFalls (a j : ℕ) (ha : 0 < a) (hj : 1 ≤ j) : WardShell.unitM a (j + 1) ≤ WardShell.unitM a j
+'WardShell.unitFalls' depends on axioms: [propext, Classical.choice, Quot.sound]
+WardShell.prefixMin (a j : ℕ) (ha : 0 < a) (hj : 1 ≤ j) : -4 < WardShell.unitB a j
+'WardShell.prefixMin' depends on axioms: [propext, Classical.choice, Quot.sound]
+WardShell.simpleCap (a j : ℕ) (ha : 0 < a) (hj : 1 ≤ j) :
+  WardShell.unitB a j ≤ WardShell.unitB a 1 + 2 * (↑j + 1) * (1 - WardShell.unitM a j)
+'WardShell.simpleCap' depends on axioms: [propext, Classical.choice, Quot.sound]
+WardShell.prefixMax (a j : ℕ) (ha : 0 < a) (hj : 1 ≤ j) : WardShell.unitB a j ≤ -4 + (4 + 2 * ↑j * (↑j + 1)) / ↑a
+'WardShell.prefixMax' depends on axioms: [propext, Classical.choice, Quot.sound]
+WardShell.longGain (a p r : ℕ) (ha : 0 < a) (hp : 1 ≤ p) (lb : a ≤ 10 * p) (pr : p ≤ r) (hr : 2 * r ≤ a) :
+  WardShell.unitB a p + ↑a / 10 * (WardShell.unitM a p - WardShell.unitM a r) ≤ WardShell.unitB a r
+'WardShell.longGain' depends on axioms: [propext, Classical.choice, Quot.sound]
+WardShell.scaleSpeed (a j : ℕ) (ha : 10001 ≤ a) (hj : 1 ≤ j) :
+  2 * (↑a / (↑a + ↑j)) * Real.log (↑a + ↑j) ≤ WardShell.speed a j ∧ WardShell.speed a j ≤ 2 * Real.log (↑a + ↑j)
+'WardShell.scaleSpeed' depends on axioms: [propext, Classical.choice, Quot.sound]
+WardShell.shortGain (a j L u v : ℝ) (ha : 10001 ≤ a) (hj : 0 ≤ j) (hl : 9 ≤ L) (h : j ≤ 2 * L) (hu : u ≤ 1)
+  (vl : 2 * (a / (a + j)) * L ≤ v) (vu : v ≤ 2 * L) :
+  2 * (a / (a + j + 1)) * v * (u - v / (j + 2)) ≤ 4 * L * (1 / (L + 1) + j / a)
+'WardShell.shortGain' depends on axioms: [propext, Classical.choice, Quot.sound]
+WardShell.shortLoss (a j L : ℝ) (ha : 10001 ≤ a) (hj : 0 ≤ j) (hl : 9 ≤ L) (cube : 10 * L ^ 3 ≤ a + j) (h : j ≤ 2 * L) :
+  -4 + (4 + 2 * j * (j + 1)) / a + 4 * L * (1 / (L + 1) + j / a) < 0
+'WardShell.shortLoss' depends on axioms: [propext, Classical.choice, Quot.sound]
+WardShell.necessaryDelay (a j : ℕ) (ha : 10001 ≤ a) (h : 0 < WardShell.resetScore a j) : 2 * Real.log ↑(a + j) < ↑j
+'WardShell.necessaryDelay' depends on axioms: [propext, Classical.choice, Quot.sound]
+WardShell.windowProduct (a j L : ℝ) (ha : 10001 ≤ a) (hj : 0 ≤ j) (hl : 9 ≤ L) (size : 100 * L ^ 2 ≤ a + j)
+  (c : 10 * L ^ 3 ≤ a + j) (on : 2 * L + 9 / 10 ≤ j) (stop : 2 * j ≤ a) :
+  1 < (a / (a + j + 1)) ^ 2 * (L * (a / (a + j + 1) - 2 * L / (j + 2)))
+'WardShell.windowProduct' depends on axioms: [propext, Classical.choice, Quot.sound]
+WardShell.gainEnough (a j L u v : ℝ) (ha : 10001 ≤ a) (hj : 0 ≤ j) (hl : 9 ≤ L) (size : 100 * L ^ 2 ≤ a + j)
+  (c : 10 * L ^ 3 ≤ a + j) (on : 2 * L + 9 / 10 ≤ j) (stop : 2 * j ≤ a) (hu : a / (a + j) ≤ u)
+  (vl : 2 * (a / (a + j)) * L ≤ v) (vu : v ≤ 2 * L) : 4 < 2 * (a / (a + j + 1)) * v * (u - v / (j + 2))
+'WardShell.gainEnough' depends on axioms: [propext, Classical.choice, Quot.sound]
+WardShell.prefixHalf (a : ℕ) (ha : 10001 ≤ a) : 0 < WardShell.unitB a (a / 2)
+'WardShell.prefixHalf' depends on axioms: [propext, Classical.choice, Quot.sound]
+WardShell.prefixBeyond (a j : ℕ) (ha : 10001 ≤ a) (hj : a / 2 ≤ j) : 0 < WardShell.baseSum a j
+'WardShell.prefixBeyond' depends on axioms: [propext, Classical.choice, Quot.sound]
+WardShell.sufficientDelay (a j : ℕ) (ha : 10001 ≤ a) (on : 2 * Real.log ↑(a + j) + 9 / 10 ≤ ↑j) :
+  0 < WardShell.resetScore a j
+'WardShell.sufficientDelay' depends on axioms: [propext, Classical.choice, Quot.sound]
+WardShell.largeConnected (a : ℕ) (ha : 10001 ≤ a) (lo : 19 * ↑(a - 1) ≤ 20 * WardShell.thetaSum (a - 1))
+  (hi : 20 * WardShell.thetaSum (a - 1) ≤ 21 * ↑(a - 1)) : WardShell.noHole a
+'WardShell.largeConnected' depends on axioms: [propext, Classical.choice, Quot.sound]
+WardShell.noReentry (a : ℕ) (ha : 10001 ≤ a) (lo : 19 * ↑(a - 1) ≤ 20 * WardShell.thetaSum (a - 1))
+  (hi : 20 * WardShell.thetaSum (a - 1) ≤ 21 * ↑(a - 1)) (l i : ℕ) (li : l ≤ i) (pass : WardShell.eligible a l)
+  (fail : ¬WardShell.eligible a i) (k : ℕ) : i ≤ k → ¬WardShell.eligible a k
+'WardShell.noReentry' depends on axioms: [propext, Classical.choice, Quot.sound]
