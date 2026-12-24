@@ -1,0 +1,140 @@
+Reset2 6 matched 23 replayed
+WardShell.driftUpdate ['propext', 'Classical.choice', 'Quot.sound'] ∀ (k j : ℕ), WardShell.drift k j = (WardShell.localR k j - WardShell.localH k j) / (↑j + 1)
+WardShell.driftStart ['propext', 'Classical.choice', 'Quot.sound'] ∀ (k : ℕ), WardShell.drift k 0 = 0 ∧ WardShell.drift k 1 = (WardShell.primeWeight (k + 1) - 1) / (4 * (↑k + 1))
+WardShell.freshTerm ['propext', 'Classical.choice', 'Quot.sound'] ∀ (k i : ℕ),
+  2 * WardShell.deltaE k (i + 1) / (↑(i + 1) + 1) =
+    WardShell.drift k i ^ 2 - WardShell.drift k (i + 1) ^ 2 - (WardShell.drift k (i + 1) - WardShell.drift k i) ^ 2
+WardShell.freshBudget ['propext', 'Classical.choice', 'Quot.sound'] ∀ (k m : ℕ),
+  WardShell.fresh k m =
+    -WardShell.drift k m ^ 2 - ∑ i ∈ Finset.range m, (WardShell.drift k (i + 1) - WardShell.drift k i) ^ 2
+WardShell.weightNe ['propext', 'Classical.choice', 'Quot.sound'] ∀ (n : ℕ), WardShell.primeWeight n ≠ 1
+WardShell.freshStrict ['propext', 'Classical.choice', 'Quot.sound'] ∀ (k m : ℕ), 0 < m → WardShell.fresh k m < 0
+Compare1 6 matched 17 replayed
+WardShell.oldMass ['propext', 'Classical.choice', 'Quot.sound'] ∀ (n : ℕ), ↑n * WardShell.pastMean n = ∑ i ∈ Finset.range n, WardShell.readingP i
+WardShell.memorySplit ['propext', 'Classical.choice', 'Quot.sound'] ∀ (k j : ℕ),
+  (↑k + ↑j) * WardShell.pastMean (k + j) =
+    ↑k * WardShell.pastMean k + ↑j * (WardShell.readingP k + WardShell.localH k j)
+WardShell.controlStep ['propext', 'Classical.choice', 'Quot.sound'] ∀ (k m : ℕ),
+  WardShell.control k (m + 1) =
+    WardShell.control k m +
+      WardShell.ratioW k m *
+        (WardShell.drift k m ^ 2 - WardShell.drift k (m + 1) ^ 2 -
+          (WardShell.drift k (m + 1) - WardShell.drift k m) ^ 2)
+WardShell.controlBudget ['propext', 'Classical.choice', 'Quot.sound'] ∀ (k m : ℕ),
+  WardShell.control k m + WardShell.ratioW k m * WardShell.drift k m ^ 2 =
+    ∑ i ∈ Finset.range m,
+      ((WardShell.ratioW k (i + 1) - WardShell.ratioW k i) * WardShell.drift k (i + 1) ^ 2 -
+        WardShell.ratioW k i * (WardShell.drift k (i + 1) - WardShell.drift k i) ^ 2)
+WardShell.weightGain ['propext', 'Classical.choice', 'Quot.sound'] ∀ (k i : ℕ), WardShell.ratioW k (i + 1) - WardShell.ratioW k i = ↑k / ((↑k + ↑i + 2) * (↑k + ↑i + 3))
+WardShell.compareAll ['propext', 'Classical.choice', 'Quot.sound'] ∀ (m : ℕ),
+  0 < m →
+    (0 < WardShell.block 1 m ∧ WardShell.fresh 1 m < 0) ∧
+      (0 < WardShell.block 2 m ∧ WardShell.fresh 2 m < 0) ∧ WardShell.block 19 m < 0 ∧ WardShell.fresh 19 m < 0
+Witness2 16 matched 24 replayed
+WardShell.stepRec ['propext', 'Classical.choice', 'Quot.sound'] ∀ (k j : ℕ),
+  (↑j + 2) * WardShell.drift k (j + 1) =
+    ↑j * WardShell.drift k j + (WardShell.primeWeight (k + j + 1) - 1) / (2 * (↑k + ↑j + 1))
+WardShell.baseBound ['propext', 'Classical.choice', 'Quot.sound'] 0 = WardShell.drift 113 0 ∧ WardShell.control 113 0 ≥ -(17 / 100000000)
+WardShell.atIndex114 ['propext', 'Classical.choice', 'Quot.sound'] -1 / 456 = WardShell.drift 113 1 ∧ WardShell.control 113 1 ≥ -(17 / 100000000)
+WardShell.atIndex115 ['propext', 'Classical.choice', 'Quot.sound'] -343 / 157320 = WardShell.drift 113 2 ∧ WardShell.control 113 2 ≥ -(17 / 100000000)
+WardShell.atIndex116 ['propext', 'Classical.choice', 'Quot.sound'] -39559 / 18249120 = WardShell.drift 113 3 ∧ WardShell.control 113 3 ≥ -(17 / 100000000)
+WardShell.atIndex117 ['propext', 'Classical.choice', 'Quot.sound'] -2556641 / 1186192800 = WardShell.drift 113 4 ∧ WardShell.control 113 4 ≥ -(17 / 100000000)
+WardShell.atIndex118 ['propext', 'Classical.choice', 'Quot.sound'] -224978869 / 104978062800 = WardShell.drift 113 5 ∧ WardShell.control 113 5 ≥ -(17 / 100000000)
+WardShell.atIndex119 ['propext', 'Classical.choice', 'Quot.sound'] -37270291691 / 17489345262480 = WardShell.drift 113 6 ∧ WardShell.control 113 6 ≥ -(17 / 100000000)
+WardShell.atIndex120 ['propext', 'Classical.choice', 'Quot.sound'] -98831340691 / 46638254033280 = WardShell.drift 113 7 ∧ WardShell.control 113 7 ≥ -(17 / 100000000)
+WardShell.atIndex121 ['propext', 'Classical.choice', 'Quot.sound'] -15289896083131 / 7255579806034560 = WardShell.drift 113 8 ∧ WardShell.control 113 8 ≥ -(17 / 100000000)
+WardShell.atIndex122 ['propext', 'Classical.choice', 'Quot.sound'] -1159420530009571 / 553237960210135200 = WardShell.drift 113 9 ∧ WardShell.control 113 9 ≥ -(17 / 100000000)
+WardShell.atIndex123 ['propext', 'Classical.choice', 'Quot.sound'] -57781389141691211 / 27723368894974552800 = WardShell.drift 113 10 ∧ WardShell.control 113 10 ≥ -(17 / 100000000)
+WardShell.atIndex124 ['propext', 'Classical.choice', 'Quot.sound'] -2137765174579609451 / 1031309322893053364160 = WardShell.drift 113 11 ∧ WardShell.control 113 11 ≥ -(17 / 100000000)
+WardShell.atIndex125 ['propext', 'Classical.choice', 'Quot.sound'] -62819668663517994131 / 30470502721840213032000 = WardShell.drift 113 12 ∧ WardShell.control 113 12 ≥ -(17 / 100000000)
+WardShell.atIndex126 ['propext', 'Classical.choice', 'Quot.sound'] -3471233005170046411 / 1692805706768900724000 = WardShell.drift 113 13 ∧ WardShell.control 113 13 ≥ -(17 / 100000000)
+WardShell.positiveControl ['propext', 'Classical.choice', 'Quot.sound'] 0 < WardShell.control 113 14
+Retained1 88 matched 88 replayed
+WardShell.massAt44 ['propext', 'Classical.choice', 'Quot.sound'] 4745284362 / 128000000 ≤ WardShell.thetaSum 44 ∧ WardShell.thetaSum 44 ≤ 4754995280 / 128000000
+WardShell.massAt45 ['propext', 'Classical.choice', 'Quot.sound'] 4745284362 / 128000000 ≤ WardShell.thetaSum 45 ∧ WardShell.thetaSum 45 ≤ 4754995280 / 128000000
+WardShell.massAt46 ['propext', 'Classical.choice', 'Quot.sound'] 4745284362 / 128000000 ≤ WardShell.thetaSum 46 ∧ WardShell.thetaSum 46 ≤ 4754995280 / 128000000
+WardShell.massAt47 ['propext', 'Classical.choice', 'Quot.sound'] 5237418732 / 128000000 ≤ WardShell.thetaSum 47 ∧ WardShell.thetaSum 47 ≤ 5247823508 / 128000000
+WardShell.massAt48 ['propext', 'Classical.choice', 'Quot.sound'] 5237418732 / 128000000 ≤ WardShell.thetaSum 48 ∧ WardShell.thetaSum 48 ≤ 5247823508 / 128000000
+WardShell.massAt49 ['propext', 'Classical.choice', 'Quot.sound'] 5237418732 / 128000000 ≤ WardShell.thetaSum 49 ∧ WardShell.thetaSum 49 ≤ 5247823508 / 128000000
+WardShell.massAt50 ['propext', 'Classical.choice', 'Quot.sound'] 5237418732 / 128000000 ≤ WardShell.thetaSum 50 ∧ WardShell.thetaSum 50 ≤ 5247823508 / 128000000
+WardShell.massAt51 ['propext', 'Classical.choice', 'Quot.sound'] 5237418732 / 128000000 ≤ WardShell.thetaSum 51 ∧ WardShell.thetaSum 51 ≤ 5247823508 / 128000000
+WardShell.massAt52 ['propext', 'Classical.choice', 'Quot.sound'] 5237418732 / 128000000 ≤ WardShell.thetaSum 52 ∧ WardShell.thetaSum 52 ≤ 5247823508 / 128000000
+WardShell.massAt53 ['propext', 'Classical.choice', 'Quot.sound'] 5745495483 / 128000000 ≤ WardShell.thetaSum 53 ∧ WardShell.thetaSum 53 ≤ 5756594140 / 128000000
+WardShell.massAt54 ['propext', 'Classical.choice', 'Quot.sound'] 5745495483 / 128000000 ≤ WardShell.thetaSum 54 ∧ WardShell.thetaSum 54 ≤ 5756594140 / 128000000
+WardShell.massAt55 ['propext', 'Classical.choice', 'Quot.sound'] 5745495483 / 128000000 ≤ WardShell.thetaSum 55 ∧ WardShell.thetaSum 55 ≤ 5756594140 / 128000000
+WardShell.massAt56 ['propext', 'Classical.choice', 'Quot.sound'] 5745495483 / 128000000 ≤ WardShell.thetaSum 56 ∧ WardShell.thetaSum 56 ≤ 5756594140 / 128000000
+WardShell.massAt57 ['propext', 'Classical.choice', 'Quot.sound'] 5745495483 / 128000000 ≤ WardShell.thetaSum 57 ∧ WardShell.thetaSum 57 ≤ 5756594140 / 128000000
+WardShell.massAt58 ['propext', 'Classical.choice', 'Quot.sound'] 5745495483 / 128000000 ≤ WardShell.thetaSum 58 ∧ WardShell.thetaSum 58 ≤ 5756594140 / 128000000
+WardShell.massAt59 ['propext', 'Classical.choice', 'Quot.sound'] 6266742027 / 128000000 ≤ WardShell.thetaSum 59 ∧ WardShell.thetaSum 59 ≤ 6278534584 / 128000000
+WardShell.massAt60 ['propext', 'Classical.choice', 'Quot.sound'] 6266742027 / 128000000 ≤ WardShell.thetaSum 60 ∧ WardShell.thetaSum 60 ≤ 6278534584 / 128000000
+WardShell.massAt61 ['propext', 'Classical.choice', 'Quot.sound'] 6792840600 / 128000000 ≤ WardShell.thetaSum 61 ∧ WardShell.thetaSum 61 ≤ 6805327064 / 128000000
+WardShell.massAt62 ['propext', 'Classical.choice', 'Quot.sound'] 6792840600 / 128000000 ≤ WardShell.thetaSum 62 ∧ WardShell.thetaSum 62 ≤ 6805327064 / 128000000
+WardShell.massAt63 ['propext', 'Classical.choice', 'Quot.sound'] 6792840600 / 128000000 ≤ WardShell.thetaSum 63 ∧ WardShell.thetaSum 63 ≤ 6805327064 / 128000000
+WardShell.massAt64 ['propext', 'Classical.choice', 'Quot.sound'] 6792840600 / 128000000 ≤ WardShell.thetaSum 64 ∧ WardShell.thetaSum 64 ≤ 6805327064 / 128000000
+WardShell.massAt65 ['propext', 'Classical.choice', 'Quot.sound'] 6792840600 / 128000000 ≤ WardShell.thetaSum 65 ∧ WardShell.thetaSum 65 ≤ 6805327064 / 128000000
+WardShell.massAt66 ['propext', 'Classical.choice', 'Quot.sound'] 6792840600 / 128000000 ≤ WardShell.thetaSum 66 ∧ WardShell.thetaSum 66 ≤ 6805327064 / 128000000
+WardShell.massAt67 ['propext', 'Classical.choice', 'Quot.sound'] 7330722672 / 128000000 ≤ WardShell.thetaSum 67 ∧ WardShell.thetaSum 67 ≤ 7343903060 / 128000000
+WardShell.massAt68 ['propext', 'Classical.choice', 'Quot.sound'] 7330722672 / 128000000 ≤ WardShell.thetaSum 68 ∧ WardShell.thetaSum 68 ≤ 7343903060 / 128000000
+WardShell.massAt69 ['propext', 'Classical.choice', 'Quot.sound'] 7330722672 / 128000000 ≤ WardShell.thetaSum 69 ∧ WardShell.thetaSum 69 ≤ 7343903060 / 128000000
+WardShell.massAt70 ['propext', 'Classical.choice', 'Quot.sound'] 7330722672 / 128000000 ≤ WardShell.thetaSum 70 ∧ WardShell.thetaSum 70 ≤ 7343903060 / 128000000
+WardShell.massAt71 ['propext', 'Classical.choice', 'Quot.sound'] 7876229361 / 128000000 ≤ WardShell.thetaSum 71 ∧ WardShell.thetaSum 71 ≤ 7890103684 / 128000000
+WardShell.massAt72 ['propext', 'Classical.choice', 'Quot.sound'] 7876229361 / 128000000 ≤ WardShell.thetaSum 72 ∧ WardShell.thetaSum 72 ≤ 7890103684 / 128000000
+WardShell.massAt73 ['propext', 'Classical.choice', 'Quot.sound'] 8425201785 / 128000000 ≤ WardShell.thetaSum 73 ∧ WardShell.thetaSum 73 ≤ 8439770048 / 128000000
+WardShell.massAt74 ['propext', 'Classical.choice', 'Quot.sound'] 8425201785 / 128000000 ≤ WardShell.thetaSum 74 ∧ WardShell.thetaSum 74 ≤ 8439770048 / 128000000
+WardShell.massAt75 ['propext', 'Classical.choice', 'Quot.sound'] 8425201785 / 128000000 ≤ WardShell.thetaSum 75 ∧ WardShell.thetaSum 75 ≤ 8439770048 / 128000000
+WardShell.massAt76 ['propext', 'Classical.choice', 'Quot.sound'] 8425201785 / 128000000 ≤ WardShell.thetaSum 76 ∧ WardShell.thetaSum 76 ≤ 8439770048 / 128000000
+WardShell.massAt77 ['propext', 'Classical.choice', 'Quot.sound'] 8425201785 / 128000000 ≤ WardShell.thetaSum 77 ∧ WardShell.thetaSum 77 ≤ 8439770048 / 128000000
+WardShell.massAt78 ['propext', 'Classical.choice', 'Quot.sound'] 8425201785 / 128000000 ≤ WardShell.thetaSum 78 ∧ WardShell.thetaSum 78 ≤ 8439770048 / 128000000
+WardShell.massAt79 ['propext', 'Classical.choice', 'Quot.sound'] 8983878267 / 128000000 ≤ WardShell.thetaSum 79 ∧ WardShell.thetaSum 79 ≤ 8999140484 / 128000000
+WardShell.massAt80 ['propext', 'Classical.choice', 'Quot.sound'] 8983878267 / 128000000 ≤ WardShell.thetaSum 80 ∧ WardShell.thetaSum 80 ≤ 8999140484 / 128000000
+WardShell.massAt81 ['propext', 'Classical.choice', 'Quot.sound'] 8983878267 / 128000000 ≤ WardShell.thetaSum 81 ∧ WardShell.thetaSum 81 ≤ 8999140484 / 128000000
+WardShell.massAt82 ['propext', 'Classical.choice', 'Quot.sound'] 8983878267 / 128000000 ≤ WardShell.thetaSum 82 ∧ WardShell.thetaSum 82 ≤ 8999140484 / 128000000
+WardShell.massAt83 ['propext', 'Classical.choice', 'Quot.sound'] 9549486219 / 128000000 ≤ WardShell.thetaSum 83 ∧ WardShell.thetaSum 83 ≤ 9565442400 / 128000000
+WardShell.massAt84 ['propext', 'Classical.choice', 'Quot.sound'] 9549486219 / 128000000 ≤ WardShell.thetaSum 84 ∧ WardShell.thetaSum 84 ≤ 9565442400 / 128000000
+WardShell.massAt85 ['propext', 'Classical.choice', 'Quot.sound'] 9549486219 / 128000000 ≤ WardShell.thetaSum 85 ∧ WardShell.thetaSum 85 ≤ 9565442400 / 128000000
+WardShell.massAt86 ['propext', 'Classical.choice', 'Quot.sound'] 9549486219 / 128000000 ≤ WardShell.thetaSum 86 ∧ WardShell.thetaSum 86 ≤ 9565442400 / 128000000
+WardShell.massAt87 ['propext', 'Classical.choice', 'Quot.sound'] 9549486219 / 128000000 ≤ WardShell.thetaSum 87 ∧ WardShell.thetaSum 87 ≤ 9565442400 / 128000000
+WardShell.massAt88 ['propext', 'Classical.choice', 'Quot.sound'] 9549486219 / 128000000 ≤ WardShell.thetaSum 88 ∧ WardShell.thetaSum 88 ≤ 9565442400 / 128000000
+WardShell.massAt89 ['propext', 'Classical.choice', 'Quot.sound'] 10123411935 / 128000000 ≤ WardShell.thetaSum 89 ∧ WardShell.thetaSum 89 ≤ 10140062092 / 128000000
+WardShell.massAt90 ['propext', 'Classical.choice', 'Quot.sound'] 10123411935 / 128000000 ≤ WardShell.thetaSum 90 ∧ WardShell.thetaSum 90 ≤ 10140062092 / 128000000
+WardShell.massAt91 ['propext', 'Classical.choice', 'Quot.sound'] 10123411935 / 128000000 ≤ WardShell.thetaSum 91 ∧ WardShell.thetaSum 91 ≤ 10140062092 / 128000000
+WardShell.massAt92 ['propext', 'Classical.choice', 'Quot.sound'] 10123411935 / 128000000 ≤ WardShell.thetaSum 92 ∧ WardShell.thetaSum 92 ≤ 10140062092 / 128000000
+WardShell.massAt93 ['propext', 'Classical.choice', 'Quot.sound'] 10123411935 / 128000000 ≤ WardShell.thetaSum 93 ∧ WardShell.thetaSum 93 ≤ 10140062092 / 128000000
+WardShell.massAt94 ['propext', 'Classical.choice', 'Quot.sound'] 10123411935 / 128000000 ≤ WardShell.thetaSum 94 ∧ WardShell.thetaSum 94 ≤ 10140062092 / 128000000
+WardShell.massAt95 ['propext', 'Classical.choice', 'Quot.sound'] 10123411935 / 128000000 ≤ WardShell.thetaSum 95 ∧ WardShell.thetaSum 95 ≤ 10140062092 / 128000000
+WardShell.massAt96 ['propext', 'Classical.choice', 'Quot.sound'] 10123411935 / 128000000 ≤ WardShell.thetaSum 96 ∧ WardShell.thetaSum 96 ≤ 10140062092 / 128000000
+WardShell.massAt97 ['propext', 'Classical.choice', 'Quot.sound'] 10708428003 / 128000000 ≤ WardShell.thetaSum 97 ∧ WardShell.thetaSum 97 ≤ 10725772152 / 128000000
+WardShell.massAt98 ['propext', 'Classical.choice', 'Quot.sound'] 10708428003 / 128000000 ≤ WardShell.thetaSum 98 ∧ WardShell.thetaSum 98 ≤ 10725772152 / 128000000
+WardShell.massAt99 ['propext', 'Classical.choice', 'Quot.sound'] 10708428003 / 128000000 ≤ WardShell.thetaSum 99 ∧ WardShell.thetaSum 99 ≤ 10725772152 / 128000000
+WardShell.massAt100 ['propext', 'Classical.choice', 'Quot.sound'] 10708428003 / 128000000 ≤ WardShell.thetaSum 100 ∧ WardShell.thetaSum 100 ≤ 10725772152 / 128000000
+WardShell.massAt101 ['propext', 'Classical.choice', 'Quot.sound'] 11298989247 / 128000000 ≤ WardShell.thetaSum 101 ∧ WardShell.thetaSum 101 ≤ 11317027396 / 128000000
+WardShell.massAt102 ['propext', 'Classical.choice', 'Quot.sound'] 11298989247 / 128000000 ≤ WardShell.thetaSum 102 ∧ WardShell.thetaSum 102 ≤ 11317027396 / 128000000
+WardShell.massAt103 ['propext', 'Classical.choice', 'Quot.sound'] 11891629932 / 128000000 ≤ WardShell.thetaSum 103 ∧ WardShell.thetaSum 103 ≤ 11910362084 / 128000000
+WardShell.massAt104 ['propext', 'Classical.choice', 'Quot.sound'] 11891629932 / 128000000 ≤ WardShell.thetaSum 104 ∧ WardShell.thetaSum 104 ≤ 11910362084 / 128000000
+WardShell.massAt105 ['propext', 'Classical.choice', 'Quot.sound'] 11891629932 / 128000000 ≤ WardShell.thetaSum 105 ∧ WardShell.thetaSum 105 ≤ 11910362084 / 128000000
+WardShell.massAt106 ['propext', 'Classical.choice', 'Quot.sound'] 11891629932 / 128000000 ≤ WardShell.thetaSum 106 ∧ WardShell.thetaSum 106 ≤ 11910362084 / 128000000
+WardShell.massAt107 ['propext', 'Classical.choice', 'Quot.sound'] 12489122646 / 128000000 ≤ WardShell.thetaSum 107 ∧ WardShell.thetaSum 107 ≤ 12508548808 / 128000000
+WardShell.massAt108 ['propext', 'Classical.choice', 'Quot.sound'] 12489122646 / 128000000 ≤ WardShell.thetaSum 108 ∧ WardShell.thetaSum 108 ≤ 12508548808 / 128000000
+WardShell.massAt109 ['propext', 'Classical.choice', 'Quot.sound'] 13089387948 / 128000000 ≤ WardShell.thetaSum 109 ∧ WardShell.thetaSum 109 ≤ 13109508124 / 128000000
+WardShell.massAt110 ['propext', 'Classical.choice', 'Quot.sound'] 13089387948 / 128000000 ≤ WardShell.thetaSum 110 ∧ WardShell.thetaSum 110 ≤ 13109508124 / 128000000
+WardShell.massAt111 ['propext', 'Classical.choice', 'Quot.sound'] 13089387948 / 128000000 ≤ WardShell.thetaSum 111 ∧ WardShell.thetaSum 111 ≤ 13109508124 / 128000000
+WardShell.massAt112 ['propext', 'Classical.choice', 'Quot.sound'] 13089387948 / 128000000 ≤ WardShell.thetaSum 112 ∧ WardShell.thetaSum 112 ≤ 13109508124 / 128000000
+WardShell.massAt113 ['propext', 'Classical.choice', 'Quot.sound'] 13693812132 / 128000000 ≤ WardShell.thetaSum 113 ∧ WardShell.thetaSum 113 ≤ 13714626328 / 128000000
+WardShell.stepAt113 ['propext', 'Classical.choice', 'Quot.sound'] -233547 / 1000000000 ≤ WardShell.stepH 113 ∧ WardShell.stepH 113 ≤ -227234 / 1000000000
+WardShell.massAt114 ['propext', 'Classical.choice', 'Quot.sound'] 13693812132 / 128000000 ≤ WardShell.thetaSum 114 ∧ WardShell.thetaSum 114 ≤ 13714626328 / 128000000
+WardShell.massAt115 ['propext', 'Classical.choice', 'Quot.sound'] 13693812132 / 128000000 ≤ WardShell.thetaSum 115 ∧ WardShell.thetaSum 115 ≤ 13714626328 / 128000000
+WardShell.massAt116 ['propext', 'Classical.choice', 'Quot.sound'] 13693812132 / 128000000 ≤ WardShell.thetaSum 116 ∧ WardShell.thetaSum 116 ≤ 13714626328 / 128000000
+WardShell.massAt117 ['propext', 'Classical.choice', 'Quot.sound'] 13693812132 / 128000000 ≤ WardShell.thetaSum 117 ∧ WardShell.thetaSum 117 ≤ 13714626328 / 128000000
+WardShell.massAt118 ['propext', 'Classical.choice', 'Quot.sound'] 13693812132 / 128000000 ≤ WardShell.thetaSum 118 ∧ WardShell.thetaSum 118 ≤ 13714626328 / 128000000
+WardShell.massAt119 ['propext', 'Classical.choice', 'Quot.sound'] 13693812132 / 128000000 ≤ WardShell.thetaSum 119 ∧ WardShell.thetaSum 119 ≤ 13714626328 / 128000000
+WardShell.massAt120 ['propext', 'Classical.choice', 'Quot.sound'] 13693812132 / 128000000 ≤ WardShell.thetaSum 120 ∧ WardShell.thetaSum 120 ≤ 13714626328 / 128000000
+WardShell.massAt121 ['propext', 'Classical.choice', 'Quot.sound'] 13693812132 / 128000000 ≤ WardShell.thetaSum 121 ∧ WardShell.thetaSum 121 ≤ 13714626328 / 128000000
+WardShell.massAt122 ['propext', 'Classical.choice', 'Quot.sound'] 13693812132 / 128000000 ≤ WardShell.thetaSum 122 ∧ WardShell.thetaSum 122 ≤ 13714626328 / 128000000
+WardShell.massAt123 ['propext', 'Classical.choice', 'Quot.sound'] 13693812132 / 128000000 ≤ WardShell.thetaSum 123 ∧ WardShell.thetaSum 123 ≤ 13714626328 / 128000000
+WardShell.massAt124 ['propext', 'Classical.choice', 'Quot.sound'] 13693812132 / 128000000 ≤ WardShell.thetaSum 124 ∧ WardShell.thetaSum 124 ≤ 13714626328 / 128000000
+WardShell.massAt125 ['propext', 'Classical.choice', 'Quot.sound'] 13693812132 / 128000000 ≤ WardShell.thetaSum 125 ∧ WardShell.thetaSum 125 ≤ 13714626328 / 128000000
+WardShell.massAt126 ['propext', 'Classical.choice', 'Quot.sound'] 13693812132 / 128000000 ≤ WardShell.thetaSum 126 ∧ WardShell.thetaSum 126 ≤ 13714626328 / 128000000
+WardShell.massAt127 ['propext', 'Classical.choice', 'Quot.sound'] 14313485550 / 128000000 ≤ WardShell.thetaSum 127 ∧ WardShell.thetaSum 127 ≤ 14334993788 / 128000000
+WardShell.stepAt127 ['propext', 'Classical.choice', 'Quot.sound'] -466779 / 1000000000 ≤ WardShell.stepH 127 ∧ WardShell.stepH 127 ≤ -461609 / 1000000000
+WardShell.retainedNegative ['propext', 'Classical.choice', 'Quot.sound'] WardShell.block 113 14 < 0
+WardShell.threeWays ['propext', 'Classical.choice', 'Quot.sound'] WardShell.block 113 14 < 0 ∧ 0 < WardShell.control 113 14 ∧ WardShell.fresh 113 14 < 0

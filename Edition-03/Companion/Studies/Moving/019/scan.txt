@@ -1,0 +1,2 @@
+0 windows 50005000 reversals 4830 starts 502 delayed 0 before 0 unresolved 0 beyond64 725 longest 203 episodes 676
+1 windows 23007360 reversals 96814 starts 5860 delayed 17 before 0 unresolved 0 beyond64 44414 longest 256 episodes 8094

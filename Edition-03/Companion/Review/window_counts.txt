@@ -1,0 +1,8 @@
+Range 1 1000 windows 500500 reversals 67 starts 19 first primes 6
+Both yes 12 both no 500397 differ 91
+First primes 829 hits 17 misses 2 false alerts at hidden endpoints 29
+At start 115 [127, 128, 129, 131]
+By first prime [(127, 13), (211, 1), (307, 3), (331, 3), (541, 21), (907, 26)]
+Range 1001 10000 windows 573984 reversals 4038 starts 483 first primes 79
+Both yes 1931 both no 567248 differ 4805
+First primes 7912 hits 480 misses 3 false alerts at hidden endpoints 1960

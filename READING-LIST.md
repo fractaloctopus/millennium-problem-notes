@@ -3,6 +3,17 @@
 **James Ward** · [orcid.org/0009-0005-2476-7489](https://orcid.org/0009-0005-2476-7489) · [github.com/fractaloctopus](https://github.com/fractaloctopus)  
 [linkedin.com/in/james-ward-3869252b0](https://www.linkedin.com/in/james-ward-3869252b0/) · [X @1fractaloctopus](https://x.com/1fractaloctopus)
 
+## Where to start with Edition 03 · 24 December 2026
+
+[Edition 03](https://doi.org/10.5281/zenodo.25586264) · [Reader’s guide 1.2](https://doi.org/10.5281/zenodo.25586265) · [What changes when I move the reference?](https://doi.org/10.5281/zenodo.25586277) · [Comparison 017](https://doi.org/10.5281/zenodo.25582426)
+
+* [Reader’s guide](Edition-03/Guide/) · [Illustrated PDF](Edition-03/Ward-Readers-Guide-1.2.pdf) · [Individual papers](Edition-03/Companion/Papers/)
+* [Note 01](Edition-03/Companion/Papers/01-riemann.pdf) starts with the sign at 17. [Studies 043–045](Edition-03/Companion/Studies/) ask how much of the score I already knew at the peak.
+* Read [Note 02](Edition-03/Companion/Papers/02-navier-stokes.pdf) with the [moving boundary calculation](Edition-03/Companion/Studies/Moving/Study-notes.md). Where is the flow changing, and what moved past the boundary?
+* For the checks on all seven notes see the [verification sheet](Edition-03/Ward-Verification-03.pdf) and [methods](Edition-03/Companion/Review/Methods.md).
+
+## Earlier reading guide and related publications
+
 *Factor ForWard architecture and WardXI · 22 December 2026*
 
 [Reading the seven Millennium notes](Guide/Guide.pdf) · [Read online](Guide/Guide.md) · [Zenodo · Guide 1.1 · 10.5281/zenodo.25516724](https://doi.org/10.5281/zenodo.25516724)

@@ -1,0 +1,8 @@
+Original prime-only margin 0.0000620134
+17 score, Z, original floor, signs only, measured -0.0052989674 -0.0082323044 -0.0162631721 -0.0306941292 -0.0111656414
+19 score, Z, original floor, signs only, measured 0.0882106365 0.0860007101 0.0724241685 0.0085878926 0.0796644137
+2821733 score, Z, original floor, signs only, measured 0.0481945877 0.0481764648 0.0233376835 0.0232214479 0.0233377964
+2821771 score, Z, original floor, signs only, measured 0.0501631404 0.0501438921 0.0246777794 0.0226019071 0.0246778951
+A -6 point counts 8 8 12 18 10
+A -1 point counts 8 8 12 8 16
+A 4 point counts 8 8 12 8 16

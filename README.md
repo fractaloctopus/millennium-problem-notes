@@ -3,6 +3,22 @@
 **James Ward** · [orcid.org/0009-0005-2476-7489](https://orcid.org/0009-0005-2476-7489) · [github.com/fractaloctopus](https://github.com/fractaloctopus)  
 [linkedin.com/in/james-ward-3869252b0](https://www.linkedin.com/in/james-ward-3869252b0/) · [X @1fractaloctopus](https://x.com/1fractaloctopus)
 
+## Edition 03 · 24 December 2026
+
+[Edition 03](https://doi.org/10.5281/zenodo.25586264) · [Reader’s guide 1.2](https://doi.org/10.5281/zenodo.25586265) · [What changes when I move the reference?](https://doi.org/10.5281/zenodo.25586277) · [Comparison 017](https://doi.org/10.5281/zenodo.25582426)
+
+At 17 the original prime-only margin is positive. The score measured from the peak is negative. Which part of the second calculation changed the sign?
+
+[Read the seven papers](Edition-03/Ward-Mathematical-Notes-03.pdf) · [Try one example per paper](Edition-03/Guide/) · [Read the moving-references paper](Edition-03/Ward-Moving-References-1.0.pdf) · [Check the evidence](Edition-03/Ward-Verification-03.pdf)
+
+![The later sum takes the score down at 17 and up at 27,466,501.](Edition-03/Study-044-figure.png)
+
+The [Edition 03 folder](Edition-03/) includes the individual papers, data, Lean sources and [supporting studies](Edition-03/Companion/Studies/). For the [three-point tests for xi](https://github.com/fractaloctopus/riemann-hypothesis-notes), the spacing of the observations matters. In Note 01 the choice of reference matters too. Neither observation settles the Riemann hypothesis.
+
+I used the Factor ForWard architecture and the WardXI engine to follow these comparisons across fields. OpenAI ChatGPT and Codex assisted with derivations, code, checks, writing and figures. [CC BY 4.0 and MIT apply to their respective materials](Edition-03/Companion/Licenses/CONTENT.md).
+
+## Earlier edition and related papers
+
 Working papers · Edition 02 · 16 December 2026
 
 [Read the seven papers](Ward-Mathematical-Notes.pdf) · [Verification guide](Ward-Verification-Guide.pdf) · [Zenodo record](https://zenodo.org/records/25296853) · [DOI](https://doi.org/10.5281/zenodo.25296853)
