@@ -3,6 +3,8 @@
 **James Ward** · [orcid.org/0009-0005-2476-7489](https://orcid.org/0009-0005-2476-7489) · [github.com/fractaloctopus](https://github.com/fractaloctopus)  
 [linkedin.com/in/james-ward-3869252b0](https://www.linkedin.com/in/james-ward-3869252b0/) · [X @1fractaloctopus](https://x.com/1fractaloctopus)
 
+[Ward Jumps 1.0](Ward-Jumps-1.0/) · [V/R Jump Steps and LA Gap Bounds](Ward-Jumps-1.0/Prime-Peaks-01.pdf) · [The Kelsey Effect](Ward-Jumps-1.0/Kelsey-Effect-01.pdf)
+
 [Moving References 1.1](Moving-References-1.1/Ward-Moving-References-1.1.pdf) · [Seven papers by problem](Reading-copies/README.md) · [Edition 03 PDF](Reading-copies/Published/Mathematical-Notes-03.pdf) · [Reader’s guide 1.2](Reading-copies/Published/Readers-Guide-1.2.pdf)
 
 [Earlier papers and guides · 20 PDFs and one Word file](Reading-copies/Earlier/)
