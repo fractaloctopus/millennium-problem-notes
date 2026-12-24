@@ -11,7 +11,7 @@
 
 ## Edition 03 · 24 December 2026
 
-[Edition 03](https://doi.org/10.5281/zenodo.25586264) · [Reader’s guide 1.2](https://doi.org/10.5281/zenodo.25586265) · [Moving References 1.1](https://doi.org/10.5281/zenodo.25587172) · [Version 1.0](https://doi.org/10.5281/zenodo.25586277) · [Comparison 017](https://doi.org/10.5281/zenodo.25582426)
+[Edition 03](https://doi.org/10.5281/zenodo.25586264) · [Reader’s guide 1.2](https://doi.org/10.5281/zenodo.25586265) · [Moving References 1.1](https://doi.org/10.5281/zenodo.25587172) · [Version 1.0](https://doi.org/10.5281/zenodo.25586277) · [Comparison 017 R04](Comparison-017-R04/)
 
 At 130, did I keep the prime at 127? With the real primes the reversal can disappear and return. If I keep the earlier history fixed and try one first arrival at a time, the passing lengths form a single interval whenever any pass.
 
@@ -27,7 +27,7 @@ The [Edition 03 folder](Edition-03/) includes the individual papers, data, Lean 
 
 I used the Factor ForWard architecture and the WardXI engine to follow these comparisons across fields. OpenAI ChatGPT and Codex assisted with derivations, code, checks, writing and figures. [CC BY 4.0 and MIT apply to their respective materials](Edition-03/Companion/Licenses/CONTENT.md).
 
-[Comparison 017 PDF](Reading-copies/Published/Comparison-017.pdf) · [Addendum 01A PDF](Reading-copies/Published/Prime-peaks-01A.pdf) · [All 13 reading copies](Reading-copies/Ward-Reading-Copies-01.zip)
+[Comparison 017 R04 PDF](Comparison-017-R04/Ward-Comparison-017-R04.pdf) · [Addendum 01A PDF](Reading-copies/Published/Prime-peaks-01A.pdf) · [All 13 reading copies](Reading-copies/Ward-Reading-Copies-01.zip)
 
 ## Earlier edition and related papers
 
@@ -41,9 +41,9 @@ Six studies examine restricted problems. The seventh explains an example related
 
 ## Comparing the Riemann results · 23 December 2026
 
-**[What does RH tell me at a prime peak?](Comparison-017/)** At p = 17 the published prime-power score passes and a newer prime-only test fails. Comparison 017 explains how the scores are related, checks the formal statements from Alpöge and Claude’s collaborations and OpenAI, and corrects one reference in 016. The new prime-only search covers 104,192 peaks through four billion. Its bound for all sufficiently late peaks remains open.
+**[What does RH tell me at a prime peak?](Comparison-017-R04/)** At p = 17 the published prime-power score passes and a newer prime-only test fails. Comparison 017 explains how the scores are related, checks the formal statements from Alpöge and Claude’s collaborations and OpenAI, and corrects one reference in 016. The paired search covers four billion. [Revision 04 and Study 045 evidence](Comparison-017-R04/Ward-Comparison-017-R04.zip) add the history split through eight billion, the prime-power calculation through 12.8 billion, Moving References and the Kelsey Effect. Its bound for all sufficiently late peaks remains open.
 
-[Comparison 017 on Zenodo](https://doi.org/10.5281/zenodo.25582426) · [Original comparison](Comparison-016/) · [Numerical addendum 01A](01A/) · [Xi and prime tests](https://github.com/fractaloctopus/riemann-hypothesis-notes/blob/main/METHODS.md) · [Four-sphere recognition and Note 07](Comparison-017/Four-sphere.md)
+[Original 017 on Zenodo](https://doi.org/10.5281/zenodo.25582426) · [Original comparison](Comparison-016/) · [Numerical addendum 01A](01A/) · [Xi and prime tests](https://github.com/fractaloctopus/riemann-hypothesis-notes/blob/main/METHODS.md) · [Four-sphere recognition and Note 07](Comparison-017/Four-sphere.md)
 
 ## Other companions
 
