@@ -1,5 +1,5 @@
 # Unbounded minimum transfer length under section-wise conservation
-James Ward · Mathematical note · 1.0 · 31 December 2026 UTC
+James Ward · Mathematical note · 1.0 · 31 December 2026 UTC · [DOI 10.5281/zenodo.25819530](https://doi.org/10.5281/zenodo.25819530)
 
 [Read the paper](Ward-Unbounded-Transfers-1.0.pdf) · [Download the verification files](Ward-Transfer-Evidence-1.0.zip) · [SHA-256 checksums](SHA256SUMS)
 
