@@ -3,6 +3,8 @@
 **James Ward** · [orcid.org/0009-0005-2476-7489](https://orcid.org/0009-0005-2476-7489) · [github.com/fractaloctopus](https://github.com/fractaloctopus)  
 [linkedin.com/in/james-ward-3869252b0](https://www.linkedin.com/in/james-ward-3869252b0/) · [X @1fractaloctopus](https://x.com/1fractaloctopus)
 
+[The Kelsey series · Three preprints, proof sources and verification data](Kelsey-Series/) · 31 December 2026
+
 [Unbounded minimum transfer length under section-wise conservation](Unbounded-Transfers-1.0/Ward-Unbounded-Transfers-1.0.pdf) · [DOI 10.5281/zenodo.25819530](https://doi.org/10.5281/zenodo.25819530) · [Lean proofs and numerical checks](Unbounded-Transfers-1.0/) · [Verification ZIP](Unbounded-Transfers-1.0/Ward-Transfer-Evidence-1.0.zip)
 
 [Ward Jumps 1.0](Ward-Jumps-1.0/) · [V/R Jump Steps and LA Gap Bounds](Ward-Jumps-1.0/Prime-Peaks-01.pdf) · [The Kelsey Effect](Ward-Jumps-1.0/Kelsey-Effect-01.pdf)
